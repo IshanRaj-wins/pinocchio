@@ -7,3 +7,4 @@ export { FieldRow, type FieldStatus } from './FieldRow';
 export { UVScan, type ScanBox } from './UVScan';
 export { QrCode } from './QrCode';
 export { PaperCard } from './PaperCard';
+export { SiteHeader } from "./SiteHeader";

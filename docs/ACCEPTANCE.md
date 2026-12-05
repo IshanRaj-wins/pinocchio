@@ -23,7 +23,12 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Copy says what we don't prove; no "authentic" / "100% secure"; "Verify only at" sits under the QR.
 
 ## P3: X-Ray core, api/ocr, Quick Check truth card [ishan]
-- [ ] (draft with /task P3)
+- [ ] Given a valid seal URL, when /v#<seal> opens, then the truth card shows issuer, key ID, seal ID and every sealed field, and the browser makes no request carrying the seal (fragment only, no fetch).
+- [ ] Given an edited or wrongly signed seal, when /v opens it, then it shows FORGED (invalid) or NOT SEALED (unknown issuer / malformed), never the fields as if true.
+- [ ] Given POST /api/ocr with a JPEG, then the Gemini prompt holds only the template LABELS (unit test asserts no sealed value is sent) and the reply is {source:'gemini', model, fields:{key:{value,confidence}}}; 429 on every key or a timeout gives {fallback:true, reason}; bad input gives 400.
+- [ ] Given a photo of a sealed certificate, when /xray runs, then jsQR finds the QR (tries 1600/1200/2000 px), verifySeal runs on the device, /api/ocr reads the labels, and the verdict comes only from verdict(): GENUINE, FORGED (red rows first), CAN'T TELL (retake) or NOT SEALED.
+- [ ] run.ts is unit-tested with fakes: genuine, one field changed, low confidence → CANT_TELL, no QR → NOT_SEALED, bad signature → FORGED, OCR fallback → CANT_TELL.
+- [ ] Typecheck, lint and tests green; /v and /xray render at 390 and 1440 px with no console errors.
 
 ## P4: X-Ray overlay with QR-as-ruler, UV sweep, stamp [ishan]
 - [ ] (draft with /task P4)

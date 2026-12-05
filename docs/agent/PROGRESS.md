@@ -11,6 +11,8 @@ Entry format:
 - Verified: typecheck; vitest 38/38; eslint src/app/c src/app/issue clean. Playwright on local dev with seals signed by the reference TEST key (pinned key swapped inside the test browser only): QR box 146,108,48x48 mm and value boxes x=64, y=98..196, 72x10 mm; print-to-PDF 1 page 595x842 pt; no /api/ calls from /c; 390 px no horizontal overflow; /issue link opens /c in a new tab.
 - Verified: jsQR decodes the rendered page at 1600/2000/2400/3600 px long side (3 seals), corners within about 0.25 mm of the template. It did not decode 2 of 3 at about 1123 px long side.
 - Not verified: a paper print; a phone photo; /c with a seal from the real issuer key; the Vercel deploy.
+## 2026-12-05 12:00 ishan: P3 in progress
+- P3 acceptance lines drafted. Building server/gemini.ts, /api/ocr, src/lib/xray/*, /v truth card, /xray.
 
 ## 2026-12-05 11:40 ishan: P1 done
 - GEMINI_API_KEYS, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY added on Vercel Production (Preview skipped: only main deploys).
