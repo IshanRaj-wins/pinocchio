@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Pinocchio "security print" tokens. Source of truth: docs/DESIGN.md.
+   Colours only through these (bg-paper, text-ink, text-seal, border-rule...). Never raw hex in components. */
+@theme {
+  --color-paper: #f3efe6;
+  --color-paper-2: #e8e1d2;
+  --color-paper-3: #fffdf8;
+  --color-ink: #14213d;
+  --color-ink-2: #3b4a6b;
+  --color-ink-3: #6b7590;
+  --color-rule: rgb(20 33 61 / 0.15);
+  --color-rule-strong: rgb(20 33 61 / 0.4);
+  /* seal red: ONLY for FORGED, the seal stamp and the nose line. Never decorative. */
+  --color-seal: #b3261e;
+  --color-seal-wash: rgb(179 38 30 / 0.08);
+  --color-verified: #1e6b47;
+  --color-verified-wash: rgb(30 107 71 / 0.08);
+  --color-caution: #a86a12;
+  --color-caution-wash: rgb(168 106 18 / 0.1);
+  --color-void: #6b6b6b;
+  --color-void-wash: rgb(107 107 107 / 0.1);
+  /* X-Ray "UV lamp" sweep only. */
+  --color-uv: #3d2c8d;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-press: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  --animate-stamp: stamp-in 420ms var(--ease-press) both;
+  --animate-rise: rise 360ms var(--ease-out) both;
 }
 
+/* Fonts come from next/font in layout.tsx (self-hosted, so CSP font-src 'self' and offline both work). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bodoni), "Didot", serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: var(--font-plex-cond), var(--font-plex), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-kannada: var(--font-noto-kannada), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper-3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Faint paper grain. Never behind certificate values (OCR must read them). */
+  .paper-grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.13  0 0 0 0 0.24  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Form labels and table headers: Plex Sans Condensed, small-caps feel, +0.06em. */
+  .form-label {
+    font-family: var(--font-cond);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-caps: all-small-caps;
+    color: var(--color-ink-2);
+  }
+
+  /* Perforation: dashed rule with half-circle notches at both ends. Set --perf-bg to the surface behind it. */
+  .perforation {
+    position: relative;
+    height: 1px;
+    background-image: linear-gradient(to right, var(--color-rule-strong) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+  }
+  .perforation::before,
+  .perforation::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--perf-bg, var(--color-paper));
+    border: 1px solid var(--color-rule-strong);
+  }
+  .perforation::before {
+    left: -8px;
+    clip-path: inset(0 0 0 50%);
+  }
+  .perforation::after {
+    right: -8px;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  /* Double rule for section ends. */
+  .double-rule {
+    height: 4px;
+    border-top: 1px solid var(--color-rule-strong);
+    border-bottom: 1px solid var(--color-rule-strong);
+  }
+
+  /* Guilloche and seal lines draw themselves: paths use pathLength=1. */
+  .engrave {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: engrave 1600ms var(--ease-out) forwards;
+  }
+
+  /* Pattern fills so verdicts never rely on colour alone. */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 6px);
+  }
+  .dots {
+    background-image: radial-gradient(currentColor 0.9px, transparent 1.1px);
+    background-size: 6px 6px;
+  }
+}
+
+@keyframes engrave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1.5);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(0.97);
+  }
+  70% {
+    transform: rotate(calc(var(--stamp-rot, -6deg) - 1deg)) scale(1.01) translateX(1px);
+  }
+  85% {
+    transform: rotate(calc(var(--stamp-rot, -6deg) + 0.6deg)) scale(1) translateX(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes uv-sweep {
+  from {
+    top: -20%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes uv-band {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes uv-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* No sweep, no shake, no drawing: results appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  .engrave {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media print {
+  html {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
