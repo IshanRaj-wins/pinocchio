@@ -1,21 +1,20 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 10:30_
+_Updated: 2026-12-05 11:08_
 
 ## State
-P1 is being done in the planning session:
-- repo, harness, seal port (16/16 vector tests), contracts;
-- server helpers, security headers;
-- issuer keypair (public key in trust.ts, secret in .env.local).
+- P1 done in the planning session (seal port 16/16, contracts, server helpers, headers, issuer key).
+- P2 done: tokens, fonts, brand/* + ui/* (pushed 11:01 for Khetan), landing `/` verified at 390 and 1440 px.
 
-## Next: P2 Design system and landing page [ishan] (slice I2)
-1. `/clear`, `/model opus`, effort high, then `/resume`.
-2. Turn docs/DESIGN.md into Tailwind tokens in globals.css and fonts in layout.tsx. Build src/components/brand/*:
-   - Guilloche, Seal (from pakka-saboot, restyled), Stamp, Microtext, HashChip;
-   - FieldRow, UVScan, QrCode (symbol box exact in mm), PaperCard.
-   - Then src/components/ui/*: Button, Chip, DropZone, Toaster.
-3. Landing page `/`. **Push before 11:20**, because Khetan builds /issue and /c with these components.
+## Next: P3 X-Ray core, api/ocr, Quick Check truth card [ishan] (slice I3)
+- `/resume`, then read PLAN I3 and ARCHITECTURE section D (X-Ray pipeline).
+- Use FieldRow (per-field table), Stamp (verdict), HashChip (key ID / seal ID), DropZone (photo, `capture="environment"`).
 
 ## Watch out for
-- src/lib/seal.ts is locked. The format strings MUDRE1: and M1. stay.
-- Khetan owns /issue, /c, /register, /mail and api/sign, api/register, api/mail. Don't edit them.
-- QrCode must render the QR *symbol* to exactly templates.ts `qr` mm with the quiet zone outside, or the X-Ray overlay will be offset.
+- src/lib/seal.ts is locked. MUDRE1: and M1. stay.
+- QrCode: the element's box IS the symbol (`size` + `unit`); the quiet zone hangs outside, so the layout must leave >= 4 modules of white around it. Khetan's /c places it at templates.ts `qr` mm.
+- FieldRow, UVScan, HashChip, DropZone have not been looked at in a browser yet: check them when P3/P4 first uses them.
+- Seal red only for FORGED, the stamp and the nose line.
+- Vercel GitHub auto-deploy was not connected at P1: check that the push deployed.
+
+## Requests
+- (none)

@@ -65,3 +65,6 @@ pitch/build/render/
 
 .vercel
 .env*
+
+# Playwright MCP screenshots
+.playwright-mcp/

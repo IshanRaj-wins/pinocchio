@@ -118,7 +118,7 @@ export function Stamp({
             <feColorMatrix
               in="noise"
               type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.75"
               result="holes"
             />
             <feComposite
@@ -185,7 +185,7 @@ export function Stamp({
             y={104}
             className="font-cond"
             fill="currentColor"
-            fontSize={14}
+            fontSize={15}
             fontWeight={600}
             letterSpacing={1.2}
           >

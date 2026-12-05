@@ -11,7 +11,10 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [ ] (draft with /task P1)
 
 ## P2: Design system and landing page [ishan]
-- [ ] (draft with /task P2)
+- [x] DESIGN.md tokens exist as Tailwind classes (bg-paper, text-ink, text-seal…); fonts load through next/font (CSP font-src 'self').
+- [x] brand/* and ui/* components exist and typecheck; QrCode symbol = exact box (tests/qrcode-box.test.ts).
+- [x] Landing `/` renders at 390 and 1440 px with no horizontal overflow and no console errors; both doors link to /xray and /mail.
+- [x] Copy says what we don't prove; no "authentic" / "100% secure"; "Verify only at" sits under the QR.
 
 ## P3: X-Ray core, api/ocr, Quick Check truth card [ishan]
 - [ ] (draft with /task P3)

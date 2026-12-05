@@ -5,8 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
-## 2026-12-05 11:00 ishan: P2 design system and landing (in progress)
-- Brand + ui components first (Khetan needs them at 11:20), landing page after.
+## 2026-12-05 11:08 ishan: P2 I2 design system and landing (done)
+- Tokens (globals.css), fonts (layout.tsx), brand/* (Guilloche, Seal, Stamp, Microtext, HashChip, FieldRow, UVScan, QrCode, PaperCard) and ui/* (Button, Chip, DropZone, Toaster) pushed at 11:01 for Khetan.
+- Landing `/`: hero with a specimen marks card (SGPA 9.20 struck, nose line to "sealed 7.20", FORGED stamp), two doors (/xray, /mail), four-step how-it-works, proves / doesn't-prove ledger, key-fingerprint microtext footer.
+- Verified: typecheck, eslint, vitest 17/17 (new tests/qrcode-box.test.ts pins the QR symbol to the exact mm box). Playwright at 1440x900 and 390x844: no horizontal overflow (fixed a 26 px one), no console errors.
+- Not verified: FieldRow, UVScan, HashChip, DropZone on screen (no page uses them yet; P3/P4 will); prod deploy (Vercel auto-deploy was still not connected at P1).
 
 ## 2026-12-05 10:35 ishan: P1 scaffold, harness, seal port, contracts, deploy (part, nearly done)
 - Next 16.5 app plus the vibe-kit harness in two-person mode (LANES, per-person handoff, /sync, seal-auditor, design-system/vercel-deploy/demo-check skills).
