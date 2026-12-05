@@ -14,6 +14,21 @@ Pinocchio puts an Ed25519-signed seal (a QR code) on every certificate a college
 
 **Live:** https://pinocchio-seal.vercel.app
 
+## Pages
+| Page | For | What it does |
+|---|---|---|
+| [/](https://pinocchio-seal.vercel.app) | everyone | Landing, the shelf of tools |
+| [/xray](https://pinocchio-seal.vercel.app/xray) | anyone checking a paper | One photo (or a PDF): which printed field was changed |
+| [/v](https://pinocchio-seal.vercel.app/v) | anyone | What the QR says the paper must say (opened by the QR itself) |
+| [/mail](https://pinocchio-seal.vercel.app/mail) | anyone | Was an emailed letter (.eml) changed after it was sent? (DKIM) |
+| [/register](https://pinocchio-seal.vercel.app/register) | public | Every certificate number, hash-chained, checked on your device |
+| [/college](https://pinocchio-seal.vercel.app/college) | the college | Enter a class's marks (or paste from a spreadsheet); SGPA and PASS/FAIL are worked out and each certificate is sealed and listed |
+| [/admin](https://pinocchio-seal.vercel.app/admin) | the college | All issuer tools, the register, revoke |
+| [/issue](https://pinocchio-seal.vercel.app/issue) | the college | Issue one certificate by hand |
+| [/demo](https://pinocchio-seal.vercel.app/demo) | presenters | Nine-step demo script |
+
+Signing and revoking need the console passcode, which the server checks.
+
 ## Team
 - Ishan Raj ([@IshanRaj-wins](https://github.com/IshanRaj-wins))
 - Harshit Khetan ([@Harshit-Khetan-31](https://github.com/Harshit-Khetan-31))

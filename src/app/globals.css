@@ -209,3 +209,21 @@
     display: none !important;
   }
 }
+
+/* Book3D: rests turned to show its fore-edge, turns to face you on hover or focus. */
+.book3d {
+  transform: rotateY(-32deg) rotateX(4deg);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover > .book3d,
+a:focus-visible > .book3d {
+  transform: rotateY(-6deg) rotateX(2deg) translateY(-6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .book3d,
+  a:hover > .book3d,
+  a:focus-visible > .book3d {
+    transform: none;
+    transition: none;
+  }
+}

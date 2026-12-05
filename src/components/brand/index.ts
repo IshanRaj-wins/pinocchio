@@ -14,3 +14,4 @@ export {
 export { QrCode } from "./QrCode";
 export { PaperCard } from "./PaperCard";
 export { SiteHeader } from "./SiteHeader";
+export { Book3D } from "./Book3D";

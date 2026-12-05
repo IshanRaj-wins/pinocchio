@@ -10,6 +10,7 @@ Two Claude Code sessions push to the same `main`. They don't conflict because **
 | `src/lib/server/{env,limits,respond,db}.ts`, `src/lib/server/gemini.ts` | Server helpers (Khetan *uses* them) |
 | `src/components/brand/*`, `src/components/ui/*`, `src/app/globals.css`, `src/app/layout.tsx`, `docs/DESIGN.md` | Design system |
 | `src/app/page.tsx` | Landing |
+| `src/app/college/*`, `src/lib/grades.ts`, `src/app/admin/*` | College portal (batch marks entry) and admin page (imports Khetan's RegisterView, doesn't edit it) |
 | `src/app/v/*` | Quick Check (truth card) |
 | `src/app/xray/*`, `src/app/api/ocr/*`, `src/lib/xray/*`, `public/ocr/*` | X-Ray |
 | `next.config.ts`, `package.json`, `package-lock.json`, `.claude/*`, `CLAUDE.md`, `AGENTS.md` | Config and harness (Khetan asks for new deps) |

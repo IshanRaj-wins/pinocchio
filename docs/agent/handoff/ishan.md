@@ -2,6 +2,7 @@
 _Updated: 2026-12-05 14:25 (P7)_
 
 ## State
+- **17:10 final push:** /college (batch marks → SGPA/PASS → one /api/sign per student), /admin (tools + register), landing nav + 3D book shelf (src/components/brand/Book3D.tsx, .book3d in globals.css). Not done: register status inside X-Ray and /v, Stamp `word` prop, a separate passing-certificate template.
 - **P7 PDF upload done (software side).** src/lib/xray/pdf.ts (pdf.js, page 1 at 1600 px, again at 3000 px if no seal is found), XRay.tsx "opening-pdf" state and footer wording, DropZone `secondary` button. run.ts MIN_TESS_MISMATCH = 0.9: an unsure on-phone read that differs gives CAN'T TELL, not FORGED (it had made one genuine PDF FORGED). Test PDFs (gitignored): .playwright-mcp/vec-genuine.pdf, vec-forged.pdf (print of /c, SGPA 9.99), cert-genuine.pdf, cert-forged.pdf (scanned style).
 - P1, P2, P3, P5 done (P5 software side; tag review-1). P4 done except phone-only items. **P6 software side done and pushed** (commit 54c2198 for the offline reader + PWA; /demo and the Kannada line are in the commit after it).
 - P6: offline reader = src/lib/xray/rectify.ts + tesseract.ts, self-hosted in public/ocr (~15 MB); XRay.tsx readPrinted() tries the server first, then the phone. PWA = src/app/manifest.ts, public/sw.js, public/icons, src/components/pwa/RegisterSW.tsx (production only). /demo = src/app/demo (nine-step presenter). Kannada line = src/lib/xray/kannada.ts, shown under the headline in XRay.tsx.

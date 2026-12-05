@@ -1,6 +1,7 @@
 import { Check, Minus } from "lucide-react";
 import Link from "next/link";
 import {
+  Book3D,
   Guilloche,
   Microtext,
   PaperCard,
@@ -15,6 +16,45 @@ import {
   PUBLIC_ORIGIN,
   keyFingerprint,
 } from "@/lib/trust";
+
+const NAV = [
+  { href: "/xray", label: "X-Ray" },
+  { href: "/mail", label: "Mail" },
+  { href: "/register", label: "Register" },
+  { href: "/college", label: "College" },
+  { href: "/admin", label: "Admin" },
+];
+
+const BOOKS = [
+  {
+    href: "/xray",
+    kicker: "Vol. I · Anyone",
+    title: "Scan a paper",
+    body: "One photo shows which printed field was changed.",
+    seed: "book-xray",
+  },
+  {
+    href: "/mail",
+    kicker: "Vol. II · Anyone",
+    title: "Drop an email",
+    body: "Was the offer letter changed after it was sent?",
+    seed: "book-mail",
+  },
+  {
+    href: "/college",
+    kicker: "Vol. III · College",
+    title: "College portal",
+    body: "Enter a class’s marks; every certificate is sealed.",
+    seed: "book-college",
+  },
+  {
+    href: "/register",
+    kicker: "Vol. IV · Public",
+    title: "The register",
+    body: "Every certificate number, chained and checkable.",
+    seed: "book-register",
+  },
+];
 
 const STEPS = [
   {
@@ -58,9 +98,20 @@ export default function Home() {
         <span className="font-display text-2xl font-semibold tracking-tight">
           Pinocchio
         </span>
-        <span className="ml-auto hidden font-mono text-[11px] text-ink-3 sm:inline">
-          Verify only at {PUBLIC_DOMAIN}
-        </span>
+        <nav
+          aria-label="Main"
+          className="ml-auto flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm"
+        >
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="py-1 text-ink-2 underline-offset-4 hover:text-ink hover:underline"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
       {/* Hero: the product explains itself with a caught forgery. */}
@@ -115,6 +166,32 @@ export default function Home() {
             cta="Drop an email"
             second
           />
+        </div>
+      </section>
+
+      {/* The shelf: every part of Pinocchio as a bound volume. */}
+      <section
+        aria-labelledby="shelf"
+        className="border-t border-rule bg-paper-2/40"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <h2
+            id="shelf"
+            className="font-display text-4xl font-medium tracking-tight sm:text-5xl"
+          >
+            The whole ledger
+          </h2>
+          <p className="mt-3 max-w-[44ch] text-ink-2">
+            Four volumes: two for anyone checking a paper or a letter, two for
+            the college that issues them.
+          </p>
+          <ul className="mt-12 grid grid-cols-1 justify-items-center gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {BOOKS.map((b, i) => (
+              <li key={b.href}>
+                <Book3D {...b} tone={i % 2 === 0 ? "ink" : "paper"} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

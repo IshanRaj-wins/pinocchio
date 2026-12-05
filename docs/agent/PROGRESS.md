@@ -2,6 +2,11 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 17:20 ishan: deck slides 5 and 6 redesigned (pitch only)
+- Slide 5 "We tried to break it ourselves": hero 4.8 s pen test (SGPA 9.20 vs sealed 7.20), then 8/8, 206 tests, 0 bytes; "Try to beat it" card unchanged. Slide 6: four audience columns, horizontal roadmap (revocation moved to Live today, P14), close + QR.
+- Verified: npx vitest run 206/206 (24 files) for the new FACTS row 6; deck built and rendered through PowerPoint (render.ps1), slides 5 and 6 checked by eye.
+- Not mine: the uncommitted src/app/admin, src/app/college, grades.ts, Book3D.tsx, page.tsx and brand/index.ts changes come from another session; not reviewed or tested here.
+
 ## 2026-12-05 16:50 khetan: Mail Seal retries a failed connection; honest message
 - 16:41-16:44 IST from Khetan's laptop: home page and /api/mail 0 of 12 (UND_ERR_CONNECT_TIMEOUT), github and google 12 of 12; all fine a few minutes later. So the requests never reached the server. Cause of the unreachability not known (this network, or Vercel blocking its address).
 - postMail now also tries once more after a failed connection; the page says it couldn't reach Pinocchio's server instead of blaming key lookups. This does not help during a long outage.
@@ -238,3 +243,10 @@ Project created from the vibe-kit template.
 - Cause (inferred, not seen on the phone): Android's BarcodeDetector corner points are used as the QR corners when the jsQR re-read around them fails. Evidence: only a translation error, jsQR path exact at 960 px and at 3000 px with a hint. Not confirmed on the device.
 - Fix: qr-search.ts findQrAnywhere now always gets corners from jsQR (hinted crops, then whole frame, then unhinted crops). If jsQR can't re-read it the phone's hit is returned with `approx: true`; XRay.tsx then draws no boxes (photo + table only) and skips the blur gate (edgeMm null). qr.ts QrHit.approx documents it.
 - Verified: vitest 110/110 (new: corners from jsQR not the phone's reader; approx flag), tsc, eslint clean. Not verified: on the phone after deploy.
+
+## 2026-12-05 17:10 ishan: college portal, admin page, 3D book shelf (final push)
+- /college: batch marks entry (5 subjects with credits, rows typed or pasted from a spreadsheet), SGPA on the 10-point scale and PASS (>=40 in every subject) worked out in src/lib/grades.ts, then one /api/sign call per student (mc-v1, same template and contract). 401/429 stop the batch. Results go into the same localStorage list /issue shows.
+- /admin: links to every tool plus RegisterView (imported as is).
+- Landing: nav links and a "whole ledger" shelf of four CSS 3D books (Book3D, motion in globals.css .book3d; still under reduced motion).
+- Verified: tsc, vitest 206/206 incl. grades.test.ts (hand-calculated), eslint on new files; Playwright on local dev: paste 3 rows gives 8.69 PASS / 5.44 FAIL / 10.00 PASS, wrong passcode stops with "Wrong passcode. Nothing was issued.", book turns on hover (computed transform), admin at 390 px.
+- Not verified: a real batch issue (prod register is append-only); local /api/register answers 500 (local env), so the register part of /admin was only seen on prod.
