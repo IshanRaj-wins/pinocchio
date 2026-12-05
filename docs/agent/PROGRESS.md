@@ -5,6 +5,12 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 11:40 ishan: P1 done
+- GEMINI_API_KEYS, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY added on Vercel Production (Preview skipped: only main deploys).
+- Pushes to main now auto-deploy (both P2 pushes did). Redeployed production with the new env: Ready in 47s, aliased to pinocchio-seal.vercel.app.
+- Verified: curl https://pinocchio-seal.vercel.app/ -> 200, landing copy present, CSP header present, no login wall.
+- Not verified: the Gemini and Supabase keys themselves (first used in P3 /api/ocr and Khetan's P12).
+
 ## 2026-12-05 11:20 ishan: P1 deploy leftovers (part)
 - Vercel project connected to GitHub (`vercel git connect`): pushes to main now deploy. pinocchio-seal.vercel.app was already on the project.
 - Khetan (Harshit-Khetan-31) is already a collaborator.

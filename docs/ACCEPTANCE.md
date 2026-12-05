@@ -13,7 +13,8 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Vercel project linked to GitHub (pushes to main deploy); domain pinocchio-seal.vercel.app on the project.
 - [x] Issuer env vars on Vercel (Production + Preview); `npm run build` client bundle has no PINOCCHIO_ISSUER_SECRET.
 - [x] Khetan is a repo collaborator.
-- [ ] GEMINI_API_KEYS and SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY on Vercel (Ishan pastes them at the `vercel env add` prompt).
+- [x] GEMINI_API_KEYS, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY on Vercel Production (Preview not set: we deploy only main).
+- [x] https://pinocchio-seal.vercel.app/ returns 200 with the landing page and CSP, no login wall.
 
 ## P2: Design system and landing page [ishan]
 - [x] DESIGN.md tokens exist as Tailwind classes (bg-paper, text-ink, text-seal…); fonts load through next/font (CSP font-src 'self').
