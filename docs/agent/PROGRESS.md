@@ -5,6 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 13:00 khetan: paper test passes: GENUINE on the clean print, FORGED on the pen forgery
+- Khetan printed BMSCE-2026-000003 twice and over-wrote SGPA 7.20 to 9.20 on one with a pen. Khetan reports /xray works on a phone.
+- Verified on PROD, both original 3000x4000 photos uploaded in Chromium at 390 px: clean = GENUINE 8/8 (4.6 s); forged = FORGED, "SGPA: printed 9.20. Sealed 7.20.", other 7 match (4.8 s).
+- One photo of each, one pen, one printer. Not verified: QR width with a ruler; other lighting or angles; which phone and whether its built-in reader was used.
+
 ## 2026-12-05 16:05 ishan: untracked probe file in src/lib/xray (not mine, left alone)
 - src/lib/xray/zz-probe.test.ts (untracked, 13:06) was written by another Claude session in this folder, not by this P5 session. It calls findQrInCrops with a hint argument and reads an image from another session's temp dir. I did not edit, run, commit or delete it. Whoever owns it: finish or delete it before pushing, so it doesn't land in `git add -A`. My P5 work is pushed (tag review-1 on 3c1c642, docs fix on 7bc37d1).
 
