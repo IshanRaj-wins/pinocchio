@@ -5,6 +5,13 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 10:35 ishan: P1 scaffold, harness, seal port, contracts, deploy (part, nearly done)
+- Next 16.5 app plus the vibe-kit harness in two-person mode (LANES, per-person handoff, /sync, seal-auditor, design-system/vercel-deploy/demo-check skills).
+- src/lib/seal.ts ported, locked. Verified: npm test, 16/16 against reference/test-vectors.json, including a node:crypto cross-check and a jsQR round trip.
+- trust.ts (issuer key bmsce-2026, pub 19d568db…), templates.ts (mc-v1 plus mm layout), contracts.ts, server helpers and CSP headers from pakka-saboot.
+- Deployed: https://pinocchio-three.vercel.app (200, CSP present). Issuer env vars set on Vercel.
+- Not done: Vercel GitHub auto-deploy (the app needs repo access), Khetan collaborator invite, GEMINI_API_KEYS and SUPABASE_* env vars, the pinocchio-seal.vercel.app domain.
+
 ## YYYY-MM-DD: P<n> <name> (done | part k | in progress)
 <one-line summary>
 - <change, with file paths and measured numbers>
