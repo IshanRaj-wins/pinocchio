@@ -49,7 +49,7 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given GET /api/register, then the whole snapshot comes back per contracts.ts with cache-control no-store; the handler takes no request, so there is no per-ID lookup; a database failure gives a generic 500.
 - [x] Given /register, when "Verify chain" is pressed, then every entry hash and link is recomputed on the device with no further request; an edited row is named; loading, empty and error states exist; 390 px has no horizontal overflow.
 - [x] Given scripts/seed-demo.mjs against a stub issuer, then it sends six valid certificates (one Ananya Rao, SGPA 7.20), prints their /c URLs, never prints the passcode, and stops at the first refusal.
-- [ ] Given the PROD URL, when the seed has run, then /register lists the six entries and "Verify chain" passes there.
+- [x] Given the PROD URL, when the seed has run, then /register lists the six entries and "Verify chain" passes there.
 
 ## P13: Mail Seal [khetan]
 - [ ] (draft with /task P13)

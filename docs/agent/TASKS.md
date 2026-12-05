@@ -12,7 +12,7 @@ The single backlog. Tick items here; log finished sessions in [PROGRESS.md](PROG
 - [ ] **P6** Offline OCR and PWA, demo screen, Kannada line [ishan]
 - [ ] **P10** Issuer console and api/sign [khetan]
 - [ ] **P11** Printable certificate page [khetan]
-- [ ] **P12** Register snapshot, register page, demo seed [khetan]
+- [x] **P12** Register snapshot, register page, demo seed [khetan]
 - [ ] **P13** Mail Seal [khetan]
 - [ ] **P14** Revoke, security headers, rate limits [khetan]
 - [ ] **P15** Judges' certificates [khetan]

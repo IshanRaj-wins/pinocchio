@@ -53,7 +53,7 @@
       "id": "P12",
       "name": "Register snapshot, register page, demo seed [khetan]",
       "acceptance": "docs/ACCEPTANCE.md#p12",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P13",

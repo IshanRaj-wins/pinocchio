@@ -5,6 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:12 khetan: P12 done (demo seed on prod)
+- Khetan ran scripts/seed-demo.mjs against prod; the register now holds BMSCE-2026-000003 to -000008, issued 06:39:00 to 06:39:02 UTC.
+- Verified on PROD in Playwright: /register shows "All 8 entries recompute and every link holds", none revoked.
+- Not verified: the printed /c URLs themselves were not opened; saving them is Khetan's step (the register cannot rebuild them).
+
 ## 2026-12-05 12:10 khetan: P12 slice K3 register (part: seed not run, prod not checked)
 - Built GET /api/register (whole snapshot, no-store, no per-ID lookup), register.ts read + verifyChain (WebCrypto), /register (ledger with chain links, Verify chain, honest limits) and scripts/seed-demo.mjs.
 - Verified: typecheck; vitest 82/82; eslint on the new files. Playwright on local dev against the real Supabase: 2 entries (BMSCE-2026-000001 at 11:41:25 IST, -000002 at 11:58:33 IST), "All 2 entries recompute and every link holds" (SQL hashes match the browser's), 0 console errors, no overflow at 390 px; tampered, empty and 500 replies faked in the browser show the right states.

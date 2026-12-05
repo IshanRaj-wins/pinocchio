@@ -4,16 +4,14 @@ _Updated: 2026-12-05 12:10_
 ## State
 - K1 (/issue, /api/sign) works: the register holds BMSCE-2026-000001 and -000002. P10 stays unticked until it is confirmed which was signed on prod.
 - K2 (/c) built; not printed on paper, not photographed, not opened on prod with a real seal. P11 unticked.
-- K3: GET /api/register, /register with Verify chain, scripts/seed-demo.mjs. Page and API checked on prod (2 entries, chain holds). The seed has NOT been run. P12 unticked until the prod line in ACCEPTANCE.md passes.
+- K3 done (P12 ticked): register page and API on prod; demo seed run, entries -000003 to -000008, chain of 8 verifies.
 - `scripts/spike-mail.mjs`: run only on an unsigned sample; real `.eml` files not tested yet.
 - Fresh clone: run `npx next typegen` once, or typecheck fails on `LayoutProps`.
 
 ## Next
-1. After seeding, open https://pinocchio-seal.vercel.app/register, press Verify chain, then tick P12.
-2. Seed once (adds 6 permanent register rows; save the printed /c URLs):
-   `node --env-file=.env.local scripts/seed-demo.mjs https://pinocchio-seal.vercel.app`
-3. On prod: print one /c page on A4 at 100%, check the QR is 48 mm wide with a ruler, photograph it.
-4. K4 (P13) Mail Seal, effort high. Upload: `<DropZone accept=".eml" title="…" />`.
+1. Keep the six /c URLs from the seed run in a local file (not committed). Re-seeding adds six new rows.
+2. On prod: print one /c page on A4 at 100%, check the QR is 48 mm wide with a ruler, photograph it.
+3. K4 (P13) Mail Seal, effort high. Upload: `<DropZone accept=".eml" title="…" />`.
 
 ## Requests for Ishan
 - Link /register from the landing page.
