@@ -2,6 +2,11 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 khetan: CI fix (.github/workflows/ci.yml)
+- CI stopped at typecheck (`Cannot find name 'LayoutProps'`): a fresh clone has no generated route types. Added a `next typegen` step, and moved CI from Node 20 to 22 (package.json engines >=22; vitest 5 needs 22.12+).
+- Before the push, at 9665109 locally: typecheck, vitest 178/178, eslint (0 errors, 1 old warning) passed; the four sample emails gave the expected verdicts on prod /api/mail. The CI result is only known from the run on GitHub.
+- For Ishan: this touches shared CI config.
+
 ## 2026-12-05 ishan (side chat): 6-slide judges' deck (pitch/Pinocchio-Deck.pptx), docs only
 - Generator pitch/build/build.js (pptxgenjs + sharp in pitch/build/package.json): security-print look, real prod screenshot, native architecture diagram, speaker notes (5:10 total). Numbers added to docs/FACTS.md rows 1-8.
 - Verified: validate.py passed; rendered all 6 slides through PowerPoint (pitch/render.ps1) and checked each for overflow. vitest 174/174 for the test count. Not committed.
