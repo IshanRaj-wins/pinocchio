@@ -5,6 +5,10 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:35 khetan: X-Ray QR miss reproduced on the original photo (cause narrowed, not fixed)
+- Ran jsQR (node + sharp) on Khetan's 3000x4000 screen photo: no hit on the whole page at any tried size; hit on a crop around the QR once resized and blurred. Pattern fits screen moire plus a dense (version 17) QR; not shown for paper.
+- Prototype in docs/agent/handoff/khetan-qr-spike.cjs finds it automatically (1 of 108 tries). qr.ts/capture.ts are Ishan's: not edited; request is in Khetan's handoff.
+
 ## 2026-12-05 12:20 khetan: first phone test of a real seal (part: /xray did not find the QR)
 - Khetan scanned the QR of BMSCE-2026-000003 (shown on a laptop screen) with a phone: prod /v showed "Signature valid, key pinned" with issuer, seal ID, Name and USN (screenshot; the other fields were below the fold).
 - Prod /xray on a photo of the whole page on the same screen: NOT SEALED, "No Pinocchio seal found in this photo". The photo shows strong moire; that this is the cause is a guess, not tested.
