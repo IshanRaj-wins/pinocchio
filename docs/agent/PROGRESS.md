@@ -9,6 +9,8 @@ Entry format:
 - Khetan scanned the QR of BMSCE-2026-000003 (shown on a laptop screen) with a phone: prod /v showed "Signature valid, key pinned" with issuer, seal ID, Name and USN (screenshot; the other fields were below the fold).
 - Prod /xray on a photo of the whole page on the same screen: NOT SEALED, "No Pinocchio seal found in this photo". The photo shows strong moire; that this is the cause is a guess, not tested.
 - Not verified: /xray on a paper print or a zoomed photo.
+## 2026-12-05 13:20 ishan: P4 overlay (in progress)
+- Spike on .playwright-mcp/cert-genuine.png: jsQR corners are the QR symbol's outer corners (3.785 px/mm); projecting the A4 page corners from the QR alone lands within ~1 px of the rendered page edges; jsQR's estimated bottom-right is 0.3 px from the affine prediction.
 
 ## 2026-12-05 12:12 khetan: P12 done (demo seed on prod)
 - Khetan ran scripts/seed-demo.mjs against prod; the register now holds BMSCE-2026-000003 to -000008, issued 06:39:00 to 06:39:02 UTC.
