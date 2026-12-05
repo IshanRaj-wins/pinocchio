@@ -9,6 +9,7 @@ Entry format:
 - Added xray/qr-search.ts: phone's BarcodeDetector first, then jsQR whole, then jsQR on area-resized, blurred crops of the busiest squares. Fixture: tests/fixtures/photos/screen-moire-000003.jpg.
 - Verified: vitest 101/101 (new: whole-frame read fails on the fixture, crop search reads it, signature verifies, corners on the QR); typecheck; eslint 0 errors. Local /xray in Chromium with the original 3000x4000 photo: seal found and verified in about 10 s, field boxes drawn; OCR is off locally.
 - Removed the earlier spike .cjs, which had made lint fail.
+- Verified on PROD (commit 2545a32), original photo uploaded in Chromium at 390 px: GENUINE, 8 of 8 fields match, boxes sit on the values, about 12 s from choosing the file.
 - Not verified: a phone; BarcodeDetector (absent on this laptop); paper; time on a photo with no QR.
 
 ## 2026-12-05 12:35 khetan: X-Ray QR miss reproduced on the original photo (cause narrowed, not fixed)
