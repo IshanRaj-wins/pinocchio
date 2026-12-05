@@ -23,6 +23,7 @@ export function DropZone({
   hint,
   chooseLabel = "Choose a file",
   icon,
+  secondary,
   className = "",
 }: {
   state: DropZoneState;
@@ -34,9 +35,15 @@ export function DropZone({
   hint?: ReactNode;
   chooseLabel?: string;
   icon?: ReactNode;
+  /**
+   * A second, quieter button with its own file type and no camera, e.g. "Choose a PDF" next to the
+   * photo button (with `capture` set, phones open the camera and never show the file picker).
+   */
+  secondary?: { label: string; accept: string };
   className?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const input2 = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
 
   return (
@@ -68,6 +75,20 @@ export function DropZone({
           e.target.value = "";
         }}
       />
+      {secondary && (
+        <input
+          ref={input2}
+          type="file"
+          accept={secondary.accept}
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => {
+            onFiles?.([...(e.target.files ?? [])]);
+            e.target.value = "";
+          }}
+        />
+      )}
 
       {state.kind === "empty" ? (
         <div className="flex flex-col items-center gap-3 py-4">
@@ -139,13 +160,24 @@ export function DropZone({
       )}
 
       {state.kind !== "reading" && (
-        <Button
-          className="mt-4 w-full sm:w-auto"
-          variant={state.kind === "empty" ? "primary" : "secondary"}
-          onClick={() => input.current?.click()}
-        >
-          {chooseLabel}
-        </Button>
+        <div className="mt-4 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <Button
+            className="w-full sm:w-auto"
+            variant={state.kind === "empty" ? "primary" : "secondary"}
+            onClick={() => input.current?.click()}
+          >
+            {chooseLabel}
+          </Button>
+          {secondary && (
+            <Button
+              className="w-full sm:w-auto"
+              variant="secondary"
+              onClick={() => input2.current?.click()}
+            >
+              {secondary.label}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

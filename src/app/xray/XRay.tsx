@@ -31,16 +31,33 @@ import {
 } from "@/lib/xray/homography";
 import { KANNADA_VERDICT } from "@/lib/xray/kannada";
 import { readViaServer, type ReadOutcome } from "@/lib/xray/ocr-client";
+import {
+  PDF_LONG_SIDES,
+  PdfError,
+  isPdf,
+  renderFirstPage,
+  warmPdf,
+} from "@/lib/xray/pdf";
 import type { QrHit } from "@/lib/xray/qr";
 import { readViaTesseract, warmTesseract } from "@/lib/xray/tesseract";
 import { getTemplate } from "@/lib/templates";
 import { runXray, type XrayResult, type XrayStep } from "@/lib/xray/run";
 import { TRUSTED_KEYS, keyFingerprint } from "@/lib/trust";
 
+/** Where the image came from: a photo, or page 1 of a PDF drawn on this phone. */
+type Source = "photo" | "pdf";
+
 type State =
   | { kind: "idle" }
+  | { kind: "opening-pdf"; name: string }
   | { kind: "working"; name: string; step: XrayStep; photo: string }
-  | { kind: "done"; result: XrayResult; photo: string; size: Size }
+  | {
+      kind: "done";
+      result: XrayResult;
+      photo: string;
+      size: Size;
+      from: Source;
+    }
   | { kind: "error"; name?: string; message: string };
 
 const STEPS: { step: XrayStep; text: string }[] = [
@@ -58,7 +75,18 @@ const SWEEP_MS = 1600;
 const IMPACT_MS = 230;
 
 const PRIVACY =
-  "The photo is sent only to read the text. The seal is checked on this phone.";
+  "The photo is sent only to read the text. The seal is checked on this phone. A PDF is drawn on this phone; only the picture of page 1 is sent, to read the text.";
+
+function pdfMessage(e: unknown): string {
+  if (e instanceof PdfError) {
+    if (e.reason === "password")
+      return "This PDF is locked with a password. Open it, save a copy without the password, and try that.";
+    if (e.reason === "too-large")
+      return "This PDF is larger than 20 MB. Choose the certificate PDF itself.";
+    if (e.reason === "empty") return "This PDF has no pages.";
+  }
+  return "This PDF couldn't be opened. Try another copy, or photograph the printed paper.";
+}
 
 /**
  * The server reader first (best accuracy). If it is offline, busy or switched off, the reader on this
@@ -99,56 +127,84 @@ export function XRay() {
     const conn = (navigator as { connection?: { saveData?: boolean } })
       .connection;
     if (!navigator.onLine || conn?.saveData) return;
-    const t = window.setTimeout(
-      () => void warmTesseract().catch(() => {}),
-      2500,
-    );
+    const t = window.setTimeout(() => {
+      void warmTesseract().catch(() => {});
+      void warmPdf().catch(() => {});
+    }, 2500);
     return () => window.clearTimeout(t);
   }, []);
 
   async function check(files: File[]) {
     const file = files[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    primeAudio(); // inside the tap: iOS only starts audio from a user gesture
+    const id = ++runId.current;
+    const from: Source = (await isPdf(file)) ? "pdf" : "photo";
+    if (from === "photo" && !file.type.startsWith("image/")) {
       setState({
         kind: "error",
         name: file.name,
-        message: "That isn't a photo. Choose a JPEG or PNG of the certificate.",
+        message:
+          "That isn't a photo or a PDF. Choose a JPEG, PNG or PDF of the certificate.",
       });
       return;
     }
-    primeAudio(); // inside the tap: iOS only starts audio from a user gesture
-    const id = ++runId.current;
-    if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
-    const url = URL.createObjectURL(file);
-    photoUrl.current = url;
-    setState({ kind: "working", name: file.name, step: "qr", photo: url });
-
-    try {
-      const photo = await loadPhoto(file);
-      const size = { width: photo.width, height: photo.height };
-      const result = await runXray({
-        trustedKeys: TRUSTED_KEYS,
-        findQr: () => findQrInPhoto(photo),
-        readFields: (tpl, qr) => readPrinted(photo, tpl, qr),
-        edgeMm: (template, qr) =>
-          qr.approx ? null : photoEdgeMm(photo, template, qr.corners),
-        onStep: (step) => {
+    // A PDF is drawn small first (the size the readers read best); only if no seal is found there,
+    // e.g. a scanned page with a small QR, is it drawn again larger.
+    const sizes = from === "pdf" ? PDF_LONG_SIDES : [0];
+    for (let i = 0; i < sizes.length; i++) {
+      let image: Blob = file;
+      if (from === "pdf") {
+        setState({ kind: "opening-pdf", name: file.name });
+        try {
+          image = await renderFirstPage(file, sizes[i]);
+        } catch (e) {
           if (runId.current === id)
-            setState({ kind: "working", name: file.name, step, photo: url });
-        },
-      });
-      photo.bitmap.close();
-      if (runId.current === id)
-        setState({ kind: "done", result, photo: url, size });
-    } catch {
-      if (runId.current === id)
-        setState({
-          kind: "error",
-          name: file.name,
-          message:
-            "This photo couldn't be opened. Try a JPEG, or take the photo again.",
+            setState({
+              kind: "error",
+              name: file.name,
+              message: pdfMessage(e),
+            });
+          return;
+        }
+        if (runId.current !== id) return;
+      }
+      if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
+      const url = URL.createObjectURL(image);
+      photoUrl.current = url;
+      setState({ kind: "working", name: file.name, step: "qr", photo: url });
+
+      try {
+        const photo = await loadPhoto(image);
+        const size = { width: photo.width, height: photo.height };
+        const result = await runXray({
+          trustedKeys: TRUSTED_KEYS,
+          findQr: () => findQrInPhoto(photo),
+          readFields: (tpl, qr) => readPrinted(photo, tpl, qr),
+          edgeMm: (template, qr) =>
+            qr.approx ? null : photoEdgeMm(photo, template, qr.corners),
+          onStep: (step) => {
+            if (runId.current === id)
+              setState({ kind: "working", name: file.name, step, photo: url });
+          },
         });
+        photo.bitmap.close();
+        if (runId.current !== id) return;
+        if (!result.qr && i < sizes.length - 1) continue; // no seal: draw the page larger
+        setState({ kind: "done", result, photo: url, size, from });
+        return;
+      } catch {
+        if (runId.current === id)
+          setState({
+            kind: "error",
+            name: file.name,
+            message:
+              from === "pdf"
+                ? "Page 1 of this PDF couldn't be checked. Try another copy, or photograph the printed paper."
+                : "This photo couldn't be opened. Try a JPEG, or take the photo again.",
+          });
+        return;
+      }
     }
   }
 
@@ -172,13 +228,19 @@ export function XRay() {
         </>
       )}
 
-      {(state.kind === "idle" || state.kind === "error") && (
+      {(state.kind === "idle" ||
+        state.kind === "error" ||
+        state.kind === "opening-pdf") && (
         <DropZone
           className="mt-8 max-w-2xl"
           state={dropState(state)}
           onFiles={check}
           accept="image/*"
           capture="environment"
+          secondary={{
+            label: "Or choose a PDF",
+            accept: "application/pdf,.pdf",
+          }}
           title="Take a photo of the certificate"
           hint={PRIVACY}
           chooseLabel={
@@ -205,6 +267,7 @@ export function XRay() {
           result={state.result}
           photo={state.photo}
           size={state.size}
+          from={state.from}
           onAgain={reset}
         />
       )}
@@ -215,6 +278,12 @@ export function XRay() {
 function dropState(s: State): DropZoneState {
   if (s.kind === "error")
     return { kind: "error", name: s.name, message: s.message };
+  if (s.kind === "opening-pdf")
+    return {
+      kind: "reading",
+      name: s.name,
+      detail: "Drawing page 1 on this phone…",
+    };
   return { kind: "empty" };
 }
 
@@ -317,13 +386,18 @@ function Result({
   result,
   photo,
   size,
+  from,
   onAgain,
 }: {
   result: XrayResult;
   photo: string;
   size: Size;
+  from: Source;
   onAgain: () => void;
 }) {
+  // The footer names what actually travelled: a PDF itself never leaves the phone, only its picture.
+  const what = from === "pdf" ? "The picture of page 1" : "The photo";
+  const pdfNote = from === "pdf" ? " The PDF itself stayed on this phone." : "";
   const overlay = useMemo(() => overlayFor(result, size), [result, size]);
   const stampDelay = overlay ? SWEEP_MS : 0;
 
@@ -469,13 +543,13 @@ function Result({
           <p className="mt-1">
             {read?.kind === "read" && read.source === "tesseract"
               ? read.sentToServer
-                ? "The photo went to our server, which couldn't read it, so a reader on this phone read the text instead. The seal was checked on this phone."
-                : "The photo never left this phone. A reader on the phone read the text, and the seal was checked here too."
+                ? `${what} went to our server, which couldn't read it, so a reader on this phone read the text instead. The seal was checked on this phone.${pdfNote}`
+                : `${what} never left this phone. A reader on the phone read the text, and the seal was checked here too.`
               : read?.kind === "read"
-                ? `The photo went to our server and ${read.model} only to read the text. The seal and its values stayed on this phone.`
+                ? `${what} went to our server and ${read.model} only to read the text. The seal and its values stayed on this phone.${pdfNote}`
                 : result.qr
-                  ? "The seal was checked on this phone. The photo wasn't read by a server."
-                  : "Nothing was sent: no seal was found, so the photo stayed on this phone."}
+                  ? `The seal was checked on this phone. ${what} wasn't read by a server.`
+                  : `Nothing was sent: no seal was found, so ${what.toLowerCase()} stayed on this phone.`}
           </p>
         </div>
       </footer>

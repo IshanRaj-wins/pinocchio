@@ -21,6 +21,14 @@ import { MAX_EDGE_MM } from "./sharpness";
 /** Below this the reading counts as "unreadable" (CAN'T TELL), never as a match or a mismatch. */
 export const MIN_CONFIDENCE = 0.6;
 
+/**
+ * The on-phone reader's confidence needed before a value that DIFFERS from the seal counts as a
+ * change. Measured: tesseract read the "." in "9.90" as "2" ("92.90") at 72-80 on clean PDF renders
+ * (one genuine page came out FORGED at 80); right reads scored 84-94. A misread that happens to equal
+ * the sealed value is far less likely than one that doesn't, so a match keeps the normal gate.
+ */
+export const MIN_TESS_MISMATCH = 0.9;
+
 export interface FieldCheck {
   key: string;
   label: string;
@@ -166,7 +174,7 @@ export async function runXray(deps: XrayDeps): Promise<XrayResult> {
 
   deps.onStep?.("compare");
   const fields: FieldCheck[] = template.fields.map((f) => {
-    let r = reads[f.key];
+    let r: OcrFieldRead | undefined = reads[f.key];
     const sealed = sealedValue(v.payload!, f);
     // The on-phone reader splits words ("PA SS", "B.E.CS"). Spacing alone is never a forgery, so a
     // read that differs from the seal only in spaces counts as the sealed text. Any other
@@ -178,6 +186,17 @@ export async function runXray(deps: XrayDeps): Promise<XrayResult> {
       normalize(r.value, "exact") === normalize(sealed, "exact")
     )
       r = { ...r, value: sealed };
+    let result = compareField(sealed, r, f.kind, MIN_CONFIDENCE);
+    // An unsure on-phone read never makes a FORGED: see MIN_TESS_MISMATCH.
+    if (
+      result === "mismatch" &&
+      read.kind === "read" &&
+      read.source === "tesseract" &&
+      (r?.confidence ?? 0) < MIN_TESS_MISMATCH
+    ) {
+      result = "unreadable";
+      r = undefined;
+    }
     return {
       key: f.key,
       label: f.label,
@@ -185,7 +204,7 @@ export async function runXray(deps: XrayDeps): Promise<XrayResult> {
       sealed,
       printed: r?.value ?? null,
       confidence: r?.confidence ?? 0,
-      result: compareField(sealed, r, f.kind, MIN_CONFIDENCE),
+      result,
     };
   });
   const results = Object.fromEntries(fields.map((f) => [f.key, f.result]));

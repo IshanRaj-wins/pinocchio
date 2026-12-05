@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 ishan (side chat): 6-slide judges' deck (pitch/Pinocchio-Deck.pptx), docs only
+- Generator pitch/build/build.js (pptxgenjs + sharp in pitch/build/package.json): security-print look, real prod screenshot, native architecture diagram, speaker notes (5:10 total). Numbers added to docs/FACTS.md rows 1-8.
+- Verified: validate.py passed; rendered all 6 slides through PowerPoint (pitch/render.ps1) and checked each for overflow. vitest 174/174 for the test count. Not committed.
+
+## 2026-12-05 14:25 ishan: P7 PDF upload in X-Ray (done, software side)
+- pdfjs-dist 6.5.438, loaded only for a PDF; module worker is one /_next/static/media file; no eval, so no CSP change. src/lib/xray/pdf.ts draws page 1 on the device at 1600 px, then 3000 px if no seal is found (scans); XRay.tsx runs the usual steps on that image. DropZone has an optional second button ("Or choose a PDF"), because `capture` makes phones skip the file picker. Footer says the PDF itself stays on the phone.
+- Found and fixed a P6 risk: tesseract read "9.90" as "92.90" at confidence 72-80 on clean renders, and one genuine PDF came out FORGED at 80. run.ts now needs on-phone confidence >= 0.9 (MIN_TESS_MISMATCH) before a differing value counts as changed; below that it is CAN'T TELL. Regression test in run.test.ts.
+- Verified in Chromium: dev, local Gemini off (phone reader): vector print-to-PDF genuine GENUINE 8/8, edited SGPA 9.99 FORGED; scanned-style PDF forged FORGED, genuine CAN'T TELL (USN unsure); cert PNGs unchanged (GENUINE / FORGED). Prod build: network off and HTTP cache disabled, edited PDF FORGED, 0 /api requests, worker in the SW cache. typecheck, vitest 178/178, eslint, next build ok. 390 px: no overflow.
+- Not verified: a real phone; Gemini on a PDF (prod); a PDF from another tool than Chromium's print.
+
 ## 2026-12-05 khetan: in progress, clearer sample-email labelling on /mail (uncommitted)
 - Found uncommitted at the start of a chat that only explained Mail Seal for the pitch: MailResult.tsx shows a "Sample email · not a real company check" box (the unsigned sample too), verify.ts words a sample pass as sample only, demo.test.ts has a test for that wording.
 - Not verified in this chat: no typecheck, tests or browser run. Not committed or deployed.

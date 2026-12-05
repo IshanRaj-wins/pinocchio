@@ -147,6 +147,36 @@ describe("runXray", () => {
     expect(server.verdict).toBe("FORGED");
   });
 
+  it("on-phone reader: an unsure value that differs gives CAN'T TELL, never FORGED", async () => {
+    const phone = (over: Record<string, Partial<OcrFieldRead>>) => {
+      const r = honestRead(over);
+      return r.kind === "read" ? { ...r, source: "tesseract" as const } : r;
+    };
+    // Seen on a genuine PDF render: "7.20" read as "72.20" at tesseract confidence 80.
+    const misread = await runXray(
+      deps(hit(URL_OK), phone({ sgpa: { value: "72.20", confidence: 0.8 } })),
+    );
+    expect(misread.verdict).toBe("CANT_TELL");
+    expect(misread.fields[0]).toMatchObject({
+      key: "sgpa",
+      result: "unreadable",
+      printed: null,
+    });
+    // The same read from the server reader is not affected by this rule.
+    const server = await runXray(
+      deps(
+        hit(URL_OK),
+        honestRead({ sgpa: { value: "72.20", confidence: 0.8 } }),
+      ),
+    );
+    expect(server.verdict).toBe("FORGED");
+    // A sure on-phone read that differs is still a forgery.
+    const sure = await runXray(
+      deps(hit(URL_OK), phone({ sgpa: { value: "9.20", confidence: 0.9 } })),
+    );
+    expect(sure.verdict).toBe("FORGED");
+  });
+
   it("CAN'T TELL when the reader is unavailable, and says why", async () => {
     const r = await runXray(
       deps(hit(URL_OK), { kind: "none", reason: "quota" }),

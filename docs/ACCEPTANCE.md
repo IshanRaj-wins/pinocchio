@@ -58,6 +58,14 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given /demo, then the nine-step running order shows, arrow keys and buttons move through it, the badge turns amber when the phone is offline, and 390 px has no horizontal overflow.
 - [ ] Not run: airplane mode on a real phone (Android and iPhone), the installed app from the home screen, the Vercel deploy of this slice, the Kannada wording checked by a Kannada reader, the 7 MB first-visit download on mobile data.
 
+## P7: X-Ray accepts a PDF [ishan]
+- [x] Given a certificate PDF chosen with "Or choose a PDF", then page 1 is drawn on the device (pdf.js, nothing sent but the picture of page 1, only to read the text) and the usual X-Ray steps run: Chromium print-to-PDF of /c gives GENUINE 8 of 8; the same with SGPA edited to 9.99 gives FORGED "SGPA: printed 9.99. Sealed 9.90." (local, phone reader).
+- [x] Given a scanned-style PDF whose QR is too small at 1600 px, then it is drawn again at 3000 px and the seal is found (cert-forged.pdf gives FORGED).
+- [x] Given an unsure on-phone read that differs from the seal (confidence under 0.9), then CAN'T TELL, never FORGED (run.test.ts).
+- [ ] Given a locked, empty, broken or >20 MB PDF, or another file type, then an amber message says what to do; no verdict (in code, not run in a browser).
+- [x] Given the production build offline after one online visit (HTTP cache disabled), then the edited PDF still gives FORGED with no /api request; the pdf.js worker is in the service worker cache.
+- [ ] Not run: a PDF on a real phone (Android file picker, iOS Files), Gemini reading a PDF on PROD, PDFs made by other tools (Word, a college ERP), and the password and broken-file messages (wording checked in code only).
+
 ## P10: Issuer console and api/sign [khetan]
 - [ ] (draft with /task P10)
 

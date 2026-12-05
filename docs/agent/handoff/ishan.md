@@ -1,7 +1,8 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 16:50_
+_Updated: 2026-12-05 14:25 (P7)_
 
 ## State
+- **P7 PDF upload done (software side).** src/lib/xray/pdf.ts (pdf.js, page 1 at 1600 px, again at 3000 px if no seal is found), XRay.tsx "opening-pdf" state and footer wording, DropZone `secondary` button. run.ts MIN_TESS_MISMATCH = 0.9: an unsure on-phone read that differs gives CAN'T TELL, not FORGED (it had made one genuine PDF FORGED). Test PDFs (gitignored): .playwright-mcp/vec-genuine.pdf, vec-forged.pdf (print of /c, SGPA 9.99), cert-genuine.pdf, cert-forged.pdf (scanned style).
 - P1, P2, P3, P5 done (P5 software side; tag review-1). P4 done except phone-only items. **P6 software side done and pushed** (commit 54c2198 for the offline reader + PWA; /demo and the Kannada line are in the commit after it).
 - P6: offline reader = src/lib/xray/rectify.ts + tesseract.ts, self-hosted in public/ocr (~15 MB); XRay.tsx readPrinted() tries the server first, then the phone. PWA = src/app/manifest.ts, public/sw.js, public/icons, src/components/pwa/RegisterSW.tsx (production only). /demo = src/app/demo (nine-step presenter). Kannada line = src/lib/xray/kannada.ts, shown under the headline in XRay.tsx.
 - Verified in Chromium on a production build: network off, /xray opens from cache, forged gives FORGED, genuine gives GENUINE 8 of 8, no /api request. NOT verified on a real phone.
@@ -14,7 +15,10 @@ _Updated: 2026-12-05 16:50_
 - A Kannada reader should check src/lib/xray/kannada.ts (four short lines).
 - iOS: tesseract keeps its language data in IndexedDB, which Safari can evict; after eviction it refetches /ocr/eng.traineddata.gz (online only).
 
-## Next: P7 PDF upload in X-Ray [ishan] (the user asked for it after P6; needs a PDF renderer dep: check package size and the CSP first; X-Ray must render page 1 to an image on the device, then run the same steps).
+- PDF on a phone: on PROD /xray tap "Or choose a PDF", pick a certificate PDF (Android Files, iOS Files). Expect the same verdict as on desktop. Also one PDF made by another tool (Word "Save as PDF").
+
+## Next
+- No phase of mine is left unticked except P4 (phone-only items). Ask the user what's next; candidates: phone tests above, the password and broken-PDF messages in a browser, two fonts (Kannada?) missing from the SW cache offline (ERR_FAILED on two .woff2 files in /_next/static/media; pre-existing, public/sw.js only caches fonts the precached pages name).
 
 ## Watch out for
 - src/lib/seal.ts is locked. MUDRE1: and M1. stay.
