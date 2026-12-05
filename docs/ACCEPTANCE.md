@@ -48,7 +48,7 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [ ] Phone only: tilted (~30°) and rotated (90°) photo, thunk and vibration, BarcodeDetector, camera app scanning a printed QR (user or C).
 - [ ] Not run: pasted QR on another page (needs a second sealed certificate render), Mail Seal (/mail is 404 on prod: Khetan's P13), airplane mode (P6).
 - [ ] Backup video recorded (user or C); shot list in docs.
-- [x] Gate green (typecheck, lint, 109 tests; build runs in CI) and tag review-1 on 218207b plus docs.
+- [x] Gate green (typecheck, lint, 109 tests; build runs in CI) and tag review-1 on 3c1c642.
 
 ## P6: Offline OCR and PWA, demo screen, Kannada line [ishan]
 - [ ] (draft with /task P6)
