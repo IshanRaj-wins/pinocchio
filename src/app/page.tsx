@@ -1,4 +1,5 @@
 import { Check, Minus } from "lucide-react";
+import Link from "next/link";
 import {
   Guilloche,
   Microtext,
@@ -168,7 +169,13 @@ export default function Home() {
           <p>
             Verify only at{" "}
             <span className="font-mono text-ink">{PUBLIC_DOMAIN}</span>. Any
-            other address is not us.
+            other address is not us.{" "}
+            <Link
+              href="/register"
+              className="underline underline-offset-4 hover:text-ink"
+            >
+              Public register
+            </Link>
           </p>
           <p className="font-mono text-xs text-ink-3">
             Issuer key {ISSUER.kid} · {fp}

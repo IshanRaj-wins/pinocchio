@@ -35,10 +35,10 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given a photo with a valid seal, when X-Ray finishes, then every field's value box is drawn from the QR's 4 corners only (no AI boxes) and covers its printed value at 1440 and 390 px (cert-forged.png render, local).
 - [x] Given a changed field, then its box is red, thicker and filled, with a nose line to a "sealed <value>" tag (SGPA 9.99 vs sealed 9.90, local, OCR reply intercepted in the test browser).
 - [ ] Given a tilted (~30°) or rotated (90°) real phone photo on the Vercel URL, then the boxes still land on the values (P5 phone tests).
-- [ ] Given a projection that fails the sanity check, then the photo is shown without boxes and the verdict and table are unchanged (unit-tested null path; UI fallback not seen in a browser).
+- [x] Given a projection that fails the sanity check, then the photo is shown without boxes and the verdict and table are unchanged (unit-tested null path; seen in local Chromium with a photo cropped to the QR only: FORGED and the table intact, 0 boxes, "The fields couldn't be mapped onto this photo", OCR reply intercepted).
 - [x] The UV sweep reveals the boxes top to bottom, then the stamp lands (stamp waits for the sweep; 0 console errors).
 - [ ] The thunk sound and Android vibration fire at the stamp's impact (not heard/felt yet: needs a real phone).
-- [ ] Reduced motion: no sweep or shake, boxes at once (relies on the global reduced-motion rule; not checked in a browser).
+- [x] Reduced motion: no sweep or shake, boxes at once (local Chromium with prefers-reduced-motion emulated, cert-forged.png, OCR reply intercepted: FORGED, 8 boxes, every animation 1 ms and finished 2.5 s after the upload).
 
 ## P5: Review freeze, phone tests, backup video [ishan]
 - [ ] (draft with /task P5)

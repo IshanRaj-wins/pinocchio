@@ -5,6 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 14:20 ishan: P4 leftovers (landing /register link, reduced motion, no-boxes fallback)
+- Landing footer now links to /register (Khetan's request). Pulled Khetan's qr-search fix first: typecheck and vitest 101/101 pass.
+- Verified in local Chromium (dev server, OCR reply intercepted because local has no Gemini key): with reduced motion emulated, cert-forged.png gives FORGED, 8 boxes, every animation 1 ms and finished; with a photo cropped to the QR only (sharp, 4x), the verdict and table are unchanged, 0 boxes, and the page says the fields could not be mapped; 0 console warnings or errors.
+- Not verified: prod with real Gemini; real tilted or rotated phone photos; sound and vibration; BarcodeDetector on a real phone (Khetan's new path).
+
 ## 2026-12-05 12:45 khetan: P3 fix, X-Ray finds the QR in the screen photo (Ishan asked Khetan to fix it)
 - Added xray/qr-search.ts: phone's BarcodeDetector first, then jsQR whole, then jsQR on area-resized, blurred crops of the busiest squares. Fixture: tests/fixtures/photos/screen-moire-000003.jpg.
 - Verified: vitest 101/101 (new: whole-frame read fails on the fixture, crop search reads it, signature verifies, corners on the QR); typecheck; eslint 0 errors. Local /xray in Chromium with the original 3000x4000 photo: seal found and verified in about 10 s, field boxes drawn; OCR is off locally.

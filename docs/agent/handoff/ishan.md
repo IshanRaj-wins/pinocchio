@@ -1,13 +1,14 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 13:45_
+_Updated: 2026-12-05 14:20_
 
 ## State
 - P1, P2, P3 done. P3 verified on prod with real seal BMSCE-2026-000002 (/v valid; /xray GENUINE 8/8 and FORGED SGPA 9.99 vs 9.90).
 - Test images (gitignored): .playwright-mcp/cert-genuine.png, cert-forged.png. Seal URL: decode the QR in cert-genuine.png.
 
-## Now: P4 overlay built (see ACCEPTANCE P4 for what's ticked)
-- homography.ts + tests, UVScanPhoto (zoomed overlay), Stamp delayMs, feedback.ts (thunk + vibrate). Verified locally with the OCR reply intercepted.
-- Left: check on prod with real Gemini (genuine + forged images), then real phone photos (tilted 30°, rotated 90°, far) in P5. Sound/vibration only testable on a phone.
+## Now: P4 nearly done (see ACCEPTANCE P4)
+- Ticked locally: reduced motion, no-boxes fallback. Landing footer links /register.
+- Khetan fixed the QR miss on screen photos (src/lib/xray/qr-search.ts, BarcodeDetector first). Not run on a real phone.
+- Left for P4: prod check with real Gemini (genuine + forged images, after the push deploys); real tilted/rotated phone photos, thunk and vibration need a phone (do them in P5 with Khetan's phone).
 
 ## Next: P5 review freeze [ishan] (Sonnet, medium)
 
