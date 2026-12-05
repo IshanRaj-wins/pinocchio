@@ -135,3 +135,9 @@ Project created from the vibe-kit template.
 - Harness: CLAUDE.md, AGENTS.md, .claude/{settings.json, project.json, hooks, skills, agents}, docs/agent/*, features.json, scripts/gate.mjs.
 - Verified: hook smoke test (kit/test-hooks.mjs) passed
 - Not checked: gate commands against real code (no code yet).
+
+## 2026-12-05 13:10 ishan: overlay boxes in the wrong place on a real Android phone
+- Symptom (phone screenshot, forged SGPA 9.20 photo): boxes have the right size and tilt but sit about 7 rows up and 55 mm left of the printed values; the zoomed view cut the QR off. Same photo run through jsQR in node (probe, not committed): Name box lands on the Name row, so homography.ts and the overlay maths are right.
+- Cause (inferred, not seen on the phone): Android's BarcodeDetector corner points are used as the QR corners when the jsQR re-read around them fails. Evidence: only a translation error, jsQR path exact at 960 px and at 3000 px with a hint. Not confirmed on the device.
+- Fix: qr-search.ts findQrAnywhere now always gets corners from jsQR (hinted crops, then whole frame, then unhinted crops). If jsQR can't re-read it the phone's hit is returned with `approx: true`; XRay.tsx then draws no boxes (photo + table only) and skips the blur gate (edgeMm null). qr.ts QrHit.approx documents it.
+- Verified: vitest 110/110 (new: corners from jsQR not the phone's reader; approx flag), tsc, eslint clean. Not verified: on the phone after deploy.

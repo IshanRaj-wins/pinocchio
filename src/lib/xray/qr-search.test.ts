@@ -98,8 +98,20 @@ describe("findQrAnywhere", () => {
       frames: () => [blank(600, 800)],
       detail: () => blank(600, 800),
     });
-    expect(hit).toEqual(native);
+    expect(hit).toEqual({ ...native, approx: true });
   });
+
+  it("takes the corners from jsQR, not from the phone's reader", async () => {
+    const real = await findQrInCrops(big);
+    const wrong: QrHit = { ...real!, corners: native.corners };
+    const hit = await findQrAnywhere({
+      native: async () => wrong,
+      frames: () => [blank(600, 800)],
+      detail: () => big,
+    });
+    expectTheSeal(hit);
+    expect(hit?.approx).toBeUndefined();
+  }, 60_000);
 
   it("carries on without the phone's reader when it fails", async () => {
     const hit = await findQrAnywhere({

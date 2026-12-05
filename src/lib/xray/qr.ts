@@ -19,6 +19,12 @@ export interface QrHit {
   corners: QrCorners;
   /** Long side (px) of the frame the QR was found in. */
   foundAt: number;
+  /**
+   * true: the text is the phone's own reader's and the corners are its too. They are not trusted to
+   * place boxes or measure blur (on a real Android phone they put every box in the wrong place);
+   * only jsQR's corners are. Leave unset for a jsQR hit.
+   */
+  approx?: true;
 }
 
 /** RGBA pixels of the photo scaled so its long side is `longSide`; `scale` = frame px / original px. */

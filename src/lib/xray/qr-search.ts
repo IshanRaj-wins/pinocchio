@@ -248,14 +248,20 @@ function boundsOf(hit: QrHit): Box {
 
 /**
  * Phone's reader first, then jsQR on the whole photo, then jsQR on enhanced crops. When the phone's
- * reader hits, the crops around it are still tried: jsQR's corners follow the code's own orientation,
- * which the overlay relies on.
+ * reader hits, jsQR is still run (around the phone's box, then everywhere) to get the corners: the
+ * overlay and the blur check rely on jsQR's corners following the code's own orientation, and the
+ * phone's own corners were seen far off the printed QR. If jsQR cannot re-read it, the phone's hit is
+ * returned marked `approx`: its text is good for the seal check, its corners are not used.
  */
 export async function findQrAnywhere(deps: SearchDeps): Promise<QrHit | null> {
   const seen = await deps.native().catch(() => null);
-  if (seen) {
-    const again = await findQrInCrops(deps.detail(), boundsOf(seen));
-    return again && again.text === seen.text ? again : seen;
+  if (!seen) {
+    return findQr(deps.frames()) ?? (await findQrInCrops(deps.detail()));
   }
-  return findQr(deps.frames()) ?? (await findQrInCrops(deps.detail()));
+  const detail = deps.detail();
+  const exact =
+    (await findQrInCrops(detail, boundsOf(seen))) ??
+    findQr(deps.frames()) ??
+    (await findQrInCrops(detail));
+  return exact && exact.text === seen.text ? exact : { ...seen, approx: true };
 }

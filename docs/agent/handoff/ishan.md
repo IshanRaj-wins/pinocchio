@@ -12,6 +12,8 @@ _Updated: 2026-12-05 15:55_
 - Backup video (screen recording): genuine run, forged run with the red box, /v truth card.
 - Not run: pasted QR (needs a second sealed certificate render), Mail Seal (/mail is 404 on prod until Khetan's P13), airplane mode (P6).
 
+- Re-test the overlay on the Android phone after this deploy (forged 9.20 photo): boxes should sit on the values. If the phone's reader was the cause they do; if boxes vanish, jsQR couldn't re-read that photo and the photo shows without boxes (`approx`).
+
 ## Next: P6 offline OCR and PWA, demo screen, Kannada line [ishan] (after the 15:00 review)
 
 ## Watch out for

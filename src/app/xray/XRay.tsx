@@ -91,7 +91,8 @@ export function XRay() {
         trustedKeys: TRUSTED_KEYS,
         findQr: () => findQrInPhoto(photo),
         readFields: (tpl) => readViaServer(ocrJpeg(photo), tpl),
-        edgeMm: (template, qr) => photoEdgeMm(photo, template, qr.corners),
+        edgeMm: (template, qr) =>
+          qr.approx ? null : photoEdgeMm(photo, template, qr.corners),
         onStep: (step) => {
           if (runId.current === id)
             setState({ kind: "working", name: file.name, step, photo: url });
@@ -225,6 +226,8 @@ function overlayFor(
   size: Size,
 ): { quads: ScanQuad[]; view: ViewRect } | null {
   if (!result.qr || !result.template || result.fields.length === 0) return null;
+  // Corners from the phone's own reader are not trusted to place boxes: show the photo, no boxes.
+  if (result.qr.approx) return null;
   const quads = fieldQuads(result.template, result.qr.corners, size);
   if (!quads) return null;
   const byKey = new Map(result.fields.map((f) => [f.key, f]));
