@@ -1,0 +1,65 @@
+{
+  "name": "Pinocchio",
+  "profile": "node",
+  "codePaths": [
+    "src/",
+    "tests/",
+    "public/",
+    "scripts/",
+    "supabase/",
+    "package.json",
+    "next.config.ts",
+    "tsconfig.json"
+  ],
+  "lockedPaths": [
+    "reference/",
+    "src/lib/seal.ts",
+    "src/lib/seal.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "typecheck",
+      "cmd": "npm run typecheck --if-present",
+      "ifExists": "package.json"
+    },
+    {
+      "name": "lint",
+      "cmd": "npm run lint --if-present",
+      "ifExists": "package.json"
+    },
+    {
+      "name": "test",
+      "cmd": "npm test --if-present --silent",
+      "ifExists": "package.json"
+    },
+    {
+      "name": "build",
+      "cmd": "npm run build --if-present",
+      "ifExists": "package.json",
+      "ciOnly": true
+    }
+  ],
+  "format": [
+    {
+      "ext": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".css",
+        ".json"
+      ],
+      "cmd": [
+        "npx",
+        "--no-install",
+        "prettier",
+        "--write",
+        "--log-level",
+        "warn",
+        "{file}"
+      ]
+    }
+  ],
+  "blockedCommands": []
+}

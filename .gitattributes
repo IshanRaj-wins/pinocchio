@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.pptx binary
+
+# Two people append to these at the same time: keep both sides instead of conflicting.
+docs/agent/PROGRESS.md merge=union
+docs/agent/LEARNINGS.md merge=union
+docs/agent/DECISIONS.md merge=union
+docs/AI-LOG.md merge=union
+docs/API-NOTES.md merge=union

@@ -1,0 +1,38 @@
+{
+  "note": "TEST-ONLY key. Port seal.mjs to TS and make these vectors pass in BOTH issuer and verifier code.",
+  "secretKeyHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "publicKeyHex": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+  "publicKeyB64url": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+  "payload": {
+    "v": "1",
+    "kid": "bmsce-demo-2026",
+    "iss": "BMS College of Engineering",
+    "typ": "marks-card",
+    "tpl": "mc-v1",
+    "id": "BMSCE-2026-000042",
+    "iat": "2026-12-05",
+    "reg": "42",
+    "f": {
+      "name": "Ananya Rao",
+      "usn": "1BM23CS042",
+      "prog": "B.E. Computer Science",
+      "sem": "5",
+      "sgpa": "7.20",
+      "result": "PASS"
+    }
+  },
+  "canonical": "{\"f\":{\"name\":\"Ananya Rao\",\"prog\":\"B.E. Computer Science\",\"result\":\"PASS\",\"sem\":\"5\",\"sgpa\":\"7.20\",\"usn\":\"1BM23CS042\"},\"iat\":\"2026-12-05\",\"id\":\"BMSCE-2026-000042\",\"iss\":\"BMS College of Engineering\",\"kid\":\"bmsce-demo-2026\",\"reg\":\"42\",\"tpl\":\"mc-v1\",\"typ\":\"marks-card\",\"v\":\"1\"}",
+  "signedMessage": "MUDRE1:{\"f\":{\"name\":\"Ananya Rao\",\"prog\":\"B.E. Computer Science\",\"result\":\"PASS\",\"sem\":\"5\",\"sgpa\":\"7.20\",\"usn\":\"1BM23CS042\"},\"iat\":\"2026-12-05\",\"id\":\"BMSCE-2026-000042\",\"iss\":\"BMS College of Engineering\",\"kid\":\"bmsce-demo-2026\",\"reg\":\"42\",\"tpl\":\"mc-v1\",\"typ\":\"marks-card\",\"v\":\"1\"}",
+  "seal": "M1.eyJmIjp7Im5hbWUiOiJBbmFueWEgUmFvIiwicHJvZyI6IkIuRS4gQ29tcHV0ZXIgU2NpZW5jZSIsInJlc3VsdCI6IlBBU1MiLCJzZW0iOiI1Iiwic2dwYSI6IjcuMjAiLCJ1c24iOiIxQk0yM0NTMDQyIn0sImlhdCI6IjIwMjYtMTItMDUiLCJpZCI6IkJNU0NFLTIwMjYtMDAwMDQyIiwiaXNzIjoiQk1TIENvbGxlZ2Ugb2YgRW5naW5lZXJpbmciLCJraWQiOiJibXNjZS1kZW1vLTIwMjYiLCJyZWciOiI0MiIsInRwbCI6Im1jLXYxIiwidHlwIjoibWFya3MtY2FyZCIsInYiOiIxIn0.IUEzYa-stxMJjYM9FNBTv96YaZXPJq54clz_KoZcD0ATDA_2qqy1_sWJXRw_opMIBWRjcSZNjEzrW5dmostEBw",
+  "url": "https://mudre.vercel.app/v#M1.eyJmIjp7Im5hbWUiOiJBbmFueWEgUmFvIiwicHJvZyI6IkIuRS4gQ29tcHV0ZXIgU2NpZW5jZSIsInJlc3VsdCI6IlBBU1MiLCJzZW0iOiI1Iiwic2dwYSI6IjcuMjAiLCJ1c24iOiIxQk0yM0NTMDQyIn0sImlhdCI6IjIwMjYtMTItMDUiLCJpZCI6IkJNU0NFLTIwMjYtMDAwMDQyIiwiaXNzIjoiQk1TIENvbGxlZ2Ugb2YgRW5naW5lZXJpbmciLCJraWQiOiJibXNjZS1kZW1vLTIwMjYiLCJyZWciOiI0MiIsInRwbCI6Im1jLXYxIiwidHlwIjoibWFya3MtY2FyZCIsInYiOiIxIn0.IUEzYa-stxMJjYM9FNBTv96YaZXPJq54clz_KoZcD0ATDA_2qqy1_sWJXRw_opMIBWRjcSZNjEzrW5dmostEBw",
+  "urlLength": 480,
+  "qrVersionAtEccM": 17,
+  "expect": {
+    "valid": "valid",
+    "fieldEditedInsideSeal": "invalid",
+    "attackerKeySameKid": "invalid",
+    "attackerKeyNewKid": "unknown-issuer",
+    "nonCanonical": "malformed",
+    "issuerNameMismatch": "invalid"
+  }
+}

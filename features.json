@@ -1,0 +1,77 @@
+{
+  "_rules": "One entry per phase. Only the `passes` field may change, and only to true when every ACCEPTANCE line for that phase passes. Never delete or reword entries.",
+  "features": [
+    {
+      "id": "P1",
+      "name": "Scaffold, harness, seal port, contracts, deploy [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p1",
+      "passes": false
+    },
+    {
+      "id": "P2",
+      "name": "Design system and landing page [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p2",
+      "passes": false
+    },
+    {
+      "id": "P3",
+      "name": "X-Ray core, api/ocr, Quick Check truth card [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p3",
+      "passes": false
+    },
+    {
+      "id": "P4",
+      "name": "X-Ray overlay with QR-as-ruler, UV sweep, stamp [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p4",
+      "passes": false
+    },
+    {
+      "id": "P5",
+      "name": "Review freeze, phone tests, backup video [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p5",
+      "passes": false
+    },
+    {
+      "id": "P6",
+      "name": "Offline OCR and PWA, demo screen, Kannada line [ishan]",
+      "acceptance": "docs/ACCEPTANCE.md#p6",
+      "passes": false
+    },
+    {
+      "id": "P10",
+      "name": "Issuer console and api/sign [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p10",
+      "passes": false
+    },
+    {
+      "id": "P11",
+      "name": "Printable certificate page [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p11",
+      "passes": false
+    },
+    {
+      "id": "P12",
+      "name": "Register snapshot, register page, demo seed [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p12",
+      "passes": false
+    },
+    {
+      "id": "P13",
+      "name": "Mail Seal [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p13",
+      "passes": false
+    },
+    {
+      "id": "P14",
+      "name": "Revoke, security headers, rate limits [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p14",
+      "passes": false
+    },
+    {
+      "id": "P15",
+      "name": "Judges' certificates [khetan]",
+      "acceptance": "docs/ACCEPTANCE.md#p15",
+      "passes": false
+    }
+  ]
+}
