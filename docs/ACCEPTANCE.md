@@ -51,7 +51,12 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Gate green (typecheck, lint, 109 tests; build runs in CI) and tag review-1 on 3c1c642.
 
 ## P6: Offline OCR and PWA, demo screen, Kannada line [ishan]
-- [ ] (draft with /task P6)
+- [x] Given the server reader is off, busy or the phone is offline, when a sealed photo is checked, then the phone reader (tesseract, files from /ocr) reads each field from a QR-rectified strip and X-Ray still answers; a line under 80 percent confidence gives no value (CAN'T TELL), a spaces-only difference is not a mismatch, a changed digit still is FORGED (run.test.ts, rectify.test.ts; browser run on cert-forged.png and cert-genuine.png).
+- [x] Given the production build with the network switched off in Chromium after one online visit, then /xray opens from the cache, cert-forged.png gives FORGED "SGPA: printed 9.99. Sealed 9.90.", cert-genuine.png gives GENUINE 8 of 8, no /api request is made, and /v opens.
+- [x] Given the page says where the photo went, then "never left this phone" appears only when the phone was offline; if the server got the photo first, the page says so.
+- [x] Given a verdict, then a Kannada line (src/lib/xray/kannada.ts) shows under the headline in Noto Serif Kannada, lang="kn".
+- [x] Given /demo, then the nine-step running order shows, arrow keys and buttons move through it, the badge turns amber when the phone is offline, and 390 px has no horizontal overflow.
+- [ ] Not run: airplane mode on a real phone (Android and iPhone), the installed app from the home screen, the Vercel deploy of this slice, the Kannada wording checked by a Kannada reader, the 7 MB first-visit download on mobile data.
 
 ## P10: Issuer console and api/sign [khetan]
 - [ ] (draft with /task P10)

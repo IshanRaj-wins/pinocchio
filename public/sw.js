@@ -7,7 +7,7 @@
  * What it never touches: POSTs, /api/ocr, /api/sign, /api/mail (the photo and the mail never get saved).
  * The seal lives in the URL fragment, which a service worker never sees. */
 const VERSION = "pinocchio-v1";
-const PAGES = ["/", "/xray", "/v"];
+const PAGES = ["/", "/xray", "/v", "/demo"];
 
 self.addEventListener("install", (event) => {
   // Install waits for the pages and, at most 20 s, for their assets; it never hangs on a slow asset.

@@ -29,6 +29,7 @@ import {
   project,
   solveHomography,
 } from "@/lib/xray/homography";
+import { KANNADA_VERDICT } from "@/lib/xray/kannada";
 import { readViaServer, type ReadOutcome } from "@/lib/xray/ocr-client";
 import type { QrHit } from "@/lib/xray/qr";
 import { readViaTesseract, warmTesseract } from "@/lib/xray/tesseract";
@@ -359,6 +360,12 @@ function Result({
           >
             {result.headline}
           </h1>
+          <p
+            lang="kn"
+            className="font-kannada mt-3 text-xl leading-snug text-ink-2"
+          >
+            {KANNADA_VERDICT[result.verdict]}
+          </p>
           {result.verdict === "FORGED" && changed > 0 && (
             <p className="mt-3 text-ink-2">
               {changed === 1
