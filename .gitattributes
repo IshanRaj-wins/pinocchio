@@ -9,3 +9,6 @@ docs/agent/LEARNINGS.md merge=union
 docs/agent/DECISIONS.md merge=union
 docs/AI-LOG.md merge=union
 docs/API-NOTES.md merge=union
+
+# DKIM signatures cover exact bytes: keep the sample emails as written (CRLF).
+*.eml -text

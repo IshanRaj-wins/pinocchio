@@ -1,0 +1,46 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=pinocchio-demo.example; h=Content-Type: MIME-Version: Message-ID: Date:
+ Subject: To: From; q=dns/txt; s=sample; t=1796458791;
+ bh=isnc1ZeHShul4AJ6AyIW/y4N4p99zAyE7ayUsFyKXxk=;
+ b=eetnzA63L2WPp24QZ1pvW7lzV9juTtNHT8uCrzDKrdNhsoENp3U8Prfx36zflDnOsxtPOTxsW
+ fav1yv6G2KF5a4Fclip6iESZxjVAWaFpRaZSFTK96BqUCr5tOXiix8Qf1hkV276iDJGDVqajNmf
+ 1JHrVnllQmdXoBHAXRj+y7evXP5UknAOqrjpiiO7xvn0bn17TyfMVfqCDyYAJezOB1p6ru4vand
+ x2WUgn+aoctwm85BPBh7OTXrKpdZ26vsP5EYhE2r2EJUqzC4hiO9NMQtSs8t7Wza0oGb5npuVvF
+ zp4tnyrv0yJUL76gSMK+w5Iwx/KZp2mV0pJCxn6T5PTQ==
+From: Demo HR <hr@pinocchio-demo.example>
+To: Demo Student <student@example.org>
+Subject: SPECIMEN offer letter (Pinocchio demo)
+Date: Sat, 05 Dec 2026 10:00:00 +0530
+Message-ID: <offer-1@pinocchio-demo.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="demo-boundary"
+
+--demo-boundary
+Content-Type: text/plain; charset=utf-8
+
+SPECIMEN - Pinocchio demo. This company and this offer are fictional.
+Please find your offer letter attached.
+
+--demo-boundary
+Content-Type: application/pdf; name="offer-letter.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="offer-letter.pdf"
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUg
+ODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAw
+IFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNl
+Rm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMzU5ID4+CnN0cmVh
+bQpCVCAvRjEgMTQgVGYgNzIgNzYwIFRkIChTUEVDSU1FTiAtIFBpbm9jY2hpbyBkZW1vKSBUaiBF
+VApCVCAvRjEgMjIgVGYgNzIgNzI0IFRkIChPZmZlciBvZiBlbXBsb3ltZW50KSBUaiBFVApCVCAv
+RjEgMTQgVGYgNzIgNjg4IFRkIChDYW5kaWRhdGU6IERlbW8gU3R1ZGVudCkgVGogRVQKQlQgL0Yx
+IDE0IFRmIDcyIDY1MiBUZCAoUm9sZTogU29mdHdhcmUgRW5naW5lZXIgXChUcmFpbmVlXCkpIFRq
+IEVUCkJUIC9GMSAxNCBUZiA3MiA2MTYgVGQgKEFubnVhbCBDVEM6IElOUiA5LDAwLDAwMCkgVGog
+RVQKQlQgL0YxIDE0IFRmIDcyIDU4MCBUZCAoVGhpcyBjb21wYW55IGFuZCB0aGlzIG9mZmVyIGFy
+ZSBmaWN0aW9uYWwuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAg
+NjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAx
+MTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWls
+ZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzIxCiUlRU9GCg==
+
+--demo-boundary--

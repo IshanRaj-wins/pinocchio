@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 14:05 khetan: Mail Seal sample emails for review 1
+- Four made-up emails in public/mail-demo/ (genuine, salary edited in the PDF, signed by another domain, unsigned), made by scripts/make-demo-mail.mjs. They use reserved .example domains; their public keys are built in (src/lib/mail/demo-keys.ts), private keys never saved. /mail has a button and a download for each and says on screen that a sample's key is built in. Real mail still uses real DNS.
+- Verified: typecheck, eslint src scripts (1 old warning), vitest 168/168; local dev server: all four verdicts via the buttons at 390 px, no horizontal overflow, no console errors.
+- Not verified: a genuine real-company email (P13 stays unticked); on a phone.
+
+## 2026-12-05 13:55 khetan: /api/mail on prod hung for signed mail right after the P13 deploy (cause NOT confirmed)
+- Seen: from about 13:44 to 13:48 IST (deploy ready 13:43:50) the "no key" and "changed" test emails got no reply in 45-60 s, twice each; unsigned mail answered in 1.8 s. From 13:49 the same bytes answer in under 1 s, as do 8 other variants.
+- Ruled out: our code on a local `next build` + `next start` with real DNS (all three emails under 0.4 s). "changed" makes no DNS lookup (logged with a fake resolver), so slow DNS alone does not explain it.
+- Not done: no code change. Runtime logs not read (the Vercel project is in Ishan's account). Check again on the next fresh deploy, signed mail first.
+
 Entry format:
 
 ```

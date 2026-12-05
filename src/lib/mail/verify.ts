@@ -2,14 +2,22 @@
 // The message is held in memory for the length of the request and never stored or logged.
 import "server-only";
 import { createHash } from "node:crypto";
+import { resolve } from "node:dns/promises";
 import { dkimVerify } from "mailauth";
 import { simpleParser, type Attachment } from "mailparser";
 import type { MailAttachment, MailResponse } from "@/lib/contracts";
 import { decide, type CheckedSignature } from "./decide";
+import { DEMO_DNS } from "./demo-keys";
 import { findLookalike, isFreeMailbox, registrableDomain } from "./lookalike";
 
 /** DNS lookup in mailauth's shape. Production leaves it out and gets real DNS; tests pass a fake. */
 export type Resolver = (name: string, rr: string) => Promise<string[][]>;
+
+/** Real DNS, except for the sample emails' reserved .example names, which DNS can never hold. */
+const appResolver: Resolver = async (name, rr) => {
+  if (rr === "TXT" && Object.hasOwn(DEMO_DNS, name)) return [[DEMO_DNS[name]]];
+  return (await resolve(name, rr)) as string[][];
+};
 
 export class NotAnEmail extends Error {
   constructor() {
@@ -62,7 +70,7 @@ export async function verifyMail(
   options: { resolver?: Resolver } = {},
 ): Promise<MailResponse> {
   const dkim = await dkimVerify(raw, {
-    resolver: options.resolver,
+    resolver: options.resolver ?? appResolver,
     maxSignatures: MAX_SIGNATURES,
   });
   if (!dkim.fromFields) throw new NotAnEmail();

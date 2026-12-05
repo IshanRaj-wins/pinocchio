@@ -8,6 +8,8 @@ _Updated: 2026-12-05 13:45_
 - K4 (/mail, /api/mail, src/lib/mail/) built and tested with a fake resolver; real DNS tried locally for "no key" and "changed". P13 unticked: no genuine company email has been through it.
 - Fresh clone: run `npx next typegen` once, or typecheck fails on `LayoutProps`.
 
+- Review 1 demo: /mail has four sample buttons (public/mail-demo/). Keys for their .example domains are built in; say so when showing them.
+
 ## Next
 1. Download 2-3 real company emails with a PDF (Gmail: open, ⋮ → Download message), drop them on PROD /mail. Then copy one, change one character inside the base64 PDF block, drop again: expect "changed". Keep the files out of the repo.
 2. K5 (P14): revoke route + button, rate limits in src/proxy.ts. next.config.ts already has security headers incl. frame-src blob: (Ishan's file): check them, don't rewrite.

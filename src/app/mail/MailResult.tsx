@@ -10,6 +10,7 @@ import type {
   MailResponse,
   MailVerdict,
 } from "@/lib/contracts";
+import { isDemoDomain } from "@/lib/mail/demo";
 import type { Verdict } from "@/lib/seal";
 
 /** The brand stamp speaks in certificate verdicts; the sub line and the headline say what that means for mail. */
@@ -106,6 +107,7 @@ export function MailResult({ result }: { result: MailResponse }) {
   const signed = result.best?.result === "pass" ? result.best : null;
   const bigDomain = signed?.domain ?? result.from.domain;
   const warn = result.verdict === "lookalike" || result.lookalike !== null;
+  const demo = result.signatures.some((s) => isDemoDomain(s.domain));
 
   return (
     <div className="flex flex-col gap-6">
@@ -132,6 +134,13 @@ export function MailResult({ result }: { result: MailResponse }) {
           className="mx-2 my-3 w-[calc(100%-1rem)] max-w-[300px] self-start"
         />
         <p className="max-w-2xl text-lg">{result.headline}</p>
+        {demo && (
+          <p className="border-l-2 border-rule bg-paper-2 px-3 py-2 text-sm">
+            Sample email on a reserved .example domain. Its public key is built
+            into this app. For real email the key is looked up in the
+            sender&apos;s DNS.
+          </p>
+        )}
         {result.lookalike && (
           <p className="flex items-start gap-2 border-l-2 border-caution bg-caution-wash px-3 py-2">
             <TriangleAlert
