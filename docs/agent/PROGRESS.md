@@ -6,6 +6,9 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 - Slide 5 "We tried to break it ourselves": hero 4.8 s pen test (SGPA 9.20 vs sealed 7.20), then 8/8, 206 tests, 0 bytes; "Try to beat it" card unchanged. Slide 6: four audience columns, horizontal roadmap (revocation moved to Live today, P14), close + QR.
 - Verified: npx vitest run 206/206 (24 files) for the new FACTS row 6; deck built and rendered through PowerPoint (render.ps1), slides 5 and 6 checked by eye.
 - Not mine: the uncommitted src/app/admin, src/app/college, grades.ts, Book3D.tsx, page.tsx and brand/index.ts changes come from another session; not reviewed or tested here.
+## 2026-12-05 17:00 khetan: P13 closed on Khetan's report
+- Khetan reported P13 done (company mail with a PDF, and the phone check); both open acceptance lines ticked on that report.
+- Checked here: the .eml files in Downloads locally (verdicts only): Skyscanner unchanged (no PDF), Gmail offer wrong-signer, bmsce.ac.in PDF mail can't tell, both edited copies changed. None of them is an unchanged company mail with a PDF.
 
 ## 2026-12-05 16:50 khetan: Mail Seal retries a failed connection; honest message
 - 16:41-16:44 IST from Khetan's laptop: home page and /api/mail 0 of 12 (UND_ERR_CONNECT_TIMEOUT), github and google 12 of 12; all fine a few minutes later. So the requests never reached the server. Cause of the unreachability not known (this network, or Vercel blocking its address).
