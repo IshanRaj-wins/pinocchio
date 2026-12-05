@@ -19,6 +19,12 @@ describe("sample emails", () => {
     });
   });
 
+  it("never words a sample pass as mail a real server sent", async () => {
+    const r = await check("1-genuine.eml");
+    expect(r.headline).toMatch(/^Sample only, not a real company\./);
+    expect(r.headline).not.toMatch(/mail server|Sent by/);
+  });
+
   it("forged: the salary in the PDF was edited after signing", async () => {
     const r = await check("2-forged.eml");
     expect(r.verdict).toBe("changed");

@@ -107,7 +107,10 @@ export function MailResult({ result }: { result: MailResponse }) {
   const signed = result.best?.result === "pass" ? result.best : null;
   const bigDomain = signed?.domain ?? result.from.domain;
   const warn = result.verdict === "lookalike" || result.lookalike !== null;
-  const demo = result.signatures.some((s) => isDemoDomain(s.domain));
+  // The unsigned sample has no signature, so the sender's domain is checked too.
+  const demo =
+    isDemoDomain(result.from.domain) ||
+    result.signatures.some((s) => isDemoDomain(s.domain));
 
   return (
     <div className="flex flex-col gap-6">
@@ -115,8 +118,24 @@ export function MailResult({ result }: { result: MailResponse }) {
         form="Form M-1 · §2"
         className="flex flex-col gap-5 px-5 pt-10 pb-6"
       >
+        {demo && (
+          <div
+            role="note"
+            className="border-2 border-caution bg-caution-wash px-3 py-3"
+          >
+            <p className="font-cond text-lg font-semibold tracking-[0.08em] text-caution uppercase">
+              Sample email · not a real company check
+            </p>
+            <p className="text-sm">
+              Made up for this demo. The key for its .example domain is built
+              into this app, not looked up in DNS. Real email is checked against
+              the sender&apos;s own DNS.
+            </p>
+          </div>
+        )}
         <div className="min-w-0">
           <p className="form-label">
+            {demo && "Sample domain · "}
             {signed ? "Signed by" : "Claims to be from · not confirmed"}
           </p>
           {/* Mono, so a hyphen, a zero and an l can't be mistaken: that is the whole trick of a lookalike. */}
@@ -130,17 +149,10 @@ export function MailResult({ result }: { result: MailResponse }) {
         <Stamp
           key={result.headline}
           verdict={stamp.verdict}
-          sub={stamp.sub}
+          sub={demo ? "Sample email only" : stamp.sub}
           className="mx-2 my-3 w-[calc(100%-1rem)] max-w-[300px] self-start"
         />
         <p className="max-w-2xl text-lg">{result.headline}</p>
-        {demo && (
-          <p className="border-l-2 border-rule bg-paper-2 px-3 py-2 text-sm">
-            Sample email on a reserved .example domain. Its public key is built
-            into this app. For real email the key is looked up in the
-            sender&apos;s DNS.
-          </p>
-        )}
         {result.lookalike && (
           <p className="flex items-start gap-2 border-l-2 border-caution bg-caution-wash px-3 py-2">
             <TriangleAlert

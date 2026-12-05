@@ -7,6 +7,7 @@ import { dkimVerify } from "mailauth";
 import { simpleParser, type Attachment } from "mailparser";
 import type { MailAttachment, MailResponse } from "@/lib/contracts";
 import { decide, type CheckedSignature } from "./decide";
+import { isDemoDomain } from "./demo";
 import { DEMO_DNS } from "./demo-keys";
 import { findLookalike, isFreeMailbox, registrableDomain } from "./lookalike";
 
@@ -107,6 +108,13 @@ export async function verifyMail(
     attachmentCount: attachments.length,
   });
 
+  // No mail server sent a sample, so its pass must not be worded as if one had.
+  const samplePass =
+    decision.verdict === "unchanged" && isDemoDomain(decision.best!.domain);
+  const headline = samplePass
+    ? `Sample only, not a real company. The sample signature from ${decision.best!.domain} checks out and nothing changed since.`
+    : decision.headline;
+
   const publicShape = ({
     result,
     domain,
@@ -117,7 +125,7 @@ export async function verifyMail(
 
   return {
     verdict: decision.verdict,
-    headline: decision.headline,
+    headline,
     from: {
       address,
       domain: fromDomain,

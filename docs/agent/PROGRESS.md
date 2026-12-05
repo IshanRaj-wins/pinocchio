@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 khetan: in progress, clearer sample-email labelling on /mail (uncommitted)
+- Found uncommitted at the start of a chat that only explained Mail Seal for the pitch: MailResult.tsx shows a "Sample email · not a real company check" box (the unsigned sample too), verify.ts words a sample pass as sample only, demo.test.ts has a test for that wording.
+- Not verified in this chat: no typecheck, tests or browser run. Not committed or deployed.
+
+## 2026-12-05 14:15 khetan: sample results can't be read as a real company check
+- A banner "Sample email · not a real company check" now sits at the top of the verdict card for all four samples (including unsigned); the stamp sub line says "Sample email only"; a passing sample's headline no longer says a mail server sent it.
+- Verified: typecheck, eslint, vitest 169/169 before push.
+
 ## 2026-12-05 14:05 khetan: Mail Seal sample emails for review 1
 - Four made-up emails in public/mail-demo/ (genuine, salary edited in the PDF, signed by another domain, unsigned), made by scripts/make-demo-mail.mjs. They use reserved .example domains; their public keys are built in (src/lib/mail/demo-keys.ts), private keys never saved. /mail has a button and a download for each and says on screen that a sample's key is built in. Real mail still uses real DNS.
 - Verified: typecheck, eslint src scripts (1 old warning), vitest 168/168; local dev server: all four verdicts via the buttons at 390 px, no horizontal overflow, no console errors.
