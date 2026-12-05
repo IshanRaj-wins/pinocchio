@@ -5,6 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 14:45 ishan: P4 checked on prod with real Gemini
+- Prod (after the 9a234cc deploy), Playwright, model gemini-3.5-flash-lite: cert-genuine.png gives GENUINE 8 of 8 with 8 green boxes; cert-forged.png gives FORGED "SGPA: printed 9.99. Sealed 9.90.", red filled box on SGPA with the "sealed 9.90" tag and nose line, 7 green boxes. Screenshots in .playwright-mcp/prod-cert-*-p4.png (gitignored).
+- A first prod run showed FORGED on the genuine image: not a prod bug; my earlier local page.route fake OCR reply was still active in the test browser (response model "test-intercept"). Re-run after unrouteAll gave the results above. Lesson added to LEARNINGS.
+- Not verified: real tilted or rotated phone photos, sound, vibration, BarcodeDetector on a phone.
+
 ## 2026-12-05 14:20 ishan: P4 leftovers (landing /register link, reduced motion, no-boxes fallback)
 - Landing footer now links to /register (Khetan's request). Pulled Khetan's qr-search fix first: typecheck and vitest 101/101 pass.
 - Verified in local Chromium (dev server, OCR reply intercepted because local has no Gemini key): with reduced motion emulated, cert-forged.png gives FORGED, 8 boxes, every animation 1 ms and finished; with a photo cropped to the QR only (sharp, 4x), the verdict and table are unchanged, 0 boxes, and the page says the fields could not be mapped; 0 console warnings or errors.

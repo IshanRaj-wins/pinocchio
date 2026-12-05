@@ -8,7 +8,8 @@ _Updated: 2026-12-05 14:20_
 ## Now: P4 nearly done (see ACCEPTANCE P4)
 - Ticked locally: reduced motion, no-boxes fallback. Landing footer links /register.
 - Khetan fixed the QR miss on screen photos (src/lib/xray/qr-search.ts, BarcodeDetector first). Not run on a real phone.
-- Left for P4: prod check with real Gemini (genuine + forged images, after the push deploys); real tilted/rotated phone photos, thunk and vibration need a phone (do them in P5 with Khetan's phone).
+- Prod with real Gemini checked: genuine GENUINE 8/8, forged FORGED on SGPA, boxes right.
+- Left for P4: real tilted/rotated phone photos, thunk and vibration need a phone (do them in P5).
 
 ## Next: P5 review freeze [ishan] (Sonnet, medium)
 

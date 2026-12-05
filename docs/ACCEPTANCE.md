@@ -33,7 +33,7 @@ A phase is done only when every line under it passes, with evidence (command + r
 ## P4: X-Ray overlay with QR-as-ruler, UV sweep, stamp [ishan]
 - [x] The homography is unit-tested: identity, scale+shift by hand, QR round trip, a known perspective recovered out to every field box, rejection of collinear / crossed / tiny (<40 px) / off-photo projections (homography.test.ts).
 - [x] Given a photo with a valid seal, when X-Ray finishes, then every field's value box is drawn from the QR's 4 corners only (no AI boxes) and covers its printed value at 1440 and 390 px (cert-forged.png render, local).
-- [x] Given a changed field, then its box is red, thicker and filled, with a nose line to a "sealed <value>" tag (SGPA 9.99 vs sealed 9.90, local, OCR reply intercepted in the test browser).
+- [x] Given a changed field, then its box is red, thicker and filled, with a nose line to a "sealed <value>" tag (SGPA 9.99 vs sealed 9.90, local with the OCR reply intercepted; and on prod with real Gemini gemini-3.5-flash-lite, cert-forged.png: FORGED, red box on SGPA, "sealed 9.90" tag, 8 boxes; cert-genuine.png: GENUINE 8 of 8, 8 boxes).
 - [ ] Given a tilted (~30°) or rotated (90°) real phone photo on the Vercel URL, then the boxes still land on the values (P5 phone tests).
 - [x] Given a projection that fails the sanity check, then the photo is shown without boxes and the verdict and table are unchanged (unit-tested null path; seen in local Chromium with a photo cropped to the QR only: FORGED and the table intact, 0 boxes, "The fields couldn't be mapped onto this photo", OCR reply intercepted).
 - [x] The UV sweep reveals the boxes top to bottom, then the stamp lands (stamp waits for the sweep; 0 console errors).
