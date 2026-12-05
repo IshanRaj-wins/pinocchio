@@ -12,6 +12,13 @@ Pinocchio puts an Ed25519-signed seal (a QR code) on every certificate a college
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
 - Khetan's start kit: [docs/KHETAN-START.md](docs/KHETAN-START.md)
 
+**Live:** https://pinocchio-seal.vercel.app
+
+## Team
+- Ishan Raj ([@IshanRaj-wins](https://github.com/IshanRaj-wins))
+- Harshit Khetan ([@Harshit-Khetan-31](https://github.com/Harshit-Khetan-31))
+- Manya Kapoor ([@manyakapoor251](https://github.com/manyakapoor251))
+
 ## Run
 ```
 npm install                          # Node 22+
