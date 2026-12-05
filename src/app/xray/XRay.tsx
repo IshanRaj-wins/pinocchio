@@ -13,7 +13,12 @@ import {
 } from "@/components/brand";
 import { Button } from "@/components/ui/Button";
 import { DropZone, type DropZoneState } from "@/components/ui/DropZone";
-import { loadPhoto, ocrJpeg, findQrInPhoto } from "@/lib/xray/capture";
+import {
+  loadPhoto,
+  ocrJpeg,
+  findQrInPhoto,
+  photoEdgeMm,
+} from "@/lib/xray/capture";
 import { buzz, primeAudio, thunk } from "@/lib/xray/feedback";
 import {
   boxCorners,
@@ -86,6 +91,7 @@ export function XRay() {
         trustedKeys: TRUSTED_KEYS,
         findQr: () => findQrInPhoto(photo),
         readFields: (tpl) => readViaServer(ocrJpeg(photo), tpl),
+        edgeMm: (template, qr) => photoEdgeMm(photo, template, qr.corners),
         onStep: (step) => {
           if (runId.current === id)
             setState({ kind: "working", name: file.name, step, photo: url });

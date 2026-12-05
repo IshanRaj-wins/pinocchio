@@ -1,6 +1,8 @@
 // Browser only: turns the chosen photo into (1) frames for jsQR and (2) a JPEG for the reader.
-import { QR_SIZES, type Frame, type QrHit } from "./qr";
+import type { Template } from "@/lib/templates";
+import { QR_SIZES, type Frame, type QrCorners, type QrHit } from "./qr";
 import { findQrAnywhere } from "./qr-search";
+import { printedEdgeMm } from "./sharpness";
 
 /** Long side of the JPEG sent to /api/ocr. Vercel caps bodies at 4.5 MB; ~1600 px JPEG is ~0.3-1 MB. */
 export const OCR_LONG_SIDE = 1600;
@@ -97,6 +99,26 @@ export function* qrFrames(photo: Photo): Generator<Frame> {
     seen.add(frame.width);
     yield frame;
   }
+}
+
+/**
+ * How soft the printed strokes are, in mm of paper, measured on the same ~1600 px image the reader
+ * would get (so it judges what the reader sees). null = can't measure.
+ */
+export function photoEdgeMm(
+  photo: Photo,
+  template: Template,
+  corners: QrCorners,
+): number | null {
+  const frame = frameAt(photo, OCR_LONG_SIDE);
+  const k = frame.scale;
+  const at = (p: { x: number; y: number }) => ({ x: p.x * k, y: p.y * k });
+  return printedEdgeMm(frame, template, {
+    topLeft: at(corners.topLeft),
+    topRight: at(corners.topRight),
+    bottomRight: at(corners.bottomRight),
+    bottomLeft: at(corners.bottomLeft),
+  });
 }
 
 /** JPEG base64 (no data: prefix) at ~1600 px, stepping quality down if it is still too large. */

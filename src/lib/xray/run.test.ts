@@ -130,6 +130,28 @@ describe("runXray", () => {
     expect(r.headline).toMatch(/busy/);
   });
 
+  it("CAN'T TELL, never FORGED, when the printed text is too blurry, and the photo is not sent", async () => {
+    // The reader would "read" a wrong name with full confidence from smeared text.
+    const wrong = honestRead({ name: { value: "suhan", confidence: 1 } });
+    const d = { ...deps(hit(URL_OK), wrong), edgeMm: () => 2.5 };
+    const r = await runXray(d);
+    expect(r.verdict).toBe("CANT_TELL");
+    expect(d.tplAsked).toEqual([]);
+    expect(r.fields).toHaveLength(MC_V1.fields.length);
+    expect(r.fields.every((f) => f.result === "unreadable")).toBe(true);
+    expect(r.fields.every((f) => f.printed === null)).toBe(true);
+    expect(r.read).toEqual({ kind: "none", reason: "blurry" });
+    expect(r.headline).toMatch(/blurry/);
+  });
+
+  it("still reads and decides when the text is sharp, or when sharpness can't be measured", async () => {
+    const sharp = { ...deps(hit(URL_OK)), edgeMm: () => 0.4 };
+    expect((await runXray(sharp)).verdict).toBe("GENUINE");
+    expect(sharp.tplAsked).toEqual(["mc-v1"]);
+    const unknown = { ...deps(hit(URL_OK)), edgeMm: () => null };
+    expect((await runXray(unknown)).verdict).toBe("GENUINE");
+  });
+
   it("NOT SEALED when there is no QR, and the photo is never sent to the reader", async () => {
     const d = deps(null);
     const r = await runXray(d);

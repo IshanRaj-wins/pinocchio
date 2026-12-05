@@ -15,6 +15,7 @@ import {
 import { getTemplate, sealedValue, type Template } from "@/lib/templates";
 import type { ReadOutcome } from "./ocr-client";
 import type { QrHit } from "./qr";
+import { MAX_EDGE_MM } from "./sharpness";
 
 /** Below this the reading counts as "unreadable" (CAN'T TELL), never as a match or a mismatch. */
 export const MIN_CONFIDENCE = 0.6;
@@ -47,6 +48,12 @@ export interface XrayDeps {
   findQr(): Promise<QrHit | null> | QrHit | null;
   /** Reads the printed values. Called only after the seal verifies, so an unsealed photo is never sent. */
   readFields(tpl: string): Promise<ReadOutcome>;
+  /**
+   * How soft the printed strokes are in this photo, in mm of paper (sharpness.ts), or null if it
+   * can't be measured. Above MAX_EDGE_MM the text is too smeared to read for sure: the photo is not
+   * sent and the answer is CAN'T TELL. Optional so unit tests can leave it out.
+   */
+  edgeMm?(template: Template, qr: QrHit): number | null;
   trustedKeys: TrustedKeys;
   onStep?(step: XrayStep): void;
 }
@@ -70,6 +77,8 @@ const NO_READ: Record<
   "rate-limited":
     "Too many photos in a few minutes. Wait a little and try again.",
   timeout: "Reading the text took too long. Try again.",
+  blurry:
+    "The printed text is too blurry to read for sure. Retake the photo, flat and in focus, in good light.",
 };
 
 function headlineFor(
@@ -143,8 +152,14 @@ export async function runXray(deps: XrayDeps): Promise<XrayResult> {
     };
   }
 
+  // Math, not the model, decides whether the text can be read at all: a reader will guess values
+  // for text nobody could read, with full confidence, and a wrong guess must never show as FORGED.
+  const edge = deps.edgeMm?.(template, qr) ?? null;
+  const blurry = edge !== null && edge > MAX_EDGE_MM;
   deps.onStep?.("read");
-  const read = await deps.readFields(template.id);
+  const read: ReadOutcome = blurry
+    ? { kind: "none", reason: "blurry" }
+    : await deps.readFields(template.id);
   const reads: Record<string, OcrFieldRead> =
     read.kind === "read" ? read.fields : {};
 

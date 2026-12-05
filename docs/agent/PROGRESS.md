@@ -5,6 +5,17 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 15:50 ishan: P5 sharpness gate (blurred text never gives FORGED)
+- New src/lib/xray/sharpness.ts: median edge width of the printed strokes in mm of paper, inside the field boxes the QR corners give (px per mm from the QR side), measured on the same ~1600 px image the reader gets. run.ts: above MAX_EDGE_MM (1.2) it skips OCR, marks every field unreadable and verdict() gives CANT_TELL; reason "blurry". Wired in XRay.tsx through capture.ts photoEdgeMm.
+- Threshold from data: sharp page 0.3-0.4 mm, real screen photo 0.40, blur sigma 1.5/2/3 = 0.76/1.10/1.73 mm, sigma 5 = 2.48 mm. On prod Gemini read every field right through sigma 3 (1.73 mm) and guessed wrong at sigma 5, so 1.2 mm sits well before it breaks. Side effect: a photo that Gemini could read at 1.2 to 1.7 mm now asks for a retake (safe side).
+- Verified: vitest 109/109 (new: sharpness.test.ts incl. the real fixture photo, 2 run.test cases), tsc, eslint clean. Local browser (dev :3100): cert-textblur (sigma 5) and cert-tb-3 give CAN'T TELL "too blurry", 0 /api/ocr requests; cert-tb-1.5 and cert-genuine.png still call /api/ocr (local has no Gemini key, so they end "reader switched off").
+- Not verified yet: on prod after deploy; a real phone photo that is slightly soft (the 1.2 mm gate has only been tuned on one real photo, a screen, plus synthetic blur).
+
+## 2026-12-05 15:15 ishan: P5 prod smoke test found a rule-3 violation (blurred text gives FORGED)
+- Ran on prod with Playwright (route handlers cleared first; /api/ocr model gemini-3.5-flash-lite): /v genuine seal in 1.05 s; /api/sign no passcode 401; no secret names in /xray chunks; vitest 101/101; a QR-destroying blur gives NOT SEALED, nothing sent.
+- **Bug:** cert-genuine.png with only the text blurred (QR sharp, sharp.blur(5), .playwright-mcp/cert-textblur.jpg) gives FORGED "Name: printed suhan. Sealed Ishan.", 6 of 8 fields mismatched. Cause (confirmed from the response, not yet fixed): Gemini returns confident wrong guesses for text a human can't read, and MIN_CONFIDENCE only helps if confidence varies (it is always 1.0). Nothing in the pipeline measures photo sharpness. This breaks product rule 3 and demo-check row 6.
+- Not run: pasted QR, Mail Seal (/mail 404 on prod, Khetan's P13 not shipped), offline, any real phone item.
+
 ## 2026-12-05 14:45 ishan: P4 checked on prod with real Gemini
 - Prod (after the 9a234cc deploy), Playwright, model gemini-3.5-flash-lite: cert-genuine.png gives GENUINE 8 of 8 with 8 green boxes; cert-forged.png gives FORGED "SGPA: printed 9.99. Sealed 9.90.", red filled box on SGPA with the "sealed 9.90" tag and nose line, 7 green boxes. Screenshots in .playwright-mcp/prod-cert-*-p4.png (gitignored).
 - A first prod run showed FORGED on the genuine image: not a prod bug; my earlier local page.route fake OCR reply was still active in the test browser (response model "test-intercept"). Re-run after unrouteAll gave the results above. Lesson added to LEARNINGS.

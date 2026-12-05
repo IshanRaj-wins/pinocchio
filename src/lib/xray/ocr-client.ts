@@ -12,7 +12,14 @@ export type ReadOutcome =
   | {
       kind: "none";
       reason:
-        "quota" | "error" | "disabled" | "offline" | "rate-limited" | "timeout";
+        | "quota"
+        | "error"
+        | "disabled"
+        | "offline"
+        | "rate-limited"
+        | "timeout"
+        /** Our own sharpness check said the text is too soft; the photo was never sent. */
+        | "blurry";
     };
 
 export async function readViaServer(
