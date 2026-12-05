@@ -14,6 +14,7 @@ _Updated: 2026-12-05 12:10_
 3. K4 (P13) Mail Seal, effort high. Upload: `<DropZone accept=".eml" title="…" />`.
 
 ## Requests for Ishan
+- X-Ray phone test (12:16): a photo of the whole page of -000003 on a laptop screen gave "No Pinocchio seal found", while a phone QR scan of the same screen opened /v with a valid signature. Paper not tried yet.
 - Link /register from the landing page.
 - X-Ray register status: `GET /api/register` returns the whole snapshot; `verifyChain(snapshot)` is in src/lib/register.ts (browser safe). Match on seal_id AND payload_hash = sha256(canonicalize(payload)). Ask if you want a `registerStatus()` helper there.
 - X-Ray: the certificate QR is 85-89 modules in 48 mm. In clean renders jsQR decoded at 1600 px long side and up, and failed 2 of 3 at about 1123 px.

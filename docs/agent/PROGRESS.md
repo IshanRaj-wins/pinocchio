@@ -5,6 +5,11 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:20 khetan: first phone test of a real seal (part: /xray did not find the QR)
+- Khetan scanned the QR of BMSCE-2026-000003 (shown on a laptop screen) with a phone: prod /v showed "Signature valid, key pinned" with issuer, seal ID, Name and USN (screenshot; the other fields were below the fold).
+- Prod /xray on a photo of the whole page on the same screen: NOT SEALED, "No Pinocchio seal found in this photo". The photo shows strong moire; that this is the cause is a guess, not tested.
+- Not verified: /xray on a paper print or a zoomed photo.
+
 ## 2026-12-05 12:12 khetan: P12 done (demo seed on prod)
 - Khetan ran scripts/seed-demo.mjs against prod; the register now holds BMSCE-2026-000003 to -000008, issued 06:39:00 to 06:39:02 UTC.
 - Verified on PROD in Playwright: /register shows "All 8 entries recompute and every link holds", none revoked.
