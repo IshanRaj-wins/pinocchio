@@ -9,7 +9,11 @@ Entry format:
 - Khetan scanned the QR of BMSCE-2026-000003 (shown on a laptop screen) with a phone: prod /v showed "Signature valid, key pinned" with issuer, seal ID, Name and USN (screenshot; the other fields were below the fold).
 - Prod /xray on a photo of the whole page on the same screen: NOT SEALED, "No Pinocchio seal found in this photo". The photo shows strong moire; that this is the cause is a guess, not tested.
 - Not verified: /xray on a paper print or a zoomed photo.
-## 2026-12-05 13:20 ishan: P4 overlay (in progress)
+## 2026-12-05 13:45 ishan: P4 overlay (part: phone checks left for P5)
+- homography.ts (own 4-point solver; perspective-transform dep removed), fieldQuads() with a sanity check; UVScanPhoto: SVG polygons in photo px over the <img>, zoomed to fields + labels + QR, red filled box + nose line + "sealed X" tag on a mismatch; Stamp delayMs (lands after the sweep); feedback.ts thunk (Web Audio) + vibrate (FORGED/GENUINE), audio primed in the tap; EXIF aspect guard hides boxes if the <img> and bitmap disagree.
+- Verified: typecheck; vitest 95/95; eslint clean on changed files. Playwright local dev, cert-forged.png with /api/ocr intercepted in the test browser (local has no Gemini key): FORGED, all 8 boxes on their values at 1440 and 390 px, red box on SGPA 9.99 with "sealed 9.90", no horizontal overflow, 0 console errors/warnings.
+- Field boxes from the real jsQR corners are within 1.55 px of the affine estimate; the sheet's far corners drift ~6 px (jsQR estimates the bottom-right corner).
+- Not verified: prod with real Gemini; real tilted/rotated phone photos; sound and vibration; reduced motion in a browser; the no-boxes fallback in the UI.
 - Spike on .playwright-mcp/cert-genuine.png: jsQR corners are the QR symbol's outer corners (3.785 px/mm); projecting the A4 page corners from the QR alone lands within ~1 px of the rendered page edges; jsQR's estimated bottom-right is 0.3 px from the affine prediction.
 
 ## 2026-12-05 12:12 khetan: P12 done (demo seed on prod)

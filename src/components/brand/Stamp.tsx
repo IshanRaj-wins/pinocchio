@@ -76,9 +76,12 @@ export function Stamp({
   sub,
   animate = true,
   rotate = -6,
+  delayMs = 0,
   className = "",
 }: {
   verdict: Verdict;
+  /** Wait before landing, e.g. until the UV sweep has finished. */
+  delayMs?: number;
   /** Override the small line under the word, e.g. "Printed 9.20. Sealed 7.20." */
   sub?: string;
   animate?: boolean;
@@ -98,6 +101,7 @@ export function Stamp({
       style={{
         ["--stamp-rot" as string]: `${rotate}deg`,
         transform: `rotate(${rotate}deg)`,
+        animationDelay: animate && delayMs ? `${delayMs}ms` : undefined,
       }}
     >
       <svg

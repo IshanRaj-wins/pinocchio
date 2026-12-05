@@ -1,11 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Camera, Check, Circle, LoaderCircle, RotateCcw } from "lucide-react";
-import { FieldRow, HashChip, PaperCard, Stamp } from "@/components/brand";
+import {
+  FieldRow,
+  HashChip,
+  PaperCard,
+  Stamp,
+  UVScanPhoto,
+  type ScanQuad,
+  type ViewRect,
+} from "@/components/brand";
 import { Button } from "@/components/ui/Button";
 import { DropZone, type DropZoneState } from "@/components/ui/DropZone";
 import { loadPhoto, ocrJpeg, qrFrames } from "@/lib/xray/capture";
+import { buzz, primeAudio, thunk } from "@/lib/xray/feedback";
+import {
+  boxCorners,
+  cornersToQuad,
+  fieldQuads,
+  project,
+  solveHomography,
+} from "@/lib/xray/homography";
 import { readViaServer } from "@/lib/xray/ocr-client";
 import { findQr } from "@/lib/xray/qr";
 import { runXray, type XrayResult, type XrayStep } from "@/lib/xray/run";
@@ -14,7 +30,7 @@ import { TRUSTED_KEYS, keyFingerprint } from "@/lib/trust";
 type State =
   | { kind: "idle" }
   | { kind: "working"; name: string; step: XrayStep; photo: string }
-  | { kind: "done"; result: XrayResult; photo: string }
+  | { kind: "done"; result: XrayResult; photo: string; size: Size }
   | { kind: "error"; name?: string; message: string };
 
 const STEPS: { step: XrayStep; text: string }[] = [
@@ -23,6 +39,13 @@ const STEPS: { step: XrayStep; text: string }[] = [
   { step: "read", text: "Reading the printed text" },
   { step: "compare", text: "Comparing each field with the seal" },
 ];
+
+type Size = { width: number; height: number };
+
+/** How long the UV band takes to cross the photo; the stamp lands when it is done. */
+const SWEEP_MS = 1600;
+/** stamp-in peaks (the paper is hit) at ~55% of its 420 ms. */
+const IMPACT_MS = 230;
 
 const PRIVACY =
   "The photo is sent only to read the text. The seal is checked on this phone.";
@@ -50,6 +73,7 @@ export function XRay() {
       });
       return;
     }
+    primeAudio(); // inside the tap: iOS only starts audio from a user gesture
     const id = ++runId.current;
     if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
     const url = URL.createObjectURL(file);
@@ -58,6 +82,7 @@ export function XRay() {
 
     try {
       const photo = await loadPhoto(file);
+      const size = { width: photo.width, height: photo.height };
       const result = await runXray({
         trustedKeys: TRUSTED_KEYS,
         findQr: () => findQr(qrFrames(photo)),
@@ -68,7 +93,8 @@ export function XRay() {
         },
       });
       photo.bitmap.close();
-      if (runId.current === id) setState({ kind: "done", result, photo: url });
+      if (runId.current === id)
+        setState({ kind: "done", result, photo: url, size });
     } catch {
       if (runId.current === id)
         setState({
@@ -129,7 +155,12 @@ export function XRay() {
         <Working step={state.step} photo={state.photo} />
       )}
       {state.kind === "done" && (
-        <Result result={state.result} photo={state.photo} onAgain={reset} />
+        <Result
+          result={state.result}
+          photo={state.photo}
+          size={state.size}
+          onAgain={reset}
+        />
       )}
     </div>
   );
@@ -180,15 +211,87 @@ function Working({ step, photo }: { step: XrayStep; photo: string }) {
   );
 }
 
+/**
+ * The overlay boxes, from the QR's corners only ("the seal is also the ruler"), and the part of
+ * the photo to zoom to: the fields and the QR, with a margin. null = draw none.
+ */
+function overlayFor(
+  result: XrayResult,
+  size: Size,
+): { quads: ScanQuad[]; view: ViewRect } | null {
+  if (!result.qr || !result.template || result.fields.length === 0) return null;
+  const quads = fieldQuads(result.template, result.qr.corners, size);
+  if (!quads) return null;
+  const byKey = new Map(result.fields.map((f) => [f.key, f]));
+  const scan: ScanQuad[] = quads.flatMap(({ key, quad }) => {
+    const f = byKey.get(key);
+    if (!f) return [];
+    return [
+      {
+        quad,
+        status: f.result,
+        sealed: f.result === "mismatch" ? f.sealed : undefined,
+      },
+    ];
+  });
+  // Zoom to the value boxes, the QR and the printed labels (so "SGPA" is seen next to its box).
+  const H = solveHomography(
+    boxCorners(result.template.qr),
+    cornersToQuad(result.qr.corners),
+  );
+  const labels = H
+    ? result.template.fields.flatMap((f) =>
+        boxCorners(f.labelBox).flatMap((p) => project(H, p) ?? []),
+      )
+    : [];
+  const pts = [
+    ...quads.flatMap((q) => q.quad),
+    ...cornersToQuad(result.qr.corners),
+    ...labels,
+  ];
+  const x0 = Math.min(...pts.map((p) => p.x));
+  const x1 = Math.max(...pts.map((p) => p.x));
+  const y0 = Math.min(...pts.map((p) => p.y));
+  const y1 = Math.max(...pts.map((p) => p.y));
+  const pad = 0.08 * Math.max(x1 - x0, y1 - y0);
+  const vx = Math.max(0, x0 - pad);
+  const vy = Math.max(0, y0 - pad);
+  const view = {
+    x: vx,
+    y: vy,
+    w: Math.min(size.width, x1 + pad) - vx,
+    h: Math.min(size.height, y1 + pad) - vy,
+  };
+  return { quads: scan, view };
+}
+
 function Result({
   result,
   photo,
+  size,
   onAgain,
 }: {
   result: XrayResult;
   photo: string;
+  size: Size;
   onAgain: () => void;
 }) {
+  const overlay = useMemo(() => overlayFor(result, size), [result, size]);
+  const stampDelay = overlay ? SWEEP_MS : 0;
+
+  // The thunk and the buzz at the moment the stamp hits (at once with reduced motion).
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(
+      () => {
+        thunk(result.verdict);
+        buzz(result.verdict);
+      },
+      still ? 0 : stampDelay + IMPACT_MS,
+    );
+    return () => window.clearTimeout(t);
+  }, [result, stampDelay]);
+
   const p = result.seal?.payload;
   const fp = p ? keyFingerprint(p.kid) : null;
   const changed = result.fields.filter((f) => f.result === "mismatch").length;
@@ -198,7 +301,11 @@ function Result({
     <div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
         <div>
-          <Stamp verdict={result.verdict} className="w-full max-w-[340px]" />
+          <Stamp
+            verdict={result.verdict}
+            delayMs={stampDelay}
+            className="w-full max-w-[340px]"
+          />
           <h1
             className="mt-8 font-display text-[clamp(1.9rem,6vw,2.8rem)] leading-tight font-medium tracking-tight"
             aria-live="polite"
@@ -214,12 +321,39 @@ function Result({
               the paper says and what the seal says.
             </p>
           )}
-          {/* eslint-disable-next-line @next/next/no-img-element -- a local blob: URL, not a remote image */}
-          <img
-            src={photo}
-            alt="The photo that was checked"
-            className="mt-8 w-full max-w-sm border border-rule bg-paper-3 object-contain"
-          />
+          {overlay ? (
+            <figure className="mt-8">
+              <UVScanPhoto
+                src={photo}
+                alt="The photo that was checked, with a box on each printed field"
+                width={size.width}
+                height={size.height}
+                quads={overlay.quads}
+                view={overlay.view}
+                durationMs={SWEEP_MS}
+                className="w-full max-w-xl border border-rule bg-paper-3"
+              />
+              <figcaption className="mt-2 max-w-xl text-sm text-ink-3">
+                Boxes placed from the QR code&apos;s corners: the seal is also
+                the ruler.
+              </figcaption>
+            </figure>
+          ) : (
+            <figure className="mt-8">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local blob: URL, not a remote image */}
+              <img
+                src={photo}
+                alt="The photo that was checked"
+                className="w-full max-w-sm border border-rule bg-paper-3 object-contain"
+              />
+              {result.fields.length > 0 && (
+                <figcaption className="mt-2 max-w-sm text-sm text-ink-3">
+                  The fields couldn&apos;t be mapped onto this photo. The table
+                  is still the full check.
+                </figcaption>
+              )}
+            </figure>
+          )}
           <div className="mt-6">
             <Button
               variant="secondary"

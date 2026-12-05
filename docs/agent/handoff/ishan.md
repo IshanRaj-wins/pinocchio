@@ -1,12 +1,15 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 12:40_
+_Updated: 2026-12-05 13:45_
 
 ## State
 - P1, P2, P3 done. P3 verified on prod with real seal BMSCE-2026-000002 (/v valid; /xray GENUINE 8/8 and FORGED SGPA 9.99 vs 9.90).
 - Test images (gitignored): .playwright-mcp/cert-genuine.png, cert-forged.png. Seal URL: decode the QR in cert-genuine.png.
 
-## Next: P4 overlay [ishan] (slice I4, Opus)
-- /task P4 first. run.ts returns qr.corners in original-photo px; templates.ts has mm boxes (qr 146,108,48x48). Homography corners -> mm, map each field box onto the photo, UVScan sweep, stamp, red nose line from the forged box to the sealed value.
+## Now: P4 overlay built (see ACCEPTANCE P4 for what's ticked)
+- homography.ts + tests, UVScanPhoto (zoomed overlay), Stamp delayMs, feedback.ts (thunk + vibrate). Verified locally with the OCR reply intercepted.
+- Left: check on prod with real Gemini (genuine + forged images), then real phone photos (tilted 30°, rotated 90°, far) in P5. Sound/vibration only testable on a phone.
+
+## Next: P5 review freeze [ishan] (Sonnet, medium)
 
 ## Watch out for
 - src/lib/seal.ts is locked. MUDRE1: and M1. stay.
@@ -15,6 +18,8 @@ _Updated: 2026-12-05 12:40_
 - .env.local has no Gemini keys, so local /api/ocr answers {fallback, disabled}. Test reading on prod.
 - Playwright MCP may only write under the repo (.playwright-mcp/ is gitignored) and can't open file: URLs.
 - Seal red only for FORGED, the stamp and the nose line.
+- Playwright full-page screenshots restart CSS animations: screenshot the viewport or an element after waiting.
+- To see FORGED locally, intercept /api/ocr in the test browser (page.route) with the printed values; never in shipped code.
 
 ## Requests
 - (none)
