@@ -1,6 +1,10 @@
 # Pinocchio: system architecture
 
-> Diagrams: [architecture.svg](architecture.svg) (system and trust boundaries) and [xray-pipeline.svg](xray-pipeline.svg). The text below is the source of truth.
+![System architecture](architecture.svg)
+
+![X-Ray pipeline](xray-pipeline.svg)
+
+> PNG versions (2400 px, for slides): architecture.png, xray-pipeline.png. Regenerate with `node scripts/make-architecture-diagrams.mjs docs <tmpdir>`. The text below is the source of truth.
 
 ## A. The idea in one picture
 ```
