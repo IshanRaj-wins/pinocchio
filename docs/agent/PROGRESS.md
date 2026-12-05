@@ -5,6 +5,12 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:10 khetan: P12 slice K3 register (part: seed not run, prod not checked)
+- Built GET /api/register (whole snapshot, no-store, no per-ID lookup), register.ts read + verifyChain (WebCrypto), /register (ledger with chain links, Verify chain, honest limits) and scripts/seed-demo.mjs.
+- Verified: typecheck; vitest 82/82; eslint on the new files. Playwright on local dev against the real Supabase: 2 entries (BMSCE-2026-000001 at 11:41:25 IST, -000002 at 11:58:33 IST), "All 2 entries recompute and every link holds" (SQL hashes match the browser's), 0 console errors, no overflow at 390 px; tampered, empty and 500 replies faked in the browser show the right states.
+- K1 follow-up: both signed certificates are listed in the register. Which one came from prod is not known.
+- Not verified: the seed script against a real server (it writes permanent rows; not run); /register on Vercel; reduced-motion in a browser.
+
 ## 2026-12-05 12:25 ishan: P3 X-Ray core, api/ocr, /v (part: no real-key seal tested yet)
 - Built server/gemini.ts (labels-only prompt, JSON schema, key then model rotation), /api/ocr (injectable handler, JPEG check, 20/5min per IP, {fallback} not HTTP errors), lib/xray/{capture,qr,ocr-client,run}.ts, /v truth card, /xray (stamp + FieldRow table + sent-where footer), brand/SiteHeader. Commit 1685b65.
 - Verified: gate (typecheck, lint 0 errors, vitest 54/54; 24 new tests cover rotation, 429/400/5xx/budget, every verdict path, QR corner mapping).
