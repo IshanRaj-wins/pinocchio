@@ -30,9 +30,9 @@ export interface Frame {
   scale: number;
 }
 
-/** Long sides tried in order: 1600 suits most phone photos; 2400 a small or far QR (a rendered mc-v1 page
- *  failed at ~1120 px in 2 of 3 cases, P11 notes); 1200 last, for a big blurry QR. */
-export const QR_SIZES = [1600, 2400, 1200] as const;
+/** Long sides read whole, in order: 1600 suits most phone photos; 1200 a big blurry QR. Anything harder
+ *  (small, far, dense or rippled) goes to the crop search in qr-search.ts. */
+export const QR_SIZES = [1600, 1200] as const;
 
 /**
  * Looks for a QR in each frame in turn (both normal and inverted) and returns the first hit, with its

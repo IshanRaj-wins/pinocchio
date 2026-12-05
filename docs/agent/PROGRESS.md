@@ -5,6 +5,12 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:45 khetan: P3 fix, X-Ray finds the QR in the screen photo (Ishan asked Khetan to fix it)
+- Added xray/qr-search.ts: phone's BarcodeDetector first, then jsQR whole, then jsQR on area-resized, blurred crops of the busiest squares. Fixture: tests/fixtures/photos/screen-moire-000003.jpg.
+- Verified: vitest 101/101 (new: whole-frame read fails on the fixture, crop search reads it, signature verifies, corners on the QR); typecheck; eslint 0 errors. Local /xray in Chromium with the original 3000x4000 photo: seal found and verified in about 10 s, field boxes drawn; OCR is off locally.
+- Removed the earlier spike .cjs, which had made lint fail.
+- Not verified: a phone; BarcodeDetector (absent on this laptop); paper; time on a photo with no QR.
+
 ## 2026-12-05 12:35 khetan: X-Ray QR miss reproduced on the original photo (cause narrowed, not fixed)
 - Ran jsQR (node + sharp) on Khetan's 3000x4000 screen photo: no hit on the whole page at any tried size; hit on a crop around the QR once resized and blurred. Pattern fits screen moire plus a dense (version 17) QR; not shown for paper.
 - Prototype in docs/agent/handoff/khetan-qr-spike.cjs finds it automatically (1 of 108 tries). qr.ts/capture.ts are Ishan's: not edited; request is in Khetan's handoff.

@@ -1,5 +1,6 @@
 // Browser only: turns the chosen photo into (1) frames for jsQR and (2) a JPEG for the reader.
-import { QR_SIZES, type Frame } from "./qr";
+import { QR_SIZES, type Frame, type QrHit } from "./qr";
+import { findQrAnywhere } from "./qr-search";
 
 /** Long side of the JPEG sent to /api/ocr. Vercel caps bodies at 4.5 MB; ~1600 px JPEG is ~0.3-1 MB. */
 export const OCR_LONG_SIDE = 1600;
@@ -38,22 +39,63 @@ function drawScaled(
   return { canvas, scale: w / photo.width };
 }
 
-/** Frames at 1600 / 1200 / 2000 px (sizes larger than the photo collapse into one full-size frame). */
+/** Long side of the frame the crop search cuts from. */
+const DETAIL_LONG_SIDE = 3000;
+
+function frameAt(photo: Photo, longSide: number): Frame {
+  const { canvas, scale } = drawScaled(photo, longSide);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return {
+    data: img.data,
+    width: img.width,
+    height: img.height,
+    longSide: Math.max(img.width, img.height),
+    scale,
+  };
+}
+
+/** The part of the BarcodeDetector API used here (not in TypeScript's DOM types). */
+interface Detector {
+  detect(
+    source: ImageBitmap,
+  ): Promise<{ rawValue: string; cornerPoints: { x: number; y: number }[] }[]>;
+}
+type DetectorClass = new (options: { formats: string[] }) => Detector;
+
+/** The phone's own QR reader, where the browser has one (mostly Android). Runs on the device. */
+async function nativeQr(photo: Photo): Promise<QrHit | null> {
+  const Native = (globalThis as { BarcodeDetector?: DetectorClass })
+    .BarcodeDetector;
+  if (!Native) return null;
+  const found = await new Native({ formats: ["qr_code"] }).detect(photo.bitmap);
+  const code = found.find((c) => c.rawValue && c.cornerPoints.length === 4);
+  if (!code) return null;
+  const [topLeft, topRight, bottomRight, bottomLeft] = code.cornerPoints;
+  return {
+    text: code.rawValue,
+    foundAt: Math.max(photo.width, photo.height),
+    corners: { topLeft, topRight, bottomRight, bottomLeft },
+  };
+}
+
+/** Finds the seal QR in a photo: the phone's reader, then jsQR whole, then jsQR on enhanced crops. */
+export function findQrInPhoto(photo: Photo): Promise<QrHit | null> {
+  return findQrAnywhere({
+    native: () => nativeQr(photo),
+    frames: () => qrFrames(photo),
+    detail: () => frameAt(photo, DETAIL_LONG_SIDE),
+  });
+}
+
+/** Whole-photo frames at QR_SIZES (sizes larger than the photo collapse into one full-size frame). */
 export function* qrFrames(photo: Photo): Generator<Frame> {
   const seen = new Set<number>();
   for (const size of QR_SIZES) {
-    const { canvas, scale } = drawScaled(photo, size);
-    if (seen.has(canvas.width)) continue;
-    seen.add(canvas.width);
-    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    yield {
-      data: img.data,
-      width: img.width,
-      height: img.height,
-      longSide: Math.max(img.width, img.height),
-      scale,
-    };
+    const frame = frameAt(photo, size);
+    if (seen.has(frame.width)) continue;
+    seen.add(frame.width);
+    yield frame;
   }
 }
 

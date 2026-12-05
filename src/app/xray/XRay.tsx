@@ -13,7 +13,7 @@ import {
 } from "@/components/brand";
 import { Button } from "@/components/ui/Button";
 import { DropZone, type DropZoneState } from "@/components/ui/DropZone";
-import { loadPhoto, ocrJpeg, qrFrames } from "@/lib/xray/capture";
+import { loadPhoto, ocrJpeg, findQrInPhoto } from "@/lib/xray/capture";
 import { buzz, primeAudio, thunk } from "@/lib/xray/feedback";
 import {
   boxCorners,
@@ -23,7 +23,6 @@ import {
   solveHomography,
 } from "@/lib/xray/homography";
 import { readViaServer } from "@/lib/xray/ocr-client";
-import { findQr } from "@/lib/xray/qr";
 import { runXray, type XrayResult, type XrayStep } from "@/lib/xray/run";
 import { TRUSTED_KEYS, keyFingerprint } from "@/lib/trust";
 
@@ -85,7 +84,7 @@ export function XRay() {
       const size = { width: photo.width, height: photo.height };
       const result = await runXray({
         trustedKeys: TRUSTED_KEYS,
-        findQr: () => findQr(qrFrames(photo)),
+        findQr: () => findQrInPhoto(photo),
         readFields: (tpl) => readViaServer(ocrJpeg(photo), tpl),
         onStep: (step) => {
           if (runId.current === id)
