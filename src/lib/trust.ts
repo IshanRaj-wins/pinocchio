@@ -4,6 +4,10 @@
 // (or remove it to make every seal under that kid "NOT SEALED").
 import { hexToBytes, type TrustedKeys } from './seal';
 
+/** The one verifier origin. Goes into every QR (origin + "/v#" + seal) and the "Verify only at" line. */
+export const PUBLIC_ORIGIN = 'https://pinocchio-seal.vercel.app';
+export const PUBLIC_DOMAIN = 'pinocchio-seal.vercel.app';
+
 export const ISSUER = {
   kid: 'bmsce-2026',
   iss: 'BMS College of Engineering',

@@ -43,6 +43,7 @@
 
 ## Name: Pinocchio (replaces "Mudre" everywhere the user sees it)
 - **Product:** **Pinocchio**. Repo `IshanRaj-wins/pinocchio`, folder `C:\05.12.2026\pinocchio`.
+  - Live domain: **https://pinocchio-seal.vercel.app** (PUBLIC_ORIGIN in src/lib/trust.ts).
   - Vercel project: `pinocchio`, or `pinocchio-seal` if `pinocchio.vercel.app` is taken.
   - Keep the origin short. The reference URL had a 24-character origin and came to 480 characters (QR version 17). Add a test that the QR version stays ≤ 18.
 - **Taglines:** *"Paper can lie. Pinocchio can tell."* Keep *"Forge the pixels all you want. You can't forge the math."* and *"AI reads. Math decides."*
