@@ -10,6 +10,7 @@ The single backlog. Tick items here; log finished sessions in [PROGRESS.md](PROG
 - [ ] **P4** X-Ray overlay with QR-as-ruler, UV sweep, stamp [ishan]
 - [x] **P5** Review freeze, phone tests, backup video [ishan] (software side and tag review-1 done; phone tests and the video need a person, see handoff)
 - [ ] **P6** Offline OCR and PWA, demo screen, Kannada line [ishan]
+- [ ] **P7** X-Ray accepts a PDF: render page 1 to an image on the device, then the same X-Ray steps (only after P6; do not start before) [ishan]
 - [ ] **P10** Issuer console and api/sign [khetan]
 - [ ] **P11** Printable certificate page [khetan]
 - [x] **P12** Register snapshot, register page, demo seed [khetan]
