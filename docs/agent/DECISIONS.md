@@ -20,3 +20,7 @@ Every project shares one harness (hooks, skills, memory docs) so the working loo
 - The overlay boxes come from the QR's 4 corners plus the mm layout in templates.ts (a homography), not from LLM bounding boxes. Gemini only reads the text.
 - Gemini keys rotate (`GEMINI_API_KEYS`, comma-separated); when all are exhausted the route returns `{fallback:true}` and tesseract.js reads on the device.
 - Two-person hackathon mode: commit to main, per-person handoff files, merge=union on the shared memory docs.
+
+## 2026-12-05: /c prints only verified seals; long values wrap, never shrink
+- `/c#<seal>` verifies the seal against the pinned keys on the device and draws nothing otherwise, so a hand-made link cannot put the college's name on a page.
+- A value too wide for its 72 mm box wraps to a second line at 14 pt. If it still does not fit (e.g. 32 W's), Print is blocked. Rejected: shrinking below 14 pt or truncating (OCR would misread or mismatch).

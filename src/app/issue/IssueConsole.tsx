@@ -88,6 +88,21 @@ function saveIssued(list: Issued[]): boolean {
   }
 }
 
+/** Opens /c in a new tab with a full load, so the console (and the typed passcode) stays as it is. */
+function CertificateLink({ seal, id }: { seal: string; id: string }) {
+  return (
+    <a
+      href={`/c#${seal}`}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Print certificate ${id} (opens in a new tab)`}
+      className="inline-flex min-h-12 items-center font-medium underline decoration-1 underline-offset-4 hover:decoration-2"
+    >
+      Print certificate
+    </a>
+  );
+}
+
 /** The issue date the server writes into the seal: today on the college's calendar (India). */
 function todayInIndia(): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -289,6 +304,7 @@ export function IssueConsole() {
                 )}
               </div>
               {notice ? <p className="text-sm text-caution">{notice}</p> : null}
+              <CertificateLink seal={issued.seal} id={issued.id} />
             </div>
           </div>
         </PaperCard>
@@ -315,11 +331,14 @@ export function IssueConsole() {
                   <span className="ml-3 text-ink-2">{r.name}</span>
                   <span className="ml-3 text-sm text-ink-3">{r.iat}</span>
                 </span>
-                {r.registered ? (
-                  <Chip tone="verified">Listed</Chip>
-                ) : (
-                  <Chip tone="caution">Not listed</Chip>
-                )}
+                <span className="flex items-center gap-4">
+                  {r.registered ? (
+                    <Chip tone="verified">Listed</Chip>
+                  ) : (
+                    <Chip tone="caution">Not listed</Chip>
+                  )}
+                  <CertificateLink seal={r.seal} id={r.id} />
+                </span>
               </li>
             ))}
           </ul>

@@ -7,3 +7,5 @@ Format: `- **<symptom>.** <cause>. <fix or rule>.`
 ## Tooling
 
 - **Hook does nothing on Windows.** Hooks are Node scripts called as `node "$CLAUDE_PROJECT_DIR/.claude/hooks/x.mjs"`; if `node` isn't on PATH for the Claude Code process, they silently skip. Check with `node -v` in the same terminal.
+- **jsQR finds no QR on a clean certificate render.** The seal QR is dense (85 to 89 modules in 48 mm); at about 1123 px page long side (about 2 px per module) 2 of 3 renders failed, at 1600 px and above all 12 decoded. Don't rely on a 1200 px pass in X-Ray.
+- **Every vitest file fails with "Cannot read properties of undefined (reading 'config')" from Git Bash.** Lowercase drive path. Run `npm test` from PowerShell after `Set-Location "C:\05.12.2026\pinocchio"`.
