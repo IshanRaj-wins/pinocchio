@@ -41,7 +41,7 @@
       "id": "P10",
       "name": "Issuer console and api/sign [khetan]",
       "acceptance": "docs/ACCEPTANCE.md#p10",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P11",

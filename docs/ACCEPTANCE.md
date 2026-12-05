@@ -67,10 +67,16 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [ ] Not run: a PDF on a real phone (Android file picker, iOS Files), Gemini reading a PDF on PROD, PDFs made by other tools (Word, a college ERP), and the password and broken-file messages (wording checked in code only).
 
 ## P10: Issuer console and api/sign [khetan]
-- [ ] (draft with /task P10)
+- [x] Given POST /api/sign with no or a wrong passcode, then 401 and nothing is signed or numbered; fields that break the template rules give 400 naming the field (sign/handler.test.ts; 401 seen on PROD).
+- [x] Given valid fields, then the reply is a seal the verifier accepts, numbered BMSCE-2026-<6 digits>, dated today in India; a failed register write still returns the seal with registered:false (handler.test.ts, fake database).
+- [x] Given /issue on PROD, when a certificate is signed, then it is listed in the register (BMSCE-2026-000002, signed on PROD by Ishan, see PROGRESS 12:40).
+- [x] Given /issue at 390 px, then nothing overflows (checked on local dev with a mocked sign reply).
 
 ## P11: Printable certificate page [khetan]
-- [ ] (draft with /task P11)
+- [x] Given /c#<seal>, then the seal is verified on the device against the pinned key (anything else is refused) and no /api request is made.
+- [x] Given print to PDF, then one A4 page with the QR box at 146,108, 48x48 mm and value boxes where templates.ts puts them (Chromium).
+- [x] Given a paper print, then PROD /xray reads the clean sheet GENUINE 8 of 8 and the pen-altered sheet FORGED on SGPA (one photo each, one printer).
+- [ ] Given a printed sheet, then the QR symbol measures 48 mm wide with a ruler.
 
 ## P12: Register snapshot, register page, demo seed [khetan]
 - [x] Given GET /api/register, then the whole snapshot comes back per contracts.ts with cache-control no-store; the handler takes no request, so there is no per-ID lookup; a database failure gives a generic 500.

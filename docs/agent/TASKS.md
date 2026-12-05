@@ -11,7 +11,7 @@ The single backlog. Tick items here; log finished sessions in [PROGRESS.md](PROG
 - [x] **P5** Review freeze, phone tests, backup video [ishan] (software side and tag review-1 done; phone tests and the video need a person, see handoff)
 - [x] **P6** Offline OCR and PWA, demo screen, Kannada line [ishan] (software side done; airplane mode on a real phone needs a person, see handoff)
 - [x] **P7** X-Ray accepts a PDF: render page 1 to an image on the device, then the same X-Ray steps (only after P6; do not start before) [ishan] (software side done; a PDF on a real phone needs a person, see handoff)
-- [ ] **P10** Issuer console and api/sign [khetan]
+- [x] **P10** Issuer console and api/sign [khetan]
 - [ ] **P11** Printable certificate page [khetan]
 - [x] **P12** Register snapshot, register page, demo seed [khetan]
 - [ ] **P13** Mail Seal [khetan]

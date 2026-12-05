@@ -1,18 +1,17 @@
 # Handoff: Khetan (lane B)
-_Updated: 2026-12-05 15:40_
+_Updated: 2026-12-05 15:55_
 
 ## State
-- P12 ticked. P14 built (revoke route + /register form, per-IP limits, headers checked on prod); one real revocation on prod left.
-- P13: sample emails work; no real company email and no phone yet.
-- P10: unticked until it is confirmed which register entry was signed on prod, and acceptance lines are written. P11: needs the QR width measured on paper and acceptance lines.
-- P15 not started: needs the judges' names.
-- /api/mail twice stopped answering for a few minutes after a deploy. A later probe saw all routes, the home page too, fail together from the venue network, so suspect the network first (not confirmed: try mobile data). The page retries once after 35 s.
+- P10, P12 ticked. P11: only the QR width on paper is open. P14: only one real revocation on prod is open.
+- P13: samples work; no real company email and no phone yet. scripts/tamper-mail.mjs makes the forged copy.
+- P15: scripts/issue-judges.mjs ready (dry run unless --issue); needs the names. Not run against prod.
+- /api/mail twice stopped answering for a few minutes after a deploy; a later probe saw all routes fail together from the venue network (cause not confirmed). The page retries once after 35 s.
 
 ## Next
-1. 2-3 real company emails with a PDF on PROD /mail; change one character in the base64 PDF block: expect "changed". Keep them out of the repo.
-2. Revoke one test certificate on PROD (permanent). Then tick P14.
+1. Real company email with a PDF on PROD /mail, then its tampered copy: "unchanged", then "changed". Keep both out of the repo.
+2. Revoke one test certificate on PROD (permanent); tick P14.
 3. Phone check of /mail. Measure the printed QR (48 mm).
-4. P15 when the names arrive.
+4. P15: judges.txt (outside the repo), dry run, then --issue; print each /c page.
 
 ## Requests for Ishan
 - /api/mail hang after deploys: please read the Vercel runtime logs (your account). From this push the route logs "received" and "body-read"; a hung request with no "received" never reached the function.

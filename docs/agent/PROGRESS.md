@@ -2,6 +2,12 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 15:55 khetan: P10 closed; helpers for P13 (real mail) and P15 (judges)
+- P10 ticked on existing evidence (tests, 401 on prod, BMSCE-2026-000002 signed and listed from prod). P11 acceptance written; only the ruler measurement is open.
+- scripts/tamper-mail.mjs changes one character of a real .eml's PDF (copy must be outside the repo). scripts/issue-judges.mjs issues one mc-v1 card per name; dry run unless --issue.
+- Verified: vitest 196/196, typecheck, eslint (1 old warning). The judges script ran only against a stub issuer: nothing was signed.
+- Not verified: a real company email, a phone, a prod revocation, the QR width on paper.
+
 ## 2026-12-05 15:50 khetan: CI lint fix; probe of prod after the P14 deploy
 - CI was red from 6306b0a: eslint read pitch/build/build.js (CommonJS). pitch/** is now ignored in eslint.config.mjs.
 - Probe after 91c706d deployed: both sample mails and a wrong-passcode sign answered for 52 s; later, rounds failed after about 10.6 s on all routes, once including the static home page together. That points to the connection from this network rather than the mail route, but the error codes were not captured and no other network was tried.
