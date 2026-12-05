@@ -2,16 +2,15 @@
 _Updated: 2026-12-05 15:55_
 
 ## State
-- P10, P11, P12 ticked. P14: only one real revocation on prod is open.
+- P10, P11, P12, P14 ticked. BMSCE-2026-000010 is revoked on prod.
 - P13: on prod, a real Skyscanner mail (no PDF) reads unchanged, a Gmail-sent one wrong-signer, a bmsce.ac.in one can't tell (expired). Still needed: a company mail WITH a PDF, its forged copy (scripts/tamper-mail.mjs), a phone.
 - P15: scripts/issue-judges.mjs ready (dry run unless --issue); needs the names. Not run against prod.
 - /api/mail twice stopped answering for a few minutes after a deploy; a later probe saw all routes fail together from the venue network (cause not confirmed). The page retries once after 35 s.
 
 ## Next
 1. Real company email with a PDF on PROD /mail, then its tampered copy: "unchanged", then "changed". Keep both out of the repo.
-2. Revoke one test certificate on PROD (permanent); tick P14.
-3. Phone check of /mail.
-4. P15: judges.txt (outside the repo), dry run, then --issue; print each /c page.
+2. Phone check of /mail.
+3. P15: judges.txt (outside the repo), dry run, then --issue; print each /c page.
 
 ## Requests for Ishan
 - /api/mail hang after deploys: please read the Vercel runtime logs (your account). From this push the route logs "received" and "body-read"; a hung request with no "received" never reached the function.

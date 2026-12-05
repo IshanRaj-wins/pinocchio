@@ -95,7 +95,7 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given one IP over the limit (revoke 10 and sign 30 per 5 min, mail 60 per 5 min, register 120 per min, per server instance), then 429 (handler tests for revoke, sign, mail).
 - [x] Given /register at 390 px, then each listed row has a Revoke form, a wrong passcode says so, and nothing overflows (headless Chrome, local build; success path with a stubbed route).
 - [x] Given the PROD URL, then curl -I shows CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP and HSTS.
-- [ ] Given one test certificate on PROD, when it is revoked with the passcode, then /register shows it as revoked with the reason and "Verify chain" still passes.
+- [x] Given one test certificate on PROD, when it is revoked with the passcode, then /register shows it as revoked with the reason and "Verify chain" still passes (BMSCE-2026-000010, revoked by Khetan at 16:32:59 IST; chain of 10 recomputed from the live snapshot).
 
 ## P15: Judges' certificates [khetan]
 - [ ] (draft with /task P15)

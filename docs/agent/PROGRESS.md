@@ -2,6 +2,11 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 16:35 khetan: P14 done (first revocation on prod)
+- Khetan revoked BMSCE-2026-000010 on prod /register (16:32:59 IST); screenshot shows Revoked, the reason and "Entry hash recomputes".
+- Verified from here: GET /api/register on prod lists it revoked with that reason; all 10 entry hashes and links and the head recompute (own script).
+- Note: X-Ray and /v do not read the register, so this certificate can still read genuine there.
+
 ## 2026-12-05 16:10 khetan: P13 real emails on prod (part: no real PDF yet)
 - Khetan's screenshots of PROD /mail: a Skyscanner mail gives unchanged (signed by sender.skyscanner.com; headline says "Email", so no attachment); a mail sent from Gmail gives wrong-signer; a bmsce.ac.in announcement gives can't tell (expired).
 - "expired" now reads in plain words (decide.ts), with a test; an edited mail with an expired signature still reads changed.

@@ -65,7 +65,7 @@
       "id": "P14",
       "name": "Revoke, security headers, rate limits [khetan]",
       "acceptance": "docs/ACCEPTANCE.md#p14",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P15",

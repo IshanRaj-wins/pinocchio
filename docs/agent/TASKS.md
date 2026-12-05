@@ -15,7 +15,7 @@ The single backlog. Tick items here; log finished sessions in [PROGRESS.md](PROG
 - [x] **P11** Printable certificate page [khetan]
 - [x] **P12** Register snapshot, register page, demo seed [khetan]
 - [ ] **P13** Mail Seal [khetan]
-- [ ] **P14** Revoke, security headers, rate limits [khetan]
+- [x] **P14** Revoke, security headers, rate limits [khetan]
 - [ ] **P15** Judges' certificates [khetan]
 
 ## Found along the way
