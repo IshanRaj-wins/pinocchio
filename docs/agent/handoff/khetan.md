@@ -1,19 +1,18 @@
 # Handoff: Khetan (lane B)
-_Updated: 2026-12-05 10:30_
+_Updated: 2026-12-05 11:25_
 
 ## State
-Repo bootstrapped by Ishan. Ready for you:
-- `src/lib/seal.ts` (locked, reference vectors pass): `issueSeal`, `verifySeal`, `peekSeal`, `hexToBytes`;
-- `src/lib/trust.ts` (ISSUER, TRUSTED_KEYS);
-- `src/lib/templates.ts` (mc-v1 fields + **mm layout**: /c must follow it exactly);
-- `src/lib/contracts.ts` (zod request schemas + response types for every route);
-- `src/lib/server/{env,limits,respond,db}.ts`: `issuerEnv()`, `supabaseEnv()`, `RateLimiter`, `clientIp`, `json`/`error`/`readJson`/`safeEqual`/`logEvent`, `supabaseAdmin()`;
-- security headers (CSP etc.) already in `next.config.ts`. K5 only needs to verify them.
+- K1 built and pushed: POST /api/sign, /issue, `src/lib/register.ts`, `supabase/schema.sql`, `scripts/spike-mail.mjs`.
+- `src/lib/seal.ts`, trust, templates, contracts, server helpers and brand/ui come from Ishan; use them as they are.
+- NOT done for P10: one real sign with the right passcode against Supabase (and confirm schema.sql has been run there), then the same on the Vercel URL. P10 stays unticked until then.
+- `scripts/spike-mail.mjs`: run only on an unsigned sample; real `.eml` files not tested yet.
+- Fresh clone: run `npx next typegen` once, or typecheck fails on `LayoutProps`.
 
-The design system (`src/components/brand`, `ui`) lands around 11:20. Until then, build logic and routes first and the UI after.
-
-## Next: P10 Issuer console and api/sign [khetan] (slice K1)
-Follow docs/KHETAN-START.md: K1, then K2 (/c, effort high), K3, K4 (Mail Seal, effort high), K5.
+## Next: P11 printable certificate /c [khetan] (slice K2, effort high)
+- docs/KHETAN-START.md K2. QrCode `size={templates qr w} unit="mm"` at qr x/y; keep the 4-module quiet zone clear.
+- Under the QR "Verify only at pinocchio-seal.vercel.app"; on the page "SPECIMEN · Pinocchio demo".
+- Values: Plex Sans 600, 14 pt or more, no pattern behind them. Seal red only for FORGED, the stamp and the nose line.
+- K4 /mail upload: `<DropZone accept=".eml" title="…" />`.
 
 ## Requests for Ishan
 (Write here if you need a change in seal/trust/templates/contracts/brand/package.json, then tell Ishan.)
