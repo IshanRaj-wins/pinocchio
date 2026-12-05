@@ -2,6 +2,7 @@
 import type { Template } from "@/lib/templates";
 import { QR_SIZES, type Frame, type QrCorners, type QrHit } from "./qr";
 import { findQrAnywhere } from "./qr-search";
+import { rectifyFields, type GreyStrip } from "./rectify";
 import { printedEdgeMm } from "./sharpness";
 
 /** Long side of the JPEG sent to /api/ocr. Vercel caps bodies at 4.5 MB; ~1600 px JPEG is ~0.3-1 MB. */
@@ -114,6 +115,26 @@ export function photoEdgeMm(
   const k = frame.scale;
   const at = (p: { x: number; y: number }) => ({ x: p.x * k, y: p.y * k });
   return printedEdgeMm(frame, template, {
+    topLeft: at(corners.topLeft),
+    topRight: at(corners.topRight),
+    bottomRight: at(corners.bottomRight),
+    bottomLeft: at(corners.bottomLeft),
+  });
+}
+
+/**
+ * One flat grey strip per field, cut from the photo with the QR as the ruler, for the on-phone
+ * reader. Cut from the large (3000 px) frame so the letters keep their detail.
+ */
+export function photoStrips(
+  photo: Photo,
+  template: Template,
+  corners: QrCorners,
+): Record<string, GreyStrip> | null {
+  const frame = frameAt(photo, DETAIL_LONG_SIDE);
+  const k = frame.scale;
+  const at = (p: { x: number; y: number }) => ({ x: p.x * k, y: p.y * k });
+  return rectifyFields(frame, template, {
     topLeft: at(corners.topLeft),
     topRight: at(corners.topRight),
     bottomRight: at(corners.bottomRight),

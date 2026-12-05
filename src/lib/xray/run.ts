@@ -3,6 +3,7 @@
 import type { OcrFieldRead } from "@/lib/contracts";
 import {
   compareField,
+  normalize,
   verdict,
   verifySeal,
   type FieldKind,
@@ -47,7 +48,7 @@ export interface XrayResult {
 export interface XrayDeps {
   findQr(): Promise<QrHit | null> | QrHit | null;
   /** Reads the printed values. Called only after the seal verifies, so an unsealed photo is never sent. */
-  readFields(tpl: string): Promise<ReadOutcome>;
+  readFields(tpl: string, qr: QrHit): Promise<ReadOutcome>;
   /**
    * How soft the printed strokes are in this photo, in mm of paper (sharpness.ts), or null if it
    * can't be measured. Above MAX_EDGE_MM the text is too smeared to read for sure: the photo is not
@@ -159,14 +160,24 @@ export async function runXray(deps: XrayDeps): Promise<XrayResult> {
   deps.onStep?.("read");
   const read: ReadOutcome = blurry
     ? { kind: "none", reason: "blurry" }
-    : await deps.readFields(template.id);
+    : await deps.readFields(template.id, qr);
   const reads: Record<string, OcrFieldRead> =
     read.kind === "read" ? read.fields : {};
 
   deps.onStep?.("compare");
   const fields: FieldCheck[] = template.fields.map((f) => {
-    const r = reads[f.key];
+    let r = reads[f.key];
     const sealed = sealedValue(v.payload!, f);
+    // The on-phone reader splits words ("PA SS", "B.E.CS"). Spacing alone is never a forgery, so a
+    // read that differs from the seal only in spaces counts as the sealed text. Any other
+    // difference stays a difference.
+    if (
+      read.kind === "read" &&
+      read.source === "tesseract" &&
+      r?.value &&
+      normalize(r.value, "exact") === normalize(sealed, "exact")
+    )
+      r = { ...r, value: sealed };
     return {
       key: f.key,
       label: f.label,

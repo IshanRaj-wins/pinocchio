@@ -121,6 +121,32 @@ describe("runXray", () => {
     expect(r.fields[0]).toMatchObject({ key: "usn", result: "unreadable" });
   });
 
+  it("on-phone reader: spacing differences alone are not a forgery, a changed digit still is", async () => {
+    const phone = (over: Record<string, Partial<OcrFieldRead>>) => {
+      const r = honestRead(over);
+      return r.kind === "read" ? { ...r, source: "tesseract" as const } : r;
+    };
+    const spaced = await runXray(
+      deps(
+        hit(URL_OK),
+        phone({
+          result: { value: "PA SS", confidence: 0.9 },
+          prog: { value: "B.E.Computer Science", confidence: 0.9 },
+        }),
+      ),
+    );
+    expect(spaced.verdict).toBe("GENUINE");
+    const changed = await runXray(
+      deps(hit(URL_OK), phone({ sgpa: { value: "9.20", confidence: 0.93 } })),
+    );
+    expect(changed.verdict).toBe("FORGED");
+    // The same spacing slip from the server reader keeps today's behaviour: it is a difference.
+    const server = await runXray(
+      deps(hit(URL_OK), honestRead({ result: { value: "PA SS" } })),
+    );
+    expect(server.verdict).toBe("FORGED");
+  });
+
   it("CAN'T TELL when the reader is unavailable, and says why", async () => {
     const r = await runXray(
       deps(hit(URL_OK), { kind: "none", reason: "quota" }),

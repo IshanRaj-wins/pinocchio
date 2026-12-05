@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored tesseract files and the hand-written service worker: not our TypeScript.
+    "public/**",
   ]),
 ]);
 

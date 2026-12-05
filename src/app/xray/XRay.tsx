@@ -18,6 +18,8 @@ import {
   ocrJpeg,
   findQrInPhoto,
   photoEdgeMm,
+  photoStrips,
+  type Photo,
 } from "@/lib/xray/capture";
 import { buzz, primeAudio, thunk } from "@/lib/xray/feedback";
 import {
@@ -27,7 +29,10 @@ import {
   project,
   solveHomography,
 } from "@/lib/xray/homography";
-import { readViaServer } from "@/lib/xray/ocr-client";
+import { readViaServer, type ReadOutcome } from "@/lib/xray/ocr-client";
+import type { QrHit } from "@/lib/xray/qr";
+import { readViaTesseract, warmTesseract } from "@/lib/xray/tesseract";
+import { getTemplate } from "@/lib/templates";
 import { runXray, type XrayResult, type XrayStep } from "@/lib/xray/run";
 import { TRUSTED_KEYS, keyFingerprint } from "@/lib/trust";
 
@@ -54,6 +59,27 @@ const IMPACT_MS = 230;
 const PRIVACY =
   "The photo is sent only to read the text. The seal is checked on this phone.";
 
+/**
+ * The server reader first (best accuracy). If it is offline, busy or switched off, the reader on this
+ * phone takes over, so X-Ray still answers with no network. Nothing is sent in that case.
+ */
+async function readPrinted(
+  photo: Photo,
+  tpl: string,
+  qr: QrHit,
+): Promise<ReadOutcome> {
+  const server = await readViaServer(ocrJpeg(photo), tpl);
+  if (server.kind === "read") return server;
+  const template = getTemplate(tpl);
+  if (!template || qr.approx) return server;
+  const strips = photoStrips(photo, template, qr.corners);
+  if (!strips) return server;
+  const local = await readViaTesseract(strips);
+  return local.kind === "read"
+    ? { ...local, sentToServer: server.reason !== "offline" }
+    : server;
+}
+
 export function XRay() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const photoUrl = useRef<string | null>(null);
@@ -65,6 +91,19 @@ export function XRay() {
     },
     [],
   );
+
+  // While there is a connection and the person is looking at the page, fetch the on-phone reader
+  // (about 7 MB, once; the service worker keeps it) so that X-Ray also works with no network.
+  useEffect(() => {
+    const conn = (navigator as { connection?: { saveData?: boolean } })
+      .connection;
+    if (!navigator.onLine || conn?.saveData) return;
+    const t = window.setTimeout(
+      () => void warmTesseract().catch(() => {}),
+      2500,
+    );
+    return () => window.clearTimeout(t);
+  }, []);
 
   async function check(files: File[]) {
     const file = files[0];
@@ -90,7 +129,7 @@ export function XRay() {
       const result = await runXray({
         trustedKeys: TRUSTED_KEYS,
         findQr: () => findQrInPhoto(photo),
-        readFields: (tpl) => readViaServer(ocrJpeg(photo), tpl),
+        readFields: (tpl, qr) => readPrinted(photo, tpl, qr),
         edgeMm: (template, qr) =>
           qr.approx ? null : photoEdgeMm(photo, template, qr.corners),
         onStep: (step) => {
@@ -421,11 +460,15 @@ function Result({
         <div>
           <p className="form-label">What was sent where</p>
           <p className="mt-1">
-            {read?.kind === "read"
-              ? `The photo went to our server and ${read.model} only to read the text. The seal and its values stayed on this phone.`
-              : result.qr
-                ? "The seal was checked on this phone. The photo wasn't read by a server."
-                : "Nothing was sent: no seal was found, so the photo stayed on this phone."}
+            {read?.kind === "read" && read.source === "tesseract"
+              ? read.sentToServer
+                ? "The photo went to our server, which couldn't read it, so a reader on this phone read the text instead. The seal was checked on this phone."
+                : "The photo never left this phone. A reader on the phone read the text, and the seal was checked here too."
+              : read?.kind === "read"
+                ? `The photo went to our server and ${read.model} only to read the text. The seal and its values stayed on this phone.`
+                : result.qr
+                  ? "The seal was checked on this phone. The photo wasn't read by a server."
+                  : "Nothing was sent: no seal was found, so the photo stayed on this phone."}
           </p>
         </div>
       </footer>

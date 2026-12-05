@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed, Noto_Serif_Kannada } from "next/font/google";
+import { RegisterSW } from "@/components/pwa/RegisterSW";
 import { Toaster } from "@/components/ui/Toaster";
 import "./globals.css";
 
@@ -23,6 +24,8 @@ const kannada = Noto_Serif_Kannada({
 export const metadata: Metadata = {
   title: "Pinocchio: paper can lie, Pinocchio can tell",
   description: "A signed seal on every certificate. One phone photo shows exactly which printed field was forged.",
+  icons: { apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Pinocchio", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -38,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-paper text-ink">
         {children}
         <Toaster />
+        <RegisterSW />
       </body>
     </html>
   );

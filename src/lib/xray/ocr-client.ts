@@ -5,9 +5,12 @@ import type { OcrFieldRead, OcrResponse } from "@/lib/contracts";
 export type ReadOutcome =
   | {
       kind: "read";
-      source: "gemini";
+      /** gemini: the server read the photo. tesseract: read on this phone, nothing was sent. */
+      source: "gemini" | "tesseract";
       model: string;
       fields: Record<string, OcrFieldRead>;
+      /** tesseract only: true if the photo was sent to our server first and it could not read it. */
+      sentToServer?: boolean;
     }
   | {
       kind: "none";
