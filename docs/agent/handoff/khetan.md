@@ -3,7 +3,7 @@ _Updated: 2026-12-05 15:55_
 
 ## State
 - P10, P11, P12 ticked. P14: only one real revocation on prod is open.
-- P13: samples work; no real company email and no phone yet. scripts/tamper-mail.mjs makes the forged copy.
+- P13: on prod, a real Skyscanner mail (no PDF) reads unchanged, a Gmail-sent one wrong-signer, a bmsce.ac.in one can't tell (expired). Still needed: a company mail WITH a PDF, its forged copy (scripts/tamper-mail.mjs), a phone.
 - P15: scripts/issue-judges.mjs ready (dry run unless --issue); needs the names. Not run against prod.
 - /api/mail twice stopped answering for a few minutes after a deploy; a later probe saw all routes fail together from the venue network (cause not confirmed). The page retries once after 35 s.
 

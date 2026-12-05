@@ -29,6 +29,9 @@ const passed = (s: MailSignature) => s.result === "pass";
 function cantTellReason(s: CheckedSignature | null): string {
   if (!s) return "this email carries no DKIM signature.";
   if (s.result === "temperror") return "DNS could not be reached. Try again.";
+  // mailauth says "expired" only after the signature itself has verified.
+  if (s.comment === "expired")
+    return "the signature matches, but the sender gave it an expiry date that has passed.";
   if (s.comment === "no key")
     return "the signing key is not in DNS (changed or removed since it was sent).";
   if (s.comment === "bad signature")

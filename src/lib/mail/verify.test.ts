@@ -82,6 +82,28 @@ const forge = (eml: string) =>
   );
 
 describe("verifyMail", () => {
+  it("says in plain words when the sender's signature has passed its expiry date", async () => {
+    const day = 24 * 60 * 60 * 1000;
+    const signTime = new Date(Date.now() - 10 * day);
+    const expires = new Date(Date.now() - 3 * day);
+    const signed = await dkimSign(message(`hr@${DOMAIN}`), {
+      canonicalization: "relaxed/relaxed",
+      signTime,
+      expires,
+      signatureData: [
+        { signingDomain: DOMAIN, selector: SELECTOR, privateKey: PEM },
+      ],
+    });
+    const eml = signed.signatures + message(`hr@${DOMAIN}`);
+    const r = await check(eml, dns(DOMAIN));
+    expect(r.verdict).toBe("cant-tell");
+    expect(r.headline).toBe(
+      "Can't tell: the signature matches, but the sender gave it an expiry date that has passed.",
+    );
+    // An edit still shows, however old the signature is.
+    expect((await check(forge(eml), dns(DOMAIN))).verdict).toBe("changed");
+  });
+
   it("passes a genuine email signed by the From domain", async () => {
     const r = await check(await signedOffer(), dns(DOMAIN));
     expect(r.verdict).toBe("unchanged");

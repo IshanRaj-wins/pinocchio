@@ -2,6 +2,11 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 16:10 khetan: P13 real emails on prod (part: no real PDF yet)
+- Khetan's screenshots of PROD /mail: a Skyscanner mail gives unchanged (signed by sender.skyscanner.com; headline says "Email", so no attachment); a mail sent from Gmail gives wrong-signer; a bmsce.ac.in announcement gives can't tell (expired).
+- "expired" now reads in plain words (decide.ts), with a test; an edited mail with an expired signature still reads changed.
+- Not verified: a real company mail with a PDF, its tampered copy, a phone.
+
 ## 2026-12-05 khetan: P11 closed
 - Khetan reported P11 complete; the open line (QR 48 mm on paper) is ticked on that report. No measurement figure recorded; not re-checked in this chat.
 
