@@ -5,6 +5,12 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 11:20 ishan: P1 deploy leftovers (part)
+- Vercel project connected to GitHub (`vercel git connect`): pushes to main now deploy. pinocchio-seal.vercel.app was already on the project.
+- Khetan (Harshit-Khetan-31) is already a collaborator.
+- Verified: `npm run build` OK; `grep -rl PINOCCHIO_ISSUER_SECRET .next/static` finds nothing.
+- Not done: GEMINI_API_KEYS, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY are not on Vercel yet (values needed from Ishan).
+
 ## 2026-12-05 11:08 ishan: P2 I2 design system and landing (done)
 - Tokens (globals.css), fonts (layout.tsx), brand/* (Guilloche, Seal, Stamp, Microtext, HashChip, FieldRow, UVScan, QrCode, PaperCard) and ui/* (Button, Chip, DropZone, Toaster) pushed at 11:01 for Khetan.
 - Landing `/`: hero with a specimen marks card (SGPA 9.20 struck, nose line to "sealed 7.20", FORGED stamp), two doors (/xray, /mail), four-step how-it-works, proves / doesn't-prove ledger, key-fingerprint microtext footer.
