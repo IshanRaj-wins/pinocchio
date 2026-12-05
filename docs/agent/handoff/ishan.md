@@ -1,26 +1,27 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 14:20_
+_Updated: 2026-12-05 15:55_
 
 ## State
-- P1, P2, P3 done. P3 verified on prod with real seal BMSCE-2026-000002 (/v valid; /xray GENUINE 8/8 and FORGED SGPA 9.99 vs 9.90).
-- Test images (gitignored): .playwright-mcp/cert-genuine.png, cert-forged.png. Seal URL: decode the QR in cert-genuine.png.
+- P1, P2, P3 done. P4 done except the phone-only items. P5 software side done, tagged review-1 (gate green, prod checked with real Gemini).
+- P5 found and fixed a rule-3 bug: blurred text gave FORGED. src/lib/xray/sharpness.ts now measures edge width in mm on the QR-mapped boxes; above 1.2 mm run.ts skips OCR and the answer is CAN'T TELL (reason "blurry"). Gate tuned on one real photo (a screen) plus synthetic and sharp-blurred renders, so slightly soft real phone photos may now ask for a retake: watch that on the first real phone test and raise MAX_EDGE_MM (sharpness.ts) if sharp-looking photos are refused.
+- Test images (gitignored, .playwright-mcp/): cert-genuine.png, cert-forged.png, cert-textblur.jpg (sigma 5), cert-tb-1.5/2/3.jpg.
 
-## Now: P4 nearly done (see ACCEPTANCE P4)
-- Ticked locally: reduced motion, no-boxes fallback. Landing footer links /register.
-- Khetan fixed the QR miss on screen photos (src/lib/xray/qr-search.ts, BarcodeDetector first). Not run on a real phone.
-- Prod with real Gemini checked: genuine GENUINE 8/8, forged FORGED on SGPA, boxes right.
-- Left for P4: real tilted/rotated phone photos, thunk and vibration need a phone (do them in P5).
+## Needs a person with a phone (ACCEPTANCE P4 and P5)
+- Tilted (~30 deg) and rotated (90 deg) photo of a printed forged certificate on https://pinocchio-seal.vercel.app/xray: boxes on the values?
+- Thunk sound and Android vibration at the stamp; BarcodeDetector on a phone; the camera app scanning a printed QR to open /v.
+- Backup video (screen recording): genuine run, forged run with the red box, /v truth card.
+- Not run: pasted QR (needs a second sealed certificate render), Mail Seal (/mail is 404 on prod until Khetan's P13), airplane mode (P6).
 
-## Next: P5 review freeze [ishan] (Sonnet, medium)
+## Next: P6 offline OCR and PWA, demo screen, Kannada line [ishan] (after the 15:00 review)
 
 ## Watch out for
 - src/lib/seal.ts is locked. MUDRE1: and M1. stay.
-- Gemini's confidence is always 1.0: not calibrated. Don't build features on it.
-- jsQR: Khetan saw failures at ~1120 px long side on a rendered /c page; QR_SIZES is now 1600/2400/1200.
-- .env.local has no Gemini keys, so local /api/ocr answers {fallback, disabled}. Test reading on prod.
-- Playwright MCP may only write under the repo (.playwright-mcp/ is gitignored) and can't open file: URLs.
+- Gemini's confidence is always 1.0: not calibrated. Don't build features on it (that is why the sharpness gate exists).
+- jsQR: Khetan saw failures at ~1120 px long side on a rendered /c page; QR_SIZES is 1600/1200 plus the crop search in qr-search.ts.
+- .env.local has no Gemini keys, so local /api/ocr answers {fallback, disabled}. Test reading on prod. The blur gate runs before OCR, so it can be tested locally.
+- Playwright MCP may only write under the repo (.playwright-mcp/ is gitignored) and can't open file: URLs. Call page.unrouteAll() before testing prod.
+- A dev server may already be on :3100 (not :3000).
 - Seal red only for FORGED, the stamp and the nose line.
-- Playwright full-page screenshots restart CSS animations: screenshot the viewport or an element after waiting.
 - To see FORGED locally, intercept /api/ocr in the test browser (page.route) with the printed values; never in shipped code.
 
 ## Requests

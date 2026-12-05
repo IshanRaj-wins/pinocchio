@@ -43,12 +43,12 @@ A phase is done only when every line under it passes, with evidence (command + r
 ## P5: Review freeze, phone tests, backup video [ishan]
 - [x] Prod smoke (pinocchio-seal.vercel.app, 5 Dec 15:10): / /v /xray /register /issue give 200; /api/sign without a passcode gives 401; /api/register returns the snapshot (8 entries); no ISSUER_SECRET / GEMINI_API / SERVICE_ROLE / PASSCODE string in the 11 /xray client chunks; vitest 101/101.
 - [x] Quick Check: the genuine seal URL shows the truth card in about 1.05 s (Playwright, prod); a seal under a known key ID with a bad signature shows FORGED.
-- [x] Given a genuine certificate photo with a readable QR but blurred text, then X-Ray says CAN'T TELL and never FORGED, and the photo is not sent to the reader. sharpness.ts measures edge width in mm of paper from the QR-mapped value boxes (gate 1.2 mm); run.ts skips OCR above it. Unit-tested (synthetic page, real screen photo, run.ts fakes); local browser: blur 5 and 3 give CAN'T TELL with 0 /api/ocr calls, blur 1.5 and the sharp image still go to the reader. Prod re-check below.
+- [x] Given a genuine certificate photo with a readable QR but blurred text, then X-Ray says CAN'T TELL and never FORGED, and the photo is not sent to the reader. sharpness.ts measures edge width in mm of paper from the QR-mapped value boxes (gate 1.2 mm); run.ts skips OCR above it. Unit-tested (synthetic page, real screen photo, run.ts fakes); local browser: blur 5 and 3 give CAN'T TELL with 0 /api/ocr calls, blur 1.5 and the sharp image still go to the reader. Prod (real Gemini, after the 218207b deploy): blur 5 and 3 give CAN'T TELL with no /api/ocr call; blur 1.5 and cert-genuine.png give GENUINE 8 of 8; cert-forged.png gives FORGED, SGPA 9.99 vs 9.90.
 - [x] Given a photo so blurred the QR can't be read, then NOT SEALED with "get the whole QR code in the frame" and nothing sent (sigma 14 blur, prod).
 - [ ] Phone only: tilted (~30°) and rotated (90°) photo, thunk and vibration, BarcodeDetector, camera app scanning a printed QR (user or C).
 - [ ] Not run: pasted QR on another page (needs a second sealed certificate render), Mail Seal (/mail is 404 on prod: Khetan's P13), airplane mode (P6).
 - [ ] Backup video recorded (user or C); shot list in docs.
-- [ ] Gate green and tag review-1.
+- [x] Gate green (typecheck, lint, 109 tests; build runs in CI) and tag review-1 on 218207b plus docs.
 
 ## P6: Offline OCR and PWA, demo screen, Kannada line [ishan]
 - [ ] (draft with /task P6)
