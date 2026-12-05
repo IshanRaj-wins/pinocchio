@@ -50,7 +50,7 @@ export function FieldRow({
 
   return (
     <div
-      className={`grid grid-cols-[minmax(5.5rem,0.8fr)_minmax(0,1.6fr)_auto] items-end gap-x-4 border-b border-rule py-3 ${
+      className={`grid grid-cols-[minmax(5.5rem,0.8fr)_minmax(0,1.6fr)] items-end gap-x-4 gap-y-1 sm:grid-cols-[minmax(5.5rem,0.8fr)_minmax(0,1.6fr)_auto] border-b border-rule py-3 ${
         status === "mismatch" ? "bg-seal-wash" : ""
       } ${className}`}
     >
@@ -65,18 +65,18 @@ export function FieldRow({
                 <span className="mr-1 font-sans text-xs not-italic">‸</span>
                 {sealed}
               </span>
-              <span className="block truncate text-base font-semibold text-ink-2 line-through decoration-seal decoration-2">
+              <span className="block text-base [overflow-wrap:anywhere] font-semibold text-ink-2 line-through decoration-seal decoration-2">
                 {printed ?? "—"}
               </span>
             </>
           ) : status === "unreadable" ? (
-            <span className="dots block truncate text-base font-semibold text-caution">
+            <span className="dots block text-base [overflow-wrap:anywhere] font-semibold text-caution">
               <span className="bg-paper-3 px-0.5">{printed ?? "?"}</span>
             </span>
           ) : status === "pending" ? (
             <span className="block h-6 w-24 animate-pulse bg-paper-2" />
           ) : (
-            <span className="block truncate text-base font-semibold text-ink">
+            <span className="block text-base [overflow-wrap:anywhere] font-semibold text-ink">
               {sealed}
             </span>
           )}
@@ -84,7 +84,7 @@ export function FieldRow({
       </span>
 
       <span
-        className={`inline-flex items-center gap-1 pb-0.5 font-cond text-xs font-semibold tracking-wide uppercase ${s.tone}`}
+        className={`col-start-2 inline-flex items-center gap-1 pb-0.5 font-cond sm:col-start-auto text-xs font-semibold tracking-wide uppercase ${s.tone}`}
       >
         {Icon && <Icon aria-hidden size={14} strokeWidth={2.25} />}
         <span aria-hidden>{s.text}</span>
