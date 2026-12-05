@@ -2,6 +2,9 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 khetan: P11 closed
+- Khetan reported P11 complete; the open line (QR 48 mm on paper) is ticked on that report. No measurement figure recorded; not re-checked in this chat.
+
 ## 2026-12-05 15:55 khetan: P10 closed; helpers for P13 (real mail) and P15 (judges)
 - P10 ticked on existing evidence (tests, 401 on prod, BMSCE-2026-000002 signed and listed from prod). P11 acceptance written; only the ruler measurement is open.
 - scripts/tamper-mail.mjs changes one character of a real .eml's PDF (copy must be outside the repo). scripts/issue-judges.mjs issues one mc-v1 card per name; dry run unless --issue.

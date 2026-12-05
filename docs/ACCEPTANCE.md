@@ -76,7 +76,7 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given /c#<seal>, then the seal is verified on the device against the pinned key (anything else is refused) and no /api request is made.
 - [x] Given print to PDF, then one A4 page with the QR box at 146,108, 48x48 mm and value boxes where templates.ts puts them (Chromium).
 - [x] Given a paper print, then PROD /xray reads the clean sheet GENUINE 8 of 8 and the pen-altered sheet FORGED on SGPA (one photo each, one printer).
-- [ ] Given a printed sheet, then the QR symbol measures 48 mm wide with a ruler.
+- [x] Given a printed sheet, then the QR symbol measures 48 mm wide with a ruler (confirmed by Khetan, who reported P11 complete; the measured figure was not recorded).
 
 ## P12: Register snapshot, register page, demo seed [khetan]
 - [x] Given GET /api/register, then the whole snapshot comes back per contracts.ts with cache-control no-store; the handler takes no request, so there is no per-ID lookup; a database failure gives a generic 500.

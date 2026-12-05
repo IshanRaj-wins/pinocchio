@@ -47,7 +47,7 @@
       "id": "P11",
       "name": "Printable certificate page [khetan]",
       "acceptance": "docs/ACCEPTANCE.md#p11",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P12",
