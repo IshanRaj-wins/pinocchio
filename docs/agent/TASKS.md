@@ -6,7 +6,7 @@ The single backlog. Tick items here; log finished sessions in [PROGRESS.md](PROG
 
 - [x] **P1** Scaffold, harness, seal port, contracts, deploy [ishan]
 - [x] **P2** Design system and landing page [ishan]
-- [ ] **P3** X-Ray core, api/ocr, Quick Check truth card [ishan]
+- [x] **P3** X-Ray core, api/ocr, Quick Check truth card [ishan]
 - [ ] **P4** X-Ray overlay with QR-as-ruler, UV sweep, stamp [ishan]
 - [ ] **P5** Review freeze, phone tests, backup video [ishan]
 - [ ] **P6** Offline OCR and PWA, demo screen, Kannada line [ishan]

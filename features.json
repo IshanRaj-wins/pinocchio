@@ -17,7 +17,7 @@
       "id": "P3",
       "name": "X-Ray core, api/ocr, Quick Check truth card [ishan]",
       "acceptance": "docs/ACCEPTANCE.md#p3",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P4",

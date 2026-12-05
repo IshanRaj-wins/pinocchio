@@ -1,16 +1,12 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 12:25_
+_Updated: 2026-12-05 12:40_
 
 ## State
-- P1, P2 done.
-- P3 mostly built and pushed (1685b65 + docs/QR-size commit): server/gemini.ts, /api/ocr, src/lib/xray/{capture,qr,ocr-client,run}.ts, /v truth card, /xray (stamp + per-field FieldRow table + "what was sent where" footer), brand/SiteHeader.
-- /api/ocr verified on PROD with Gemini (8/8 fields, 8 s). Acceptance P3 lines 2, 3, 5 ticked.
+- P1, P2, P3 done. P3 verified on prod with real seal BMSCE-2026-000002 (/v valid; /xray GENUINE 8/8 and FORGED SGPA 9.99 vs 9.90).
+- Test images (gitignored): .playwright-mcp/cert-genuine.png, cert-forged.png. Seal URL: decode the QR in cert-genuine.png.
 
-## Next: finish P3 [ishan] (slice I3)
-1. Get a seal from the REAL issuer key: issue one at https://pinocchio-seal.vercel.app/issue (passcode), open /c#<seal>, print or screenshot it.
-2. Check /v#<seal> valid view at 390 and 1440 px (acceptance line 1).
-3. /xray with a photo/screenshot of that /c page: expect GENUINE; then edit SGPA in the image (or a screenshot with a changed value) and expect FORGED with the SGPA row first (line 4). Then tick line 6 and P3 in TASKS.md.
-4. Then P4: overlay. run.ts already returns qr.corners in original-photo px; templates.ts has the mm boxes.
+## Next: P4 overlay [ishan] (slice I4, Opus)
+- /task P4 first. run.ts returns qr.corners in original-photo px; templates.ts has mm boxes (qr 146,108,48x48). Homography corners -> mm, map each field box onto the photo, UVScan sweep, stamp, red nose line from the forged box to the sealed value.
 
 ## Watch out for
 - src/lib/seal.ts is locked. MUDRE1: and M1. stay.
