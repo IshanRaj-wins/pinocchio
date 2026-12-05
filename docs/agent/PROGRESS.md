@@ -5,14 +5,20 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 12:25 ishan: P3 X-Ray core, api/ocr, /v (part: no real-key seal tested yet)
+- Built server/gemini.ts (labels-only prompt, JSON schema, key then model rotation), /api/ocr (injectable handler, JPEG check, 20/5min per IP, {fallback} not HTTP errors), lib/xray/{capture,qr,ocr-client,run}.ts, /v truth card, /xray (stamp + FieldRow table + sent-where footer), brand/SiteHeader. Commit 1685b65.
+- Verified: gate (typecheck, lint 0 errors, vitest 54/54; 24 new tests cover rotation, 429/400/5xx/budget, every verdict path, QR corner mapping).
+- Verified on PROD: POST /api/ocr with a synthetic JPEG -> 200 source gemini, model gemini-3.5-flash-lite, 8/8 fields exact (SGPA 9.20), 8.2 s. Gemini keys work.
+- Verified in Playwright: /v FORGED (local, 390 px) and NOT SEALED unknown issuer (prod, 1440 px), 0 console errors, no request carries the seal; /xray with a QR PNG -> jsQR decodes, FORGED, /api/ocr not called. Local /api/ocr -> {fallback, disabled} (no Gemini keys in .env.local).
+- Fixed: stamp's 1.5x landing caused a brief sideways scroll at 390 px -> overflow-x-clip on /v and /xray mains. QR retry sizes now 1600/2400/1200 (Khetan saw jsQR fail at ~1120 px).
+- Not verified: /v valid view and /xray GENUINE/FORGED-with-rows (need a seal from the real issuer key: issue one at /issue); a phone photo; gemini confidence is always 1.0 (not a useful signal; ambiguity guard in compareField still applies).
+
 ## 2026-12-05 12:00 khetan: P11 slice K2 /c printable certificate (part: not yet printed on paper)
 - K1 follow-up: Khetan reports signing a certificate. The listed status arrived as unfilled template text ("[Listed / Not listed]" local, "[Listed / Not listed / not tried]" prod), so register listing is NOT recorded as verified and P10 stays unticked.
 - `/c#<seal>` (src/app/c/*): verifies on the device against trust.ts (anything else is refused), draws A4 with QR and label/value boxes at templates.ts mm, values Plex Sans 600 14 pt (wraps to 2 lines; Print blocked if still too long), frame/rosettes/microtext/emblem outside the fields, "Verify only at pinocchio-seal.vercel.app/xray", "SPECIMEN · Pinocchio demo". /issue links to it (new tab).
 - Verified: typecheck; vitest 38/38; eslint src/app/c src/app/issue clean. Playwright on local dev with seals signed by the reference TEST key (pinned key swapped inside the test browser only): QR box 146,108,48x48 mm and value boxes x=64, y=98..196, 72x10 mm; print-to-PDF 1 page 595x842 pt; no /api/ calls from /c; 390 px no horizontal overflow; /issue link opens /c in a new tab.
 - Verified: jsQR decodes the rendered page at 1600/2000/2400/3600 px long side (3 seals), corners within about 0.25 mm of the template. It did not decode 2 of 3 at about 1123 px long side.
 - Not verified: a paper print; a phone photo; /c with a seal from the real issuer key; the Vercel deploy.
-## 2026-12-05 12:00 ishan: P3 in progress
-- P3 acceptance lines drafted. Building server/gemini.ts, /api/ocr, src/lib/xray/*, /v truth card, /xray.
 
 ## 2026-12-05 11:40 ishan: P1 done
 - GEMINI_API_KEYS, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY added on Vercel Production (Preview skipped: only main deploys).

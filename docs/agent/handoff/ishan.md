@@ -1,20 +1,24 @@
 # Handoff: Ishan (lane A)
-_Updated: 2026-12-05 11:08_
+_Updated: 2026-12-05 12:25_
 
 ## State
-- P1 done: seal port 16/16, contracts, server helpers, headers, issuer key, Vercel git-connected with all env vars on Production.
-- P2 done: tokens, fonts, brand/* + ui/* (pushed 11:01 for Khetan), landing `/` verified at 390 and 1440 px.
+- P1, P2 done.
+- P3 mostly built and pushed (1685b65 + docs/QR-size commit): server/gemini.ts, /api/ocr, src/lib/xray/{capture,qr,ocr-client,run}.ts, /v truth card, /xray (stamp + per-field FieldRow table + "what was sent where" footer), brand/SiteHeader.
+- /api/ocr verified on PROD with Gemini (8/8 fields, 8 s). Acceptance P3 lines 2, 3, 5 ticked.
 
-## Next: P3 X-Ray core, api/ocr, Quick Check truth card [ishan] (slice I3)
-- `/resume`, then read PLAN I3 and ARCHITECTURE section D (X-Ray pipeline).
-- Use FieldRow (per-field table), Stamp (verdict), HashChip (key ID / seal ID), DropZone (photo, `capture="environment"`).
+## Next: finish P3 [ishan] (slice I3)
+1. Get a seal from the REAL issuer key: issue one at https://pinocchio-seal.vercel.app/issue (passcode), open /c#<seal>, print or screenshot it.
+2. Check /v#<seal> valid view at 390 and 1440 px (acceptance line 1).
+3. /xray with a photo/screenshot of that /c page: expect GENUINE; then edit SGPA in the image (or a screenshot with a changed value) and expect FORGED with the SGPA row first (line 4). Then tick line 6 and P3 in TASKS.md.
+4. Then P4: overlay. run.ts already returns qr.corners in original-photo px; templates.ts has the mm boxes.
 
 ## Watch out for
 - src/lib/seal.ts is locked. MUDRE1: and M1. stay.
-- QrCode: the element's box IS the symbol (`size` + `unit`); the quiet zone hangs outside, so the layout must leave >= 4 modules of white around it. Khetan's /c places it at templates.ts `qr` mm.
-- FieldRow, UVScan, HashChip, DropZone have not been looked at in a browser yet: check them when P3/P4 first uses them.
+- Gemini's confidence is always 1.0: not calibrated. Don't build features on it.
+- jsQR: Khetan saw failures at ~1120 px long side on a rendered /c page; QR_SIZES is now 1600/2400/1200.
+- .env.local has no Gemini keys, so local /api/ocr answers {fallback, disabled}. Test reading on prod.
+- Playwright MCP may only write under the repo (.playwright-mcp/ is gitignored) and can't open file: URLs.
 - Seal red only for FORGED, the stamp and the nose line.
-- Pushes to main auto-deploy to https://pinocchio-seal.vercel.app. Gemini/Supabase env vars are on Production only.
 
 ## Requests
 - (none)

@@ -12,3 +12,4 @@ Format: `- <api / library>: <what is true> (<tested | read>, <package@version or
 - Vercel: request bodies max 4.5 MB (read, Vercel changelog, 2026-12-05).
 - tesseract.js 7: `recognize(img, {}, { blocks: true })`; words via blocks→paragraphs→lines→words; corePath is a folder (read, release notes, 2026-12-05; not yet tested here).
 - Gemini: free models include gemini-3.5-flash-lite and gemini-3.8-flash; `gemini-2.5-flash` shut down 2026-12-01 (read, AI Studio docs, 2026-12-05; check the project's own rate-limit page).
+- @google/genai 3.7: models.generateContent with config.responseJsonSchema (z.toJSONSchema output) + thinkingConfig.thinkingLevel MINIMAL + temperature 0 works on gemini-3.5-flash-lite; ~8 s for a 47 KB JPEG, 8 fields exact. Self-reported confidence came back 1.0 for every field: do not treat it as calibrated (tested on prod, 2026-12-05).
