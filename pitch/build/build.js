@@ -1,4 +1,4 @@
-// Pinocchio judges' deck (6 slides). Rebuild: node pitch/build/build.js
+// Pinocchio judges' deck (8 slides). Rebuild: node pitch/build/build.js
 // Look: "security print" (docs/DESIGN.md): warm paper, one deep ink, seal red only for forgery.
 // Every number on a slide has a row in docs/FACTS.md.
 const path = require("path");
@@ -8,7 +8,7 @@ const sharp = require("sharp");
 const QRCode = require(path.join(__dirname, "../../node_modules/qrcode"));
 
 const ROOT = path.join(__dirname, "../..");
-const OUT = path.join(ROOT, "pitch/Pinocchio-Deck.pptx");
+const OUT = process.env.DECK_OUT || path.join(ROOT, "pitch/Pinocchio-Deck.pptx");
 const ASSETS = path.join(__dirname, "assets");
 fs.mkdirSync(ASSETS, { recursive: true });
 
@@ -25,6 +25,15 @@ const K = {
   verified: "1E6B47",
   caution: "A86A12",
   uv: "3D2C8D",
+};
+// light accents for the dark (INK) slides
+const D = {
+  pink: "E9B9B3",
+  mute: "AEB6C9",
+  soft: "D5DAE6",
+  rule: "5A6688",
+  red: "F0877C",
+  green: "7FD1A3",
 };
 const F = {
   display: "Bodoni MT",
@@ -170,7 +179,7 @@ const shadow = () => ({
 });
 
 function exhibit(s, n, title, dark = false) {
-  mono(s, `EXHIBIT ${String(n).padStart(2, "0")} / 06  ·  ${title}`, {
+  mono(s, `EXHIBIT ${String(n).padStart(2, "0")} / 08  ·  ${title}`, {
     x: M,
     y: 0.32,
     w: 8,
@@ -472,9 +481,9 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
     });
     microtext(s);
     NOTES.push(
-      "0:00-0:40 (40 s). Hand the judges the two identical-looking certificates before speaking. 'One of these is fake.' Pause three seconds. Then: paper can lie, and today the only check is a human eye. Pinocchio is the thing that can tell.",
+      "0:00-0:15 (15 s). Hand the judges the two identical-looking certificates before speaking. 'One of these is fake.' Pause three seconds. Paper can lie; Pinocchio can tell.",
     );
-    s.addNotes(NOTES[0]);
+    s.addNotes(NOTES[NOTES.length - 1]);
   }
 
   // ===== 2 · PROBLEM =====
@@ -617,9 +626,9 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
     });
     microtext(s);
     NOTES.push(
-      "0:40-1:40 (60 s). Three numbers, all sourced (docs/FACTS.md). A degree racket with a lakh fake certificates; 9 in 10 job seekers meet fake offers; a forged marksheet costs ten to fifteen thousand rupees. Today the check is emailing the college and waiting, so most people never check. And AI image models now make fakes good enough that eyes cannot tell.",
+      "0:15-0:40 (25 s). Three sourced numbers (docs/FACTS.md): a lakh fake certificates in one bust, 9 in 10 job seekers meet fake offers, a forged marksheet costs 10-15 thousand rupees. Today checking means emailing the college and waiting, so most people never check. AI image models now beat the human eye.",
     );
-    s.addNotes(NOTES[1]);
+    s.addNotes(NOTES[NOTES.length - 1]);
   }
 
   // ===== 3 · INNOVATION + SOLUTION =====
@@ -740,15 +749,145 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
     });
     microtext(s);
     NOTES.push(
-      "1:40-2:50 (70 s). This is the live site, not a mock. Three steps: the college signs every printed field into the QR with Ed25519, the same kind of signature that secures phone updates; anyone takes one photo; the math compares print against seal and draws a red box on the changed line, with a red 'nose' to the sealed value. What is new: the QR doubles as a ruler that locates every field on a tilted photo; the AI only reads text and never sees the sealed values, so it cannot decide the verdict; it works offline; and Mail Seal does the same for emailed offer letters using DKIM, which every big company's mail server already adds. Borrowed idea: India already did signed QR codes for about a billion CoWIN vaccine certificates; nobody brought it to the marks card.",
+      "0:40-1:00 (20 s). The idea in one breath: the college signs every printed field into the QR; anyone takes one photo; math compares print with seal and the changed line turns red. AI only reads the text; it never sees the answer. Then: 'Let us show you.' Go to the demo slide.",
     );
-    s.addNotes(NOTES[2]);
+    s.addNotes(NOTES[NOTES.length - 1]);
   }
 
-  // ===== 4 · ARCHITECTURE =====
+// ===== 4 · LIVE DEMO (stays on screen while the phone runs) =====
+{
+  const s = pres.addSlide({ masterName: "INK" });
+  s.addImage({
+    path: a("rosette-paper.png"),
+    x: 8.4,
+    y: -2.3,
+    w: 6.6,
+    h: 6.6,
+  });
+  exhibit(s, 4, "THE DEMO", true);
+  label(s, "LIVE  ·  ON PAPER YOU CAN HOLD  ·  ON A NORMAL PHONE", {
+    x: M,
+    y: 1.25,
+    w: 8,
+    h: 0.25,
+    fontSize: 12,
+    color: D.pink,
+  });
+  tx(
+    s,
+    [
+      { text: "Don't trust the slides.", options: { breakLine: true } },
+      { text: "Watch the phone.", options: { italic: true } },
+    ],
+    {
+      x: M - 0.04,
+      y: 1.6,
+      w: 9,
+      h: 1.95,
+      fontFace: F.display,
+      fontSize: 60,
+      lineSpacingMultiple: 0.92,
+      color: K.paper3,
+    },
+  );
+
+  const beats = [
+    [
+      "Change one mark with a pen",
+      "FORGED",
+      "a red box on that line, the sealed value beside it",
+      D.red,
+    ],
+    [
+      "Photograph the untouched copy",
+      "GENUINE",
+      "every field matches what the college signed",
+      D.green,
+    ],
+    [
+      "Scan the QR with the normal camera",
+      "QUICK CHECK",
+      "no app; the seal never reaches a server",
+      D.pink,
+    ],
+    [
+      "Airplane mode, same forged page",
+      "STILL FORGED",
+      "the photo never leaves the phone",
+      D.red,
+    ],
+    [
+      "Drop in an edited offer email",
+      "EDITED",
+      "Mail Seal reads the email's own signature",
+      D.red,
+    ],
+  ];
+  const cw = (W - 2 * M) / beats.length;
+  beats.forEach(([act, word, see, c], i) => {
+    const x = M + i * cw;
+    mono(s, String(i + 1).padStart(2, "0"), {
+      x,
+      y: 3.95,
+      w: 0.6,
+      h: 0.3,
+      fontSize: 13,
+      color: D.mute,
+    });
+    s.addShape("line", {
+      x,
+      y: 4.32,
+      w: cw - 0.3,
+      h: 0,
+      line: { color: i === 0 ? D.pink : D.rule, width: i === 0 ? 2 : 1 },
+    });
+    tx(s, act, {
+      x,
+      y: 4.48,
+      w: cw - 0.3,
+      h: 0.75,
+      fontSize: 15.5,
+      color: K.paper3,
+    });
+    tx(s, word, {
+      x,
+      y: 5.28,
+      w: cw - 0.2,
+      h: 0.35,
+      fontFace: F.cond,
+      fontSize: 16,
+      bold: true,
+      charSpacing: 2,
+      color: c,
+    });
+    tx(s, see, {
+      x,
+      y: 5.66,
+      w: cw - 0.35,
+      h: 0.7,
+      fontSize: 12,
+      color: D.soft,
+    });
+  });
+  perforation(s, M, 6.55, W - 2 * M, true);
+  mono(s, "pinocchio-seal.vercel.app/xray", {
+    x: M,
+    y: 6.72,
+    w: 6,
+    h: 0.28,
+    fontSize: 13,
+    color: D.pink,
+  });
+  NOTES.push(
+    "1:00-3:20 (2 min 20 s). THE DEMO. Leave this slide up; everyone watches the phone (mirrored if a projector cable is there). Beats 1-2 are the must-do; 3-5 only if time allows. Full words and backups in docs/PITCH-SCRIPT.md.",
+  );
+  s.addNotes(NOTES[NOTES.length - 1]);
+}
+
+  // ===== 5 · ARCHITECTURE =====
   {
     const s = pres.addSlide({ masterName: "PAPER" });
-    exhibit(s, 4, "HOW IT WORKS");
+    exhibit(s, 5, "HOW IT WORKS");
     tx(s, "The verdict is computed on the checker's phone", {
       x: M,
       y: 0.7,
@@ -1035,16 +1174,16 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
     });
     microtext(s);
     NOTES.push(
-      "2:50-3:40 (50 s). Left: the college signs once; the secret key never leaves our server env, and every seal is added to a hash-chained public register. The printed QR carries every field. Right, all on the checker's phone: find the QR, check the signature against a pinned key, use the QR's corners as a ruler to locate each field even on a tilted photo, read the text, then a pure function decides. The AI only reads; it never sees the sealed values. Privacy: the seal stays in the URL fragment, and the register is downloaded whole, so we never learn whose certificate was checked.",
+      "3:20-3:45 (25 s). Point at the diagram while you talk: left, the college signs once and the key never leaves the server; right, everything happens on the checker's phone: find the QR, verify the signature, use the QR as a ruler, read the text, then verdict() decides. Privacy: the seal stays in the URL fragment and the register is downloaded whole.",
     );
-    s.addNotes(NOTES[3]);
+    s.addNotes(NOTES[NOTES.length - 1]);
   }
 
-  // ===== 5 · NUMBERS =====
+  // ===== 6 · EVIDENCE =====
   {
     const s = pres.addSlide({ masterName: "PAPER" });
-    exhibit(s, 5, "THE EVIDENCE");
-    tx(s, "Measured today, on the live site", {
+    exhibit(s, 6, "THE EVIDENCE");
+    tx(s, "We tried to break it ourselves", {
       x: M,
       y: 0.7,
       w: 11.5,
@@ -1054,49 +1193,135 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
       color: K.ink,
     });
 
-    const stats = [
+    // hero: the pen test on real paper
+    const hw = 6.75;
+    label(s, "THE PEN TEST  ·  REAL PRINTED PAPER  ·  LIVE SITE", {
+      x: M,
+      y: 1.85,
+      w: hw,
+      h: 0.25,
+      fontSize: 11,
+      color: K.ink3,
+    });
+    tx(s, "4.8 s", {
+      x: M - 0.04,
+      y: 2.1,
+      w: 3.4,
+      h: 1.35,
+      fontFace: F.display,
+      fontSize: 96,
+      color: K.seal,
+      valign: "middle",
+    });
+    tx(
+      s,
       [
-        "4.8 s",
-        "photo to verdict on a pen forgery, real printed paper",
-        K.seal,
+        {
+          text: "One phone photo to a FORGED verdict.",
+          options: { bold: true, color: K.ink, breakLine: true },
+        },
+        {
+          text: "We changed one mark with a pen; it found that line and no other.",
+          options: { color: K.ink2 },
+        },
       ],
-      [
-        "8 / 8",
-        "fields matched on the clean printed certificate",
-        K.verified,
-      ],
-      ["174", "automated tests pass, incl. 16 reference seal vectors", K.ink],
-      ["0", "bytes of the seal sent to our server during a check", K.ink],
-      ["₹0", "per certificate: a signature costs nothing to make", K.ink],
-      ["1", "phone camera is all a checker needs. No app.", K.ink],
+      { x: 3.75, y: 2.3, w: 3.6, h: 1.05, fontSize: 15, valign: "middle" },
+    );
+
+    // the forged field, as the reader showed it
+    const fy = 3.7;
+    label(s, "SGPA", {
+      x: M,
+      y: fy + 0.12,
+      w: 0.8,
+      h: 0.25,
+      fontSize: 12,
+      color: K.ink,
+    });
+    s.addShape("rect", {
+      x: M + 0.8,
+      y: fy,
+      w: 1.5,
+      h: 0.5,
+      fill: { color: K.sealTint },
+      line: { color: K.seal, width: 2 },
+    });
+    tx(s, "9.20", {
+      x: M + 0.8,
+      y: fy,
+      w: 1.5,
+      h: 0.5,
+      fontSize: 18,
+      bold: true,
+      color: K.seal,
+      align: "center",
+      valign: "middle",
+      strike: "sngStrike",
+    });
+    s.addShape("line", {
+      x: M + 2.3,
+      y: fy + 0.25,
+      w: 0.55,
+      h: 0,
+      line: { color: K.seal, width: 2.25, endArrowType: "oval" },
+    });
+    s.addShape("rect", {
+      x: M + 2.85,
+      y: fy,
+      w: 1.55,
+      h: 0.5,
+      fill: { color: K.paper3 },
+      line: { color: K.seal, width: 2 },
+    });
+    mono(s, "sealed 7.20", {
+      x: M + 2.85,
+      y: fy,
+      w: 1.55,
+      h: 0.5,
+      fontSize: 13,
+      bold: true,
+      color: K.seal,
+      align: "center",
+      valign: "middle",
+    });
+    mono(s, "✓ other 7 fields match", {
+      x: M + 4.6,
+      y: fy + 0.13,
+      w: 2.2,
+      h: 0.25,
+      fontSize: 11,
+      color: K.verified,
+    });
+
+    // three supporting proofs
+    perforation(s, M, 4.65, hw);
+    const proofs = [
+      ["8 / 8", "fields matched on the clean print: GENUINE", K.verified],
+      ["206", "automated tests pass, incl. 16 reference seal vectors", K.ink],
+      ["0", "bytes of the seal reach our server during a check", K.ink],
     ];
-    const cw = 3.3,
-      ch = 1.45;
-    stats.forEach(([big, what, c], i) => {
-      const col = i % 2,
-        row = Math.floor(i / 2);
-      const x = M + col * (cw + 0.35),
-        y = 1.8 + row * (ch + 0.2);
+    const pw = hw / 3;
+    proofs.forEach(([big, what, c], i) => {
+      const x = M + i * pw;
       tx(s, big, {
         x,
-        y,
-        w: cw,
-        h: 0.85,
+        y: 4.85,
+        w: pw - 0.2,
+        h: 0.8,
         fontFace: F.display,
-        fontSize: 50,
+        fontSize: 44,
         color: c,
         valign: "bottom",
       });
       tx(s, what, {
         x,
-        y: y + 0.9,
-        w: cw,
-        h: 0.55,
-        fontSize: 14,
+        y: 5.72,
+        w: pw - 0.3,
+        h: 0.8,
+        fontSize: 13,
         color: K.ink2,
       });
     });
-
     // threat ledger
     const lx = 7.75,
       lw = W - M - lx,
@@ -1172,182 +1397,389 @@ function stamp(s, { x, y, w, h, word, sub, color, rotate = -7, size = 40 }) {
     );
     microtext(s);
     NOTES.push(
-      "3:40-4:30 (50 s). Every number here was produced by us today (sources in docs/FACTS.md and docs/agent/PROGRESS.md). A pen forgery on real printed paper came back FORGED in 4.8 seconds on the live site: 'SGPA printed 9.20, sealed 7.20'. The clean print gave 8 of 8. 174 tests pass. The seal never reaches our server. On the right, the attacks people try first, and what happens. A blurry photo never gets a false 'forged'; it says 'can't tell, retake'. And say what we don't prove before a judge does.",
+      "3:45-4:05 (20 s). Every number here we produced today: 4.8 s on a pen forgery on real paper (SGPA printed 9.20, sealed 7.20), 8 of 8 on the clean print, 206 tests, the seal never reaches our server. Right card: the attacks people try first and what happens. Say what we don't prove before a judge does.",
     );
-    s.addNotes(NOTES[4]);
+    s.addNotes(NOTES[NOTES.length - 1]);
   }
 
-  // ===== 6 · IMPACT + CLOSE =====
-  {
-    const s = pres.addSlide({ masterName: "INK" });
-    s.addImage({
-      path: a("rosette-paper.png"),
-      x: 8.6,
-      y: 2.0,
-      w: 6.8,
-      h: 6.8,
-    });
-    exhibit(s, 6, "THE IMPACT", true);
-    tx(s, "One QR on a template colleges already print", {
-      x: M,
-      y: 0.7,
-      w: 11.5,
-      h: 0.9,
-      fontFace: F.display,
-      fontSize: 36,
-      color: K.paper3,
-    });
+// ===== 7 · USE CASES + BUSINESS =====
+{
+  const s = pres.addSlide({ masterName: "PAPER" });
+  exhibit(s, 7, "THE SCOPE");
+  tx(s, "One seal for any paper that decides something", {
+    x: M,
+    y: 0.7,
+    w: 12,
+    h: 0.9,
+    fontFace: F.display,
+    fontSize: 36,
+    color: K.ink,
+  });
 
-    const who = [
-      ["STUDENTS", "an honest marksheet can prove itself in seconds"],
-      ["COLLEGES", "no new hardware, no fee, keep printing as today"],
-      [
-        "RECRUITERS, WARDENS, LANDLORDS",
-        "check paper with the phone they already carry",
-      ],
-      ["JOB SEEKERS", "Mail Seal flags an edited or spoofed offer letter"],
-    ];
-    who.forEach(([h, d], i) => {
-      const y = 1.85 + i * 0.78;
-      label(s, h, {
-        x: M,
-        y,
-        w: 5.6,
-        h: 0.25,
-        fontSize: 11.5,
-        color: "E9B9B3",
-      });
-      tx(s, d, {
-        x: M,
-        y: y + 0.27,
-        w: 5.6,
-        h: 0.4,
-        fontSize: 15,
-        color: K.paper3,
-      });
+  // use cases: 2 x 3 tiles
+  label(s, "USE CASES  ·  SAME ENGINE, A NEW TEMPLATE", {
+    x: M,
+    y: 1.8,
+    w: 7,
+    h: 0.25,
+    fontSize: 11,
+    color: K.ink3,
+  });
+  const uses = [
+    ["Marks cards and degrees", "colleges seal every printed field", "LIVE"],
+    [
+      "Offer letters by email",
+      "Mail Seal: companies already sign their mail",
+      "LIVE",
+    ],
+    [
+      "Internship letters",
+      "companies seal the letters they print",
+      "NEXT",
+    ],
+    [
+      "Event certificates",
+      "hackathons and fests issue a batch at once",
+      "NEXT",
+    ],
+    [
+      "Fee, hostel and rent receipts",
+      "wardens and landlords check in seconds",
+      "LATER",
+    ],
+    [
+      "Admissions and scholarships",
+      "colleges check each other's marks cards",
+      "LATER",
+    ],
+  ];
+  const tw = 3.3,
+    th = 1.32,
+    gx = 0.15,
+    gy = 0.14;
+  uses.forEach(([h, d, st], i) => {
+    const x = M + (i % 2) * (tw + gx),
+      y = 2.15 + Math.floor(i / 2) * (th + gy);
+    const live = st === "LIVE";
+    s.addShape("rect", {
+      x,
+      y,
+      w: tw,
+      h: th,
+      fill: { color: K.paper3 },
+      line: {
+        color: live ? K.verified : K.ink,
+        width: live ? 1.25 : 0.75,
+        transparency: live ? 0 : 75,
+      },
     });
+    mono(s, st, {
+      x: x + 0.2,
+      y: y + 0.16,
+      w: 1.2,
+      h: 0.22,
+      fontSize: 9.5,
+      bold: true,
+      charSpacing: 2,
+      color: live ? K.verified : K.ink3,
+    });
+    tx(s, h, {
+      x: x + 0.2,
+      y: y + 0.42,
+      w: tw - 0.4,
+      h: 0.35,
+      fontSize: 15,
+      bold: true,
+      color: K.ink,
+    });
+    tx(s, d, {
+      x: x + 0.2,
+      y: y + 0.8,
+      w: tw - 0.4,
+      h: 0.42,
+      fontSize: 12.5,
+      color: K.ink2,
+    });
+  });
 
-    // roadmap
-    const rx = 6.85,
-      rw = W - M - rx;
-    label(s, "ROADMAP", {
-      x: rx,
-      y: 1.85,
-      w: rw,
+  // business model card
+  const bx = 7.75,
+    bw = W - M - bx,
+    by = 1.8,
+    bh = 4.75;
+  s.addShape("rect", {
+    x: bx,
+    y: by,
+    w: bw,
+    h: bh,
+    fill: { color: K.paper3 },
+    line: { color: K.ink, width: 0.75, transparency: 75 },
+    shadow: shadow(),
+  });
+  label(s, "HOW IT PAYS  ·  PROPOSED MODEL", {
+    x: bx + 0.3,
+    y: by + 0.22,
+    w: bw - 0.6,
+    h: 0.25,
+    fontSize: 11,
+  });
+  const pay = [
+    [
+      "FREE",
+      "Checking, for anyone, on any phone. The seal format is open.",
+      K.verified,
+    ],
+    [
+      "COLLEGES",
+      "Issuing is free. Paid: bulk issue from the exam system, key custody, a revocation dashboard.",
+      K.ink,
+    ],
+    [
+      "HR AND VERIFICATION FIRMS",
+      "Pay per batch: a folder of PDFs checked at once, with an audit trail.",
+      K.ink,
+    ],
+  ];
+  pay.forEach(([h, d, c], i) => {
+    const y = by + 0.62 + i * 0.98;
+    label(s, h, {
+      x: bx + 0.3,
+      y,
+      w: bw - 0.6,
       h: 0.25,
-      fontSize: 11.5,
-      color: "AEB6C9",
+      fontSize: 12,
+      color: c,
     });
-    const road = [
-      [
-        "LIVE TODAY",
-        "Sealed certificates, X-Ray, Mail Seal, public register, offline reader",
-      ],
-      [
-        "NEXT",
-        "Pilot with one autonomous college; revocation and key rotation",
-      ],
-      [
-        "LATER",
-        "A shared list of college keys; the seal hidden in the font itself",
-      ],
-    ];
-    road.forEach(([h, d], i) => {
-      const y = 2.2 + i * 0.95;
-      s.addShape("ellipse", {
-        x: rx,
-        y: y + 0.07,
-        w: 0.2,
-        h: 0.2,
-        fill: { color: i === 0 ? "E9B9B3" : K.ink },
-        line: { color: "E9B9B3", width: 1.25 },
-      });
-      if (i < 2)
-        s.addShape("line", {
-          x: rx + 0.1,
-          y: y + 0.3,
-          w: 0,
-          h: 0.72,
-          line: { color: "5A6688", width: 1, dashType: "dash" },
-        });
-      label(s, h, {
-        x: rx + 0.4,
-        y: y + 0.03,
-        w: rw - 0.4,
-        h: 0.25,
-        fontSize: 11.5,
-        color: K.paper3,
-      });
-      tx(s, d, {
-        x: rx + 0.4,
-        y: y + 0.3,
-        w: rw - 0.4,
-        h: 0.55,
-        fontSize: 14,
-        color: "D5DAE6",
-      });
+    tx(s, d, {
+      x: bx + 0.3,
+      y: y + 0.28,
+      w: bw - 0.6,
+      h: 0.62,
+      fontSize: 13,
+      color: K.ink2,
     });
+    s.addShape("line", {
+      x: bx + 0.3,
+      y: y + 0.9,
+      w: bw - 0.6,
+      h: 0,
+      line: { color: K.ink, width: 0.5, transparency: 80 },
+    });
+  });
+  tx(
+    s,
+    [
+      {
+        text: "Signed QR already works at national scale: ",
+        options: { bold: true, color: K.ink },
+      },
+      {
+        text: "about 1 billion CoWIN vaccine certificates in India, over 2 billion EU COVID certificates.",
+        options: { color: K.ink2 },
+      },
+    ],
+    { x: bx + 0.3, y: by + 3.65, w: bw - 0.6, h: 0.75, fontSize: 12.5 },
+  );
+  mono(s, "Business Standard, Oct 2021  ·  EU Council, 2022", {
+    x: bx + 0.3,
+    y: by + 4.42,
+    w: bw - 0.6,
+    h: 0.2,
+    fontSize: 9,
+    color: K.ink3,
+  });
+  microtext(s);
+  NOTES.push(
+    "4:05-4:30 (25 s). Left: the same engine works for any paper that decides something; marks cards and emailed offer letters are live today, the rest need only a new template. Right: checking is always free; colleges issue for free and pay for bulk issuing, key custody and revocation; HR and verification firms pay per batch. This is a proposed model, say so if asked. Signed QR is proven at national scale: CoWIN and the EU certificates.",
+  );
+  s.addNotes(NOTES[NOTES.length - 1]);
+}
 
-    perforation(s, M, 5.2, W - 2 * M, true);
+// ===== 8 · ROADMAP + CLOSE =====
+{
+  const s = pres.addSlide({ masterName: "INK" });
+  s.addImage({
+    path: a("rosette-paper.png"),
+    x: 10.7,
+    y: 4.7,
+    w: 5.4,
+    h: 5.4,
+  });
+  exhibit(s, 8, "WHAT COMES NEXT", true);
+  tx(s, "Colleges add one QR. Checkers need only a phone.", {
+    x: M,
+    y: 0.7,
+    w: 12,
+    h: 0.9,
+    fontFace: F.display,
+    fontSize: 36,
+    color: K.paper3,
+  });
+
+  const road = [
+    [
+      "LIVE TODAY",
+      [
+        "Sealed certificates and X-Ray",
+        "Mail Seal for offer letters",
+        "Offline reader, revocable register",
+      ],
+    ],
+    [
+      "NEXT  ·  PILOT",
+      [
+        "Pilot with one autonomous college",
+        "Bulk issue from the exam system",
+        "Verdicts in more Indian languages",
+      ],
+    ],
+    [
+      "LATER  ·  INVENTION",
+      [
+        "A shared trust list of college keys",
+        "The seal hidden in the font itself, no QR",
+        "A bridge to DigiLocker records",
+      ],
+    ],
+  ];
+  const rw = (W - 2 * M) / 3,
+    ly = 1.95;
+  s.addShape("line", {
+    x: M + 0.11,
+    y: ly + 0.11,
+    w: rw,
+    h: 0,
+    line: { color: D.pink, width: 2 },
+  });
+  s.addShape("line", {
+    x: M + 0.11 + rw,
+    y: ly + 0.11,
+    w: rw * 1.6,
+    h: 0,
+    line: { color: D.rule, width: 1, dashType: "dash" },
+  });
+  road.forEach(([h, items], i) => {
+    const x = M + i * rw;
+    s.addShape("ellipse", {
+      x,
+      y: ly,
+      w: 0.22,
+      h: 0.22,
+      fill: { color: i === 0 ? D.pink : K.ink },
+      line: { color: D.pink, width: 1.5 },
+    });
+    label(s, h, {
+      x,
+      y: ly + 0.4,
+      w: rw - 0.4,
+      h: 0.25,
+      fontSize: 12,
+      color: i === 0 ? D.pink : K.paper3,
+    });
     tx(
       s,
-      [
-        { text: "Paper can lie. " },
-        { text: "Pinocchio", options: { italic: true } },
-        { text: " can tell." },
-      ],
+      items.map((t, j) => ({
+        text: t,
+        options: { bullet: { indent: 14 }, breakLine: j < items.length - 1 },
+      })),
       {
-        x: M,
-        y: 5.4,
-        w: 9.2,
-        h: 0.95,
-        fontFace: F.display,
-        fontSize: 46,
-        color: K.paper3,
-        valign: "middle",
+        x,
+        y: ly + 0.75,
+        w: rw - 0.45,
+        h: 1.55,
+        fontSize: 14,
+        color: D.soft,
+        paraSpaceAfter: 6,
       },
     );
-    mono(s, "pinocchio-seal.vercel.app", {
-      x: M,
-      y: 6.4,
-      w: 6,
-      h: 0.3,
-      fontSize: 15,
-      color: "E9B9B3",
-    });
-    s.addShape("rect", {
-      x: W - M - 1.3,
-      y: 5.35,
-      w: 1.3,
-      h: 1.3,
-      fill: { color: K.paper3 },
-      line: { color: K.paper3, width: 0 },
-    });
-    s.addImage({
-      path: a("qr-live.png"),
-      x: W - M - 1.2,
-      y: 5.45,
-      w: 1.1,
-      h: 1.1,
-      altText: "QR code to pinocchio-seal.vercel.app",
-    });
-    mono(s, "SCAN TO TRY IT", {
-      x: W - M - 3.0,
-      y: 5.85,
-      w: 1.55,
-      h: 0.3,
-      fontSize: 10,
-      charSpacing: 1,
-      color: "AEB6C9",
-      align: "right",
-    });
-    microtext(s, true);
-    NOTES.push(
-      "4:30-5:10 (40 s). Who it helps: students, colleges, anyone who has to trust paper, and job seekers via Mail Seal. Adoption is one QR on a template the college already prints; checking needs only a phone camera. Next: a pilot with one autonomous college, then revocation and key rotation. Close: pick up the forged certificate. 'You couldn't find the lie. Our phone found it in seconds.' Paper can lie. Pinocchio can tell. Stop; don't ask for questions.",
-    );
-    s.addNotes(NOTES[5]);
-  }
+  });
 
+  // adoption cost line
+  const costs = [
+    ["ONE QR", "on a template the college already prints"],
+    ["ONE PHONE", "is all a checker needs; no app"],
+    ["₹0", "per certificate: a signature costs nothing"],
+  ];
+  costs.forEach(([big, d], i) => {
+    const x = M + i * rw;
+    tx(s, big, {
+      x,
+      y: 4.05,
+      w: rw - 0.3,
+      h: 0.45,
+      fontFace: F.display,
+      fontSize: 24,
+      color: D.pink,
+    });
+    tx(s, d, {
+      x,
+      y: 4.5,
+      w: rw - 0.4,
+      h: 0.35,
+      fontSize: 12.5,
+      color: D.mute,
+    });
+  });
+
+  perforation(s, M, 5.45, W - 2 * M, true);
+  tx(
+    s,
+    [
+      { text: "Paper can lie. " },
+      { text: "Pinocchio", options: { italic: true } },
+      { text: " can tell." },
+    ],
+    {
+      x: M,
+      y: 5.6,
+      w: 9.2,
+      h: 0.9,
+      fontFace: F.display,
+      fontSize: 46,
+      color: K.paper3,
+      valign: "middle",
+    },
+  );
+  mono(s, "pinocchio-seal.vercel.app", {
+    x: M,
+    y: 6.55,
+    w: 6,
+    h: 0.3,
+    fontSize: 15,
+    color: D.pink,
+  });
+  s.addShape("rect", {
+    x: W - M - 1.3,
+    y: 5.65,
+    w: 1.3,
+    h: 1.3,
+    fill: { color: K.paper3 },
+    line: { color: K.paper3, width: 0 },
+  });
+  s.addImage({
+    path: a("qr-live.png"),
+    x: W - M - 1.2,
+    y: 5.75,
+    w: 1.1,
+    h: 1.1,
+    altText: "QR code to pinocchio-seal.vercel.app",
+  });
+  mono(s, "SCAN TO TRY IT", {
+    x: W - M - 3.0,
+    y: 6.15,
+    w: 1.55,
+    h: 0.3,
+    fontSize: 10,
+    charSpacing: 1,
+    color: D.mute,
+    align: "right",
+  });
+  microtext(s, true);
+  NOTES.push(
+    "4:30-4:50 (20 s). Live today, then a pilot with one autonomous college, then the inventions: a shared trust list of college keys and the seal hidden in the font. Adoption is one QR, one phone, zero rupees. Pick up the forged certificate: 'You couldn't find the lie. Our phone found it in seconds.' Paper can lie. Pinocchio can tell. Stop.",
+  );
+  s.addNotes(NOTES[NOTES.length - 1]);
+}
   await pres.writeFile({ fileName: OUT });
   console.log("wrote", OUT);
 })();

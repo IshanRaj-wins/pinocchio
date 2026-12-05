@@ -5,6 +5,7 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 ## 2026-12-05 17:20 ishan: deck slides 5 and 6 redesigned (pitch only)
 - Slide 5 "We tried to break it ourselves": hero 4.8 s pen test (SGPA 9.20 vs sealed 7.20), then 8/8, 206 tests, 0 bytes; "Try to beat it" card unchanged. Slide 6: four audience columns, horizontal roadmap (revocation moved to Live today, P14), close + QR.
 - Verified: npx vitest run 206/206 (24 files) for the new FACTS row 6; deck built and rendered through PowerPoint (render.ps1), slides 5 and 6 checked by eye.
+- 17:45: deck is now 8 slides: new 4 "The demo" (five beats, stays up while the phone runs) and new 7 "The scope" (six use cases marked LIVE/NEXT/LATER, proposed business model, CoWIN/EU scale with FACTS rows 9-10); 8 is roadmap (live / pilot / invention) + close. New docs/PITCH-SCRIPT.md (4:50, demo-led, beats, fallbacks, Q&A). All 8 slides rendered via render.ps1 and checked by eye. Airplane-mode beat flagged as unrehearsed on a real phone.
 - Not mine: the uncommitted src/app/admin, src/app/college, grades.ts, Book3D.tsx, page.tsx and brand/index.ts changes come from another session; not reviewed or tested here.
 ## 2026-12-05 17:00 khetan: P13 closed on Khetan's report
 - Khetan reported P13 done (company mail with a PDF, and the phone check); both open acceptance lines ticked on that report.
