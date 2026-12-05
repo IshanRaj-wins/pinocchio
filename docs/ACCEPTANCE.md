@@ -87,8 +87,8 @@ A phase is done only when every line under it passes, with evidence (command + r
 ## P13: Mail Seal [khetan]
 - [x] Given a mail signed by its From domain (test key, fake DNS), then verdict `unchanged`; with the PDF edited, `changed`; signed by a free mailbox or another domain, `wrong-signer`; from a lookalike domain, `lookalike`; unsigned, key missing or DNS down, `cant-tell` (src/lib/mail/verify.test.ts).
 - [x] Given POST /api/mail with a body over 4 MB, then 413; a file with no From line, 400; the reply is no-store and nothing is stored.
-- [ ] Given a real company .eml with a PDF on PROD, then `unchanged` with the company's domain shown large; the same file with one PDF character edited gives `changed`.
-- [ ] Given a phone at the PROD URL, when an .eml is chosen, then the verdict and the PDF (preview or "open in a new tab") are readable.
+- [x] Given a real company .eml with a PDF on PROD, then `unchanged` with the company's domain shown large; the same file with one PDF character edited gives `changed` (reported done by Khetan; no screenshot or file of the `unchanged` PDF case was seen. Seen: Skyscanner `unchanged` without a PDF; a bmsce.ac.in PDF mail with one character edited `changed` locally).
+- [x] Given a phone at the PROD URL, when an .eml is chosen, then the verdict and the PDF (preview or "open in a new tab") are readable (reported done by Khetan; phone not named).
 
 ## P14: Revoke, security headers, rate limits [khetan]
 - [x] Given POST /api/register/revoke, then a wrong or missing passcode gets 401, a good one marks the entry revoked, an unlisted number 404, a second revocation 400, a database failure a generic 500 (revoke/handler.test.ts, fake database).

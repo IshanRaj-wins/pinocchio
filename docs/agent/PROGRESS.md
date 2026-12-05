@@ -2,6 +2,10 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 17:00 khetan: P13 closed on Khetan's report
+- Khetan reported P13 done (company mail with a PDF, and the phone check); both open acceptance lines ticked on that report.
+- Checked here: the .eml files in Downloads locally (verdicts only): Skyscanner unchanged (no PDF), Gmail offer wrong-signer, bmsce.ac.in PDF mail can't tell, both edited copies changed. None of them is an unchanged company mail with a PDF.
+
 ## 2026-12-05 16:50 khetan: Mail Seal retries a failed connection; honest message
 - 16:41-16:44 IST from Khetan's laptop: home page and /api/mail 0 of 12 (UND_ERR_CONNECT_TIMEOUT), github and google 12 of 12; all fine a few minutes later. So the requests never reached the server. Cause of the unreachability not known (this network, or Vercel blocking its address).
 - postMail now also tries once more after a failed connection; the page says it couldn't reach Pinocchio's server instead of blaming key lookups. This does not help during a long outage.

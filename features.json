@@ -59,7 +59,7 @@
       "id": "P13",
       "name": "Mail Seal [khetan]",
       "acceptance": "docs/ACCEPTANCE.md#p13",
-      "passes": false
+      "passes": true
     },
     {
       "id": "P14",
