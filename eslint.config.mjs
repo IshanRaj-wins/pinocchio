@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored tesseract files and the hand-written service worker: not our TypeScript.
     "public/**",
+    // The deck generator is a stand-alone CommonJS script with its own package.json.
+    "pitch/**",
   ]),
 ]);
 

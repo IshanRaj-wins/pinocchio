@@ -6,7 +6,7 @@ _Updated: 2026-12-05 15:40_
 - P13: sample emails work; no real company email and no phone yet.
 - P10: unticked until it is confirmed which register entry was signed on prod, and acceptance lines are written. P11: needs the QR width measured on paper and acceptance lines.
 - P15 not started: needs the judges' names.
-- /api/mail has twice stopped answering for a few minutes right after a deploy. Cause unknown; the page now retries once after 35 s.
+- /api/mail twice stopped answering for a few minutes after a deploy. A later probe saw all routes, the home page too, fail together from the venue network, so suspect the network first (not confirmed: try mobile data). The page retries once after 35 s.
 
 ## Next
 1. 2-3 real company emails with a PDF on PROD /mail; change one character in the base64 PDF block: expect "changed". Keep them out of the repo.

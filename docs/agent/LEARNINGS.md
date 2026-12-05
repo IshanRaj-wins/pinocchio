@@ -20,3 +20,4 @@ Format: `- **<symptom>.** <cause>. <fix or rule>.`
 - **Playwright MCP mixes up which file went where in a loop of file choosers.** The MCP takes over each `filechooser` as a modal and the script's own handler gets the wrong one. Call `locator('input[type=file][accept*=pdf]').setInputFiles(path)` directly instead.
 - **pdf.js worker missing from the SW cache although offline worked.** Starting a module Worker left the file only in the HTTP cache. warmPdf() fetches the worker URL explicitly; check offline with CDP `Network.setCacheDisabled`.
 - **eslint reports 1000+ problems after adding public/ocr.** It linted the minified tesseract files and sw.js. eslint.config.mjs now ignores public/**.
+- **Prod requests from the venue network stall or die after about 10 s, even the static home page.** Probably the connection, not the app (cause not confirmed). Before blaming a route, request `/` at the same moment and try mobile data.

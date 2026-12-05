@@ -2,6 +2,11 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 15:50 khetan: CI lint fix; probe of prod after the P14 deploy
+- CI was red from 6306b0a: eslint read pitch/build/build.js (CommonJS). pitch/** is now ignored in eslint.config.mjs.
+- Probe after 91c706d deployed: both sample mails and a wrong-passcode sign answered for 52 s; later, rounds failed after about 10.6 s on all routes, once including the static home page together. That points to the connection from this network rather than the mail route, but the error codes were not captured and no other network was tried.
+- Revoke limit on prod: 429 appears, after more than 10 requests in all (counts are per instance).
+
 ## 2026-12-05 15:40 khetan: P14 revoke, rate limits, mail retry (part: one prod revoke left)
 - POST /api/register/revoke + a Revoke form on /register. Per-IP limits inside the route handlers (not src/proxy.ts) on revoke, sign, mail, register.
 - Mail Seal: a request with no answer in 35 s is sent once more (src/lib/mail/post.ts), and /api/mail logs "received" and "body-read" so runtime logs can show where a silent request stops. This is a workaround; the cause of the hang is still unknown.
