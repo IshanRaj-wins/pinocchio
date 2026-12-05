@@ -38,6 +38,30 @@ export function supabaseRegister(db: SupabaseClient): SealRegister {
   };
 }
 
+// ---------- revoke ----------
+
+export type RevokeOutcome = "revoked" | "already-revoked" | "not-found";
+
+/** Marks one entry revoked. Only a first revocation matches; the database trigger refuses any other change. */
+export async function supabaseRevoke(
+  db: SupabaseClient,
+  sealId: string,
+  reason: string,
+  at: Date,
+): Promise<RevokeOutcome> {
+  const changed = await db
+    .from("register")
+    .update({ revoked_at: at.toISOString(), revoke_reason: reason })
+    .eq("seal_id", sealId)
+    .is("revoked_at", null)
+    .select("seq");
+  if (changed.error) throw new Error(`revoke failed: ${changed.error.message}`);
+  if (changed.data?.length) return "revoked";
+  const found = await db.from("register").select("seq").eq("seal_id", sealId);
+  if (found.error) throw new Error(`revoke failed: ${found.error.message}`);
+  return found.data?.length ? "already-revoked" : "not-found";
+}
+
 // ---------- read ----------
 
 /** One row as the database returns it: a RegisterEntry whose timestamps may be spelled "+00:00". */

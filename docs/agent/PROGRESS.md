@@ -2,6 +2,17 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 15:40 khetan: P14 revoke, rate limits, mail retry (part: one prod revoke left)
+- POST /api/register/revoke + a Revoke form on /register. Per-IP limits inside the route handlers (not src/proxy.ts) on revoke, sign, mail, register.
+- Mail Seal: a request with no answer in 35 s is sent once more (src/lib/mail/post.ts), and /api/mail logs "received" and "body-read" so runtime logs can show where a silent request stops. This is a workaround; the cause of the hang is still unknown.
+- Verified: typecheck, vitest 190/190, eslint (1 old warning), next build; headless Chrome on the local build: revoke form at 390 px (real server with a wrong passcode only), four mail samples give unchanged / changed / wrong-signer / cant-tell.
+- Not verified: a real revocation against the database (permanent, needs a certificate chosen by Khetan); a phone.
+
+## 2026-12-05 14:42 khetan: CI green at 7336e19; /api/mail hung again right after that deploy (cause NOT confirmed)
+- CI run 47502323887 passed the full gate. Vercel reports the deploy completed.
+- Right after it, all four sample emails got no reply from prod /api/mail in 60 s; unsigned failed once more (45 s) while genuine and a tiny mail answered in under 0.4 s. At 14:40:53 IST all four, three rounds, gave 200 in under 0.2 s (verdict bodies not re-read).
+- Second time after a deploy (see 13:55). Runtime logs not read: the project is not in the Vercel team this chat can reach. Not pushed, to avoid another deploy before the review.
+
 ## 2026-12-05 khetan: CI fix (.github/workflows/ci.yml)
 - CI stopped at typecheck (`Cannot find name 'LayoutProps'`): a fresh clone has no generated route types. Added a `next typegen` step, and moved CI from Node 20 to 22 (package.json engines >=22; vitest 5 needs 22.12+).
 - Before the push, at 9665109 locally: typecheck, vitest 178/178, eslint (0 errors, 1 old warning) passed; the four sample emails gave the expected verdicts on prod /api/mail. The CI result is only known from the run on GitHub.

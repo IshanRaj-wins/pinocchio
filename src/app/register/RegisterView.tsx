@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import type { RegisterEntry, RegisterSnapshot } from "@/lib/contracts";
 import { verifyChain, type ChainReport, type LinkCheck } from "@/lib/register";
+import { RevokeControl } from "./RevokeControl";
 
 type Load =
   | { status: "loading" }
@@ -97,10 +98,12 @@ function Row({
   entry,
   check,
   index,
+  onRevoked,
 }: {
   entry: RegisterEntry;
   check: LinkCheck | undefined;
   index: number;
+  onRevoked: () => void;
 }) {
   return (
     <PaperCard className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
@@ -122,7 +125,10 @@ function Row({
             </p>
           </>
         ) : (
-          <Chip tone="neutral">Listed</Chip>
+          <>
+            <Chip tone="neutral">Listed</Chip>
+            <RevokeControl sealId={entry.seal_id} onRevoked={onRevoked} />
+          </>
         )}
         {check && (
           <p style={stagger(index)} className={RISE}>
@@ -339,7 +345,12 @@ export function RegisterView() {
                     check={report?.links[i]}
                     index={i}
                   />
-                  <Row entry={entry} check={report?.links[i]} index={i} />
+                  <Row
+                    entry={entry}
+                    check={report?.links[i]}
+                    index={i}
+                    onRevoked={reload}
+                  />
                 </li>
               ))}
             </ol>

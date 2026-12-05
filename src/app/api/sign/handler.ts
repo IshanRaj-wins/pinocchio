@@ -18,6 +18,7 @@ import {
   safeEqual,
 } from "@/lib/server/respond";
 import { supabaseAdmin } from "@/lib/server/db";
+import { RateLimiter, clientIp } from "@/lib/server/limits";
 import { supabaseRegister, type SealRegister } from "@/lib/register";
 import { getTemplate } from "@/lib/templates";
 import { PUBLIC_ORIGIN, TRUSTED_KEYS } from "@/lib/trust";
@@ -36,6 +37,8 @@ export interface SignDeps {
   /** The Public Register. */
   register(): SealRegister;
   now(): Date;
+  /** Per-IP limit: slows passcode guessing and keeps a script from filling the register. */
+  limiter: RateLimiter;
 }
 
 export const defaultSignDeps: SignDeps = {
@@ -53,12 +56,18 @@ export const defaultSignDeps: SignDeps = {
     return supabaseRegister(supabaseAdmin());
   },
   now: () => new Date(),
+  limiter: new RateLimiter(30, 5 * 60_000),
 };
 
 /** POST /api/sign: passcode → validate → number → payload → Ed25519 seal → register append → {id, seal, url, registered}. */
 export function createSignHandler(deps: SignDeps = defaultSignDeps) {
   return async function POST(req: Request): Promise<Response> {
     const started = Date.now();
+    if (!(await deps.limiter.allow(clientIp(req), started)))
+      return error(
+        "rate_limited",
+        "Too many attempts from this network. Wait a few minutes, then try again.",
+      );
     let issuer: ReturnType<SignDeps["issuer"]>;
     try {
       issuer = deps.issuer();

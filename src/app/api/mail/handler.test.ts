@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createMailHandler } from "./handler";
 import { MAX_EML_BYTES } from "@/lib/mail/limits";
+import { RateLimiter } from "@/lib/server/limits";
 
 const post = (body: BodyInit, headers: Record<string, string> = {}) =>
   new Request("http://localhost/api/mail", { method: "POST", body, headers });
@@ -57,6 +58,7 @@ describe("POST /api/mail", () => {
 
   it("gives a plain 500 when verification breaks, leaking nothing", async () => {
     const broken = createMailHandler({
+      limiter: new RateLimiter(100, 60_000),
       verify: async () => {
         throw new Error("secret detail from the message");
       },
@@ -64,5 +66,21 @@ describe("POST /api/mail", () => {
     const res = await broken(post(UNSIGNED));
     expect(res.status).toBe(500);
     expect(await res.text()).not.toMatch(/secret detail/);
+  });
+
+  it("gives 429 once one IP is over the limit", async () => {
+    let checked = 0;
+    const limited = createMailHandler({
+      limiter: new RateLimiter(1, 60_000),
+      verify: async () => {
+        checked++;
+        throw new Error("not reached twice");
+      },
+    });
+    await limited(post(UNSIGNED));
+    const second = await limited(post(UNSIGNED));
+    expect(second.status).toBe(429);
+    expect((await second.json()).error).toBe("rate_limited");
+    expect(checked).toBe(1);
   });
 });

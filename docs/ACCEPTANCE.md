@@ -85,7 +85,11 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [ ] Given a phone at the PROD URL, when an .eml is chosen, then the verdict and the PDF (preview or "open in a new tab") are readable.
 
 ## P14: Revoke, security headers, rate limits [khetan]
-- [ ] (draft with /task P14)
+- [x] Given POST /api/register/revoke, then a wrong or missing passcode gets 401, a good one marks the entry revoked, an unlisted number 404, a second revocation 400, a database failure a generic 500 (revoke/handler.test.ts, fake database).
+- [x] Given one IP over the limit (revoke 10 and sign 30 per 5 min, mail 60 per 5 min, register 120 per min, per server instance), then 429 (handler tests for revoke, sign, mail).
+- [x] Given /register at 390 px, then each listed row has a Revoke form, a wrong passcode says so, and nothing overflows (headless Chrome, local build; success path with a stubbed route).
+- [x] Given the PROD URL, then curl -I shows CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP and HSTS.
+- [ ] Given one test certificate on PROD, when it is revoked with the passcode, then /register shows it as revoked with the reason and "Verify chain" still passes.
 
 ## P15: Judges' certificates [khetan]
 - [ ] (draft with /task P15)

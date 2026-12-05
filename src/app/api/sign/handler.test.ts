@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { hexToBytes, publicKeyFromSecret, verifySeal } from "@/lib/seal";
 import { ISSUER, PUBLIC_ORIGIN } from "@/lib/trust";
 import type { SealRegister } from "@/lib/register";
+import { RateLimiter } from "@/lib/server/limits";
 import { createSignHandler, type SignDeps } from "./handler";
 import { checkFields, formatSealId, issueDate } from "./issue";
 import { getTemplate } from "@/lib/templates";
@@ -74,6 +75,7 @@ function makeDeps(
     },
     register: () => register,
     now: () => NOW,
+    limiter: overrides.limiter ?? new RateLimiter(100, 60_000),
   };
 }
 
@@ -87,6 +89,19 @@ function post(body: unknown): Request {
 }
 
 describe("POST /api/sign", () => {
+  it("gives 429 over the limit, before the passcode is looked at", async () => {
+    const fake = fakeRegister();
+    const POST = createSignHandler(
+      makeDeps(fake.register, { limiter: new RateLimiter(1, 60_000) }),
+    );
+    expect((await POST(post({}))).status).toBe(401);
+    const second = await POST(
+      post({ passcode: PASSCODE, tpl: "mc-v1", fields: VALID_FIELDS }),
+    );
+    expect(second.status).toBe(429);
+    expect(fake.calls.nextSealNo).toBe(0);
+  });
+
   it("gives 401 with no passcode or a wrong one, and touches nothing", async () => {
     const fake = fakeRegister();
     const POST = createSignHandler(makeDeps(fake.register));

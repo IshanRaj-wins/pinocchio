@@ -7,6 +7,7 @@ import { DropZone, type DropZoneState } from "@/components/ui/DropZone";
 import type { ApiError, MailResponse } from "@/lib/contracts";
 import { DEMO_SAMPLES } from "@/lib/mail/demo";
 import { MAX_EML_BYTES } from "@/lib/mail/limits";
+import { postMail } from "@/lib/mail/post";
 import { MailResult } from "./MailResult";
 
 type Check =
@@ -24,11 +25,7 @@ async function send(file: File): Promise<Check> {
   });
   if (file.size > MAX_EML_BYTES) return fail("The file is larger than 4 MB.");
   try {
-    const res = await fetch("/api/mail", {
-      method: "POST",
-      headers: { "content-type": "message/rfc822" },
-      body: file,
-    });
+    const res = await postMail(file);
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok)
       return fail(
@@ -38,7 +35,11 @@ async function send(file: File): Promise<Check> {
     if (!data || !Array.isArray((data as MailResponse).signatures))
       return fail("The server sent an unreadable reply. Try again.");
     return { status: "done", name, result: data as MailResponse };
-  } catch {
+  } catch (e) {
+    if ((e as { name?: unknown } | null)?.name === "TimeoutError")
+      return fail(
+        "The server did not answer, twice. Wait a minute, then try again.",
+      );
     return fail("No connection. Mail Seal needs the network to look up keys.");
   }
 }

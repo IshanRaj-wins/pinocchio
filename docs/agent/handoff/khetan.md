@@ -1,22 +1,23 @@
 # Handoff: Khetan (lane B)
-_Updated: 2026-12-05 13:45_
+_Updated: 2026-12-05 15:40_
 
 ## State
-- K1 (/issue, /api/sign) works: the register holds BMSCE-2026-000001 and -000002. P10 stays unticked until it is confirmed which was signed on prod.
-- K2 (/c) works on paper: printed from /c, read by prod /xray. P11 unticked until the QR width is measured and acceptance lines are written.
-- K3 done (P12 ticked).
-- K4 (/mail, /api/mail, src/lib/mail/) built and tested with a fake resolver; real DNS tried locally for "no key" and "changed". P13 unticked: no genuine company email has been through it.
-- Fresh clone: run `npx next typegen` once, or typecheck fails on `LayoutProps`.
-
-- Review 1 demo: /mail has four sample buttons (public/mail-demo/). Keys for their .example domains are built in; say so when showing them.
+- P12 ticked. P14 built (revoke route + /register form, per-IP limits, headers checked on prod); one real revocation on prod left.
+- P13: sample emails work; no real company email and no phone yet.
+- P10: unticked until it is confirmed which register entry was signed on prod, and acceptance lines are written. P11: needs the QR width measured on paper and acceptance lines.
+- P15 not started: needs the judges' names.
+- /api/mail has twice stopped answering for a few minutes right after a deploy. Cause unknown; the page now retries once after 35 s.
 
 ## Next
-1. Download 2-3 real company emails with a PDF (Gmail: open, ⋮ → Download message), drop them on PROD /mail. Then copy one, change one character inside the base64 PDF block, drop again: expect "changed". Keep the files out of the repo.
-2. K5 (P14): revoke route + button, rate limits in src/proxy.ts. next.config.ts already has security headers incl. frame-src blob: (Ishan's file): check them, don't rewrite.
-3. Measure the QR width (48 mm) on a printed sheet. Keep both printed sheets for the demo.
-4. Keep the six /c URLs from the seed run in a local file (not committed). Re-seeding adds six new rows.
+1. 2-3 real company emails with a PDF on PROD /mail; change one character in the base64 PDF block: expect "changed". Keep them out of the repo.
+2. Revoke one test certificate on PROD (permanent). Then tick P14.
+3. Phone check of /mail. Measure the printed QR (48 mm).
+4. P15 when the names arrive.
 
 ## Requests for Ishan
+- /api/mail hang after deploys: please read the Vercel runtime logs (your account). From this push the route logs "received" and "body-read"; a hung request with no "received" never reached the function.
+- Revoked certificates: X-Ray and /v do not look at the register, so a revoked one can still read GENUINE there. /register shows it.
+- CI: .github/workflows/ci.yml now runs `next typegen` and Node 22.
 - Stamp: please add an optional `word` prop. Mail Seal uses GENUINE / FORGED / NOT SEALED / CAN'T TELL with its own sub line; UNCHANGED / CHANGED / LOOKALIKE would read better.
 - Link /mail and /register from the landing page.
 - X-Ray QR fix done in your files (you asked Khetan to take it): src/lib/xray/qr-search.ts. The BarcodeDetector path has not run on a real phone: check the overlay boxes there.
