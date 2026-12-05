@@ -2,6 +2,12 @@
 
 Newest first. One entry per session or phase: what changed, what was verified, what was not. The SessionStart hook prints the top entry; the Stop hook blocks a turn that changed code without touching this file.
 
+## 2026-12-05 16:50 khetan: Mail Seal retries a failed connection; honest message
+- 16:41-16:44 IST from Khetan's laptop: home page and /api/mail 0 of 12 (UND_ERR_CONNECT_TIMEOUT), github and google 12 of 12; all fine a few minutes later. So the requests never reached the server. Cause of the unreachability not known (this network, or Vercel blocking its address).
+- postMail now also tries once more after a failed connection; the page says it couldn't reach Pinocchio's server instead of blaming key lookups. This does not help during a long outage.
+- Verified: vitest 199/199, typecheck, eslint (1 old warning), next build; headless Chrome on the local build with the request aborted once (verdict shown) and always (message, 2 requests).
+- Local backup for a demo: `npm run build` then `npx next start -p 3000`; the four sample emails need no network.
+
 ## 2026-12-05 16:35 khetan: P14 done (first revocation on prod)
 - Khetan revoked BMSCE-2026-000010 on prod /register (16:32:59 IST); screenshot shows Revoked, the reason and "Entry hash recomputes".
 - Verified from here: GET /api/register on prod lists it revoked with that reason; all 10 entry hashes and links and the head recompute (own script).

@@ -21,3 +21,4 @@ Format: `- **<symptom>.** <cause>. <fix or rule>.`
 - **pdf.js worker missing from the SW cache although offline worked.** Starting a module Worker left the file only in the HTTP cache. warmPdf() fetches the worker URL explicitly; check offline with CDP `Network.setCacheDisabled`.
 - **eslint reports 1000+ problems after adding public/ocr.** It linted the minified tesseract files and sw.js. eslint.config.mjs now ignores public/**.
 - **Prod requests from the venue network stall or die after about 10 s, even the static home page.** Probably the connection, not the app (cause not confirmed). Before blaming a route, request `/` at the same moment and try mobile data.
+- **A rebuilt app behaves oddly on a local port.** An old `next start` was still listening (stopping the background task left the node child running). Check the port before starting, and stop the process by port.

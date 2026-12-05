@@ -40,7 +40,9 @@ async function send(file: File): Promise<Check> {
       return fail(
         "The server did not answer, twice. Wait a minute, then try again.",
       );
-    return fail("No connection. Mail Seal needs the network to look up keys.");
+    return fail(
+      "Couldn't reach Pinocchio's server, twice. Check the connection or try another network.",
+    );
   }
 }
 

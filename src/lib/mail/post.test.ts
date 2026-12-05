@@ -48,17 +48,45 @@ describe("postMail", () => {
     expect(calls).toBe(2);
   });
 
-  it("does not repeat a request that failed outright", async () => {
+  it("asks once more when the connection fails", async () => {
+    let calls = 0;
+    const res = await postMail(FILE, {
+      fetch: async () => {
+        if (++calls === 1) throw new TypeError("Failed to fetch");
+        return new Response("second try");
+      },
+      timeoutMs: 1_000,
+      pauseMs: 1,
+    });
+    expect(await res.text()).toBe("second try");
+    expect(calls).toBe(2);
+  });
+
+  it("gives up after the second failed connection", async () => {
     let calls = 0;
     await expect(
       postMail(FILE, {
         fetch: async () => {
           calls++;
-          throw new TypeError("offline");
+          throw new TypeError("Failed to fetch");
         },
-        timeoutMs: 20,
+        pauseMs: 1,
       }),
-    ).rejects.toThrow("offline");
+    ).rejects.toThrow("Failed to fetch");
+    expect(calls).toBe(2);
+  });
+
+  it("does not repeat a request that was cancelled", async () => {
+    let calls = 0;
+    await expect(
+      postMail(FILE, {
+        fetch: async () => {
+          calls++;
+          throw new DOMException("cancelled", "AbortError");
+        },
+        pauseMs: 1,
+      }),
+    ).rejects.toMatchObject({ name: "AbortError" });
     expect(calls).toBe(1);
   });
 });
