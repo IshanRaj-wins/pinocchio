@@ -5,6 +5,12 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 13:45 khetan: P13 (K4) Mail Seal (part: built, no real company email tested yet)
+- New src/lib/mail/ (verify.ts, decide.ts, lookalike.ts, limits.ts), POST /api/mail (raw .eml, 4 MB cap, no-store, only the verdict logged) and the /mail page (DropZone, signing domain large in mono, Stamp, signatures, attachments with SHA-256 and PDF preview from a blob URL).
+- Verified: typecheck, eslint src, vitest 162/162. Mail tests use a throwaway key and a fake resolver: pass, edited attachment, edit re-signed by the editor, l= appended text, gmail signer, lookalike, other signer, no signature, missing key, DNS failure, changed header, second From line.
+- Verified on a local dev server with REAL DNS: unsigned lookalike mail = CAN'T TELL plus warning; signature with a nonexistent gmail.com selector = "key is not in DNS"; same mail with the body edited = "changed". Screens seen at 390 px (no horizontal overflow) and 1440 px; non-email file shows the 400 message.
+- Not verified: a genuine email passing on real DNS (no .eml on this machine; khetan-spike/eml is empty). The GENUINE layout was seen only with a stubbed reply. Not checked on a phone.
+
 ## 2026-12-05 13:00 khetan: paper test passes: GENUINE on the clean print, FORGED on the pen forgery
 - Khetan printed BMSCE-2026-000003 twice and over-wrote SGPA 7.20 to 9.20 on one with a pen. Khetan reports /xray works on a phone.
 - Verified on PROD, both original 3000x4000 photos uploaded in Chromium at 390 px: clean = GENUINE 8/8 (4.6 s); forged = FORGED, "SGPA: printed 9.20. Sealed 7.20.", other 7 match (4.8 s).

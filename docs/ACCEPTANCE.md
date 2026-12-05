@@ -66,7 +66,10 @@ A phase is done only when every line under it passes, with evidence (command + r
 - [x] Given the PROD URL, when the seed has run, then /register lists the six entries and "Verify chain" passes there.
 
 ## P13: Mail Seal [khetan]
-- [ ] (draft with /task P13)
+- [x] Given a mail signed by its From domain (test key, fake DNS), then verdict `unchanged`; with the PDF edited, `changed`; signed by a free mailbox or another domain, `wrong-signer`; from a lookalike domain, `lookalike`; unsigned, key missing or DNS down, `cant-tell` (src/lib/mail/verify.test.ts).
+- [x] Given POST /api/mail with a body over 4 MB, then 413; a file with no From line, 400; the reply is no-store and nothing is stored.
+- [ ] Given a real company .eml with a PDF on PROD, then `unchanged` with the company's domain shown large; the same file with one PDF character edited gives `changed`.
+- [ ] Given a phone at the PROD URL, when an .eml is chosen, then the verdict and the PDF (preview or "open in a new tab") are readable.
 
 ## P14: Revoke, security headers, rate limits [khetan]
 - [ ] (draft with /task P14)

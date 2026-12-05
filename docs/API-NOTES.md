@@ -7,6 +7,7 @@ Format: `- <api / library>: <what is true> (<tested | read>, <package@version or
 - @noble/curves 2.4: `import { ed25519 } from '@noble/curves/ed25519.js'`; `ed25519.verify(sig, msg, pub, { zip215: false })`. Deterministic signatures match node:crypto (tested in seal.test.ts, 2026-12-05).
 - qrcode 1.5 + jsqr 1.4: `QRCode.create(text,{errorCorrectionLevel:'M'}).modules` round-trips through jsQR. The reference 480-char URL is version 17; `https://pinocchio-seal.vercel.app` still fits ≤18 (tested, 2026-12-05).
 - mailauth 8.2: `import { dkimVerify } from 'mailauth'` (package root). A tampered body gives `status.result === 'neutral'`, comment "body hash did not verify" (brief §8, tested by the brief author).
+- mailauth 8.2 `dkimVerify` results: edited signed header = `fail` "bad signature"; unsigned = one result `none` "message not signed" with no signingDomain; TXT missing (ENOTFOUND/ENODATA) = `neutral` "no key"; ESERVFAIL/ETIMEOUT = `temperror`; an `l=` signature with appended text still gives `pass`, with `status.underSized` > 0; two From lines still `pass` with `fromFields` 2 (tested, mailauth@8.2.0, 2026-12-05).
 - Next 16.5: `cacheComponents` defaults to true in create-next-app; we set it false because route handlers use `runtime='nodejs'`. `middleware.ts` is now `proxy.ts`.
 - zod 4.6: `z.config({ jitless: true })` because the CSP blocks eval.
 - Vercel: request bodies max 4.5 MB (read, Vercel changelog, 2026-12-05).

@@ -7,6 +7,12 @@ Why things are the way they are. Newest first. Change a decision by adding a new
 <context; the choice; what was rejected and why>
 ```
 
+## 2026-12-05: Mail Seal is stricter than the one-line decision table
+- The sender's own (aligned) signature settles it. If it fails the body hash, another passing signature cannot rescue the mail; if it cannot be checked (no key, DNS down, bad signature), the verdict is "can't tell", not "someone else signed".
+- A pass with an `l=` tag that leaves bytes unsigned is "changed": text can be appended after signing. A message without exactly one From address is "can't tell".
+- A bad header signature with a matching body is "can't tell" (edited header or replaced key), never "changed".
+- Lookalike distance depends on brand length: 2 edits for 7+ letters, 1 for 5-6, character swaps only below that. Rejected: a flat 2, which flags sbi.co.in as IBM and miracle.org as Oracle.
+
 ## 2026-12-05: Start from the vibe-kit template
 Every project shares one harness (hooks, skills, memory docs) so the working loop is the same everywhere. Project-specific rules go in `.claude/project.json` and domain skills, not in edited copies of the generic hooks.
 
