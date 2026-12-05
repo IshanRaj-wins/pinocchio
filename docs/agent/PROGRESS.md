@@ -5,6 +5,9 @@ Newest first. One entry per session or phase: what changed, what was verified, w
 Entry format:
 
 ```
+## 2026-12-05 16:05 ishan: untracked probe file in src/lib/xray (not mine, left alone)
+- src/lib/xray/zz-probe.test.ts (untracked, 13:06) was written by another Claude session in this folder, not by this P5 session. It calls findQrInCrops with a hint argument and reads an image from another session's temp dir. I did not edit, run, commit or delete it. Whoever owns it: finish or delete it before pushing, so it doesn't land in `git add -A`. My P5 work is pushed (tag review-1 on 3c1c642, docs fix on 7bc37d1).
+
 ## 2026-12-05 15:50 ishan: P5 sharpness gate (blurred text never gives FORGED)
 - New src/lib/xray/sharpness.ts: median edge width of the printed strokes in mm of paper, inside the field boxes the QR corners give (px per mm from the QR side), measured on the same ~1600 px image the reader gets. run.ts: above MAX_EDGE_MM (1.2) it skips OCR, marks every field unreadable and verdict() gives CANT_TELL; reason "blurry". Wired in XRay.tsx through capture.ts photoEdgeMm.
 - Threshold from data: sharp page 0.3-0.4 mm, real screen photo 0.40, blur sigma 1.5/2/3 = 0.76/1.10/1.73 mm, sigma 5 = 2.48 mm. On prod Gemini read every field right through sigma 3 (1.73 mm) and guessed wrong at sigma 5, so 1.2 mm sits well before it breaks. Side effect: a photo that Gemini could read at 1.2 to 1.7 mm now asks for a retake (safe side).
