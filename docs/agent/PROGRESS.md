@@ -16,6 +16,8 @@ Entry format:
 - Fixed: FieldRow truncated USN / certificate no. / date at 390 px -> values wrap, status stacks under the value on phones (f390f14), re-verified on prod.
 - Gate: typecheck, lint 0 errors, vitest 62/62.
 - Not verified: a real phone camera photo of a printed page (P5).
+- Verified on PROD after push (commit 97d5960): GET /api/register 200 with 2 entries, cache-control no-store; /register at 390 px, "All 2 entries recompute and every link holds", no overflow, 0 console errors.
+- Not verified: the seed script against a real server (it writes permanent rows; not run); reduced-motion in a browser.
 
 ## 2026-12-05 12:25 ishan: P3 X-Ray core, api/ocr, /v (part: no real-key seal tested yet)
 - Built server/gemini.ts (labels-only prompt, JSON schema, key then model rotation), /api/ocr (injectable handler, JPEG check, 20/5min per IP, {fallback} not HTTP errors), lib/xray/{capture,qr,ocr-client,run}.ts, /v truth card, /xray (stamp + FieldRow table + sent-where footer), brand/SiteHeader. Commit 1685b65.
