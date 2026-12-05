@@ -359,7 +359,7 @@ export function CollegeConsole() {
           form="Form P-2 · §3 Students"
           className="flex flex-col gap-4 px-5 pt-10 pb-5"
         >
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[56rem] border-collapse text-left">
               <thead>
                 <tr className="border-b border-ink">

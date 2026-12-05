@@ -68,3 +68,6 @@ pitch/build/render/
 
 # Playwright MCP screenshots
 .playwright-mcp/
+
+# Office lock files
+~$*
